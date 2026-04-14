@@ -1,0 +1,10 @@
+{
+  "ssh": {
+    "host": "192.168.30.239",
+    "port": 22,
+    "username": "zjz",
+    "password": "123",
+    "key_filename": null,
+    "connect_timeout": 20
+  }
+}

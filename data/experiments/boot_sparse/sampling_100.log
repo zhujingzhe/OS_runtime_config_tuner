@@ -1,0 +1,583 @@
+[Fri Mar 20 15:48:01 CST 2026] Starting 100 trials sampling...
+Configuration: repeats=10, interval=20s, evaluator=micro
+Estimated time: ~8 hours
+----------------------------------------
+Loaded sampling blacklist: params=1, entries=1, file=/home/zjz/runtime_config/data/inventory/boot_sampling_value_blacklist.json
+Loaded usage history rows=17, tracked_params=154, strategy=random, write_history=/home/zjz/runtime_config/data/experiments/boot_sparse/history.random.json, usage_histories=['/home/zjz/runtime_config/data/experiments/boot_sparse/history.random.json']
+Loaded boot space: raw=179, filtered=177 from /home/zjz/runtime_config/data/LLM_process_paramter/llama-3.3-70b/select/boot_optimization_space.json
+[Baseline] loaded from file: /home/zjz/runtime_config/data/experiments/default/default.micro.json
+[Warmup] starting warmup measurement (repeats=1, duration=10s, interval=20s)
+[Run 1/1] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Warmup] finished. overall_confidence=1.0000, mean_vector={"fio_randread_clat_p99_usec": 257.024, "fio_randread_iops": 344160.083992, "netperf_tcp_rr_trans_sec": 201337.96, "netperf_tcp_stream_mbps": 74133.22, "schbench_wakeup_p999_usec": 6648.0, "schbench_wakeup_p99_usec": 3796.0, "stream_triad_mib_sec": 38529.9, "sysbench_cpu_events_sec": 22876.87, "sysbench_memory_mib_sec": 37799.46, "sysbench_threads_avg_latency_ms": 0.34}
+[Trial 1] sampled=16 params, delta_len=354 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: sunrpc.svc_rpc_per_connection_limit=1023 rcuscale.scale_type=dynamic_scale rcutree.rcu_min_cached_objs=406 rcuscale.kfree_by_call_rcu=0 nfs.max_session_cb_slots=645 rcuscale.nreaders=-23 kvm-intel.nested=True relax_domain_level=0 grcan.rxsize=65536 accept_memory=lazy nohugeiomap=False ltpc=io,irq,dma writecombine=on hugepagesz=16G max_loop=48 lpj=n=234 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash sunrpc.svc_rpc_per_connection_limit=1023 rcuscale.scale_type=dynamic_scale rcutree.rcu_min_cached_objs=406 rcuscale.kfree_by_call_rcu=0 nfs.max_session_cb_slots=645 rcuscale.nreaders=-23 kvm-intel.nested=True relax_domain_level=0 grcan.rxsize=65536 accept_memory=lazy nohugeiomap=False ltpc=io,irq,dma writecombine=on hugepagesz=16G max_loop=48 lpj=n=234 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 1] score=1.090117, confidence=0.9611
+[Trial 1] new best score=1.090117
+[Trial 2] sampled=16 params, delta_len=410 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: memhp_default_state=online/offline/online_kernel/online_movable=online_kernel rcutree.rcu_delay_page_cache_fill_msec=23400 sunrpc.svc_rpc_per_connection_limit=693 workqueue.power_efficient=numa srcutree.convert_to_big=0x11 rcutree.rcu_resched_ns=6000 rcuscale.writer_holdoff=80 hugetlb_cma=472907776 writecombine=on grcan.enable0=0 ltpc=io,irq,dma grcan.select=0 nocache=False topology=off nosmt=True simscsi=0 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash memhp_default_state=online/offline/online_kernel/online_movable=online_kernel rcutree.rcu_delay_page_cache_fill_msec=23400 sunrpc.svc_rpc_per_connection_limit=693 workqueue.power_efficient=numa srcutree.convert_to_big=0x11 rcutree.rcu_resched_ns=6000 rcuscale.writer_holdoff=80 hugetlb_cma=472907776 writecombine=on grcan.enable0=0 ltpc=io,irq,dma grcan.select=0 nocache=False topology=off nosmt=True simscsi=0 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+Secsh channel 104 open FAILED: open failed: Connect failed
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> ChannelException(2, 'Connect failed')
+Secsh channel 106 open FAILED: open failed: Connect failed
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> ChannelException(2, 'Connect failed')
+Secsh channel 108 open FAILED: open failed: Connect failed
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> ChannelException(2, 'Connect failed')
+[Run 10/10] Collecting micro capability vector...
+Secsh channel 110 open FAILED: open failed: Connect failed
+[Warning] command exception: sysbench memory --threads=24 --time=10 --memory-block-size=1M --memory-total-size=0 run -> ChannelException(2, 'Connect failed')
+Secsh channel 112 open FAILED: open failed: Connect failed
+[Warning] command exception: stream -> ChannelException(2, 'Connect failed')
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+Secsh channel 114 open FAILED: open failed: Connect failed
+[Warning] command exception: netserver -D -p 12865 -> ChannelException(2, 'Connect failed')
+Secsh channel 115 open FAILED: open failed: Connect failed
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_RR -- -r 1,1 -> ChannelException(2, 'Connect failed')
+Secsh channel 116 open FAILED: open failed: Connect failed
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> ChannelException(2, 'Connect failed')
+Secsh channel 117 open FAILED: open failed: Connect failed
+[Warning] command exception: pkill -f '^netserver' >/dev/null 2>&1 || true -> ChannelException(2, 'Connect failed')
+Secsh channel 118 open FAILED: open failed: Connect failed
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> ChannelException(2, 'Connect failed')
+Secsh channel 119 open FAILED: open failed: Connect failed
+[Warning] command exception: fio --name=kt_randread --filename=/var/tmp/kernel_tuner_fio/kt_fio.dat --rw=randread --bs=4k --ioengine=libaio --direct=1 --iodepth=32 --numjobs=1 --size=512M --time_based --runtime=10 --group_reporting=1 --output-format=json -> ChannelException(2, 'Connect failed')
+[Warning] fio json parse failed: 
+Secsh channel 120 open FAILED: open failed: Connect failed
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> ChannelException(2, 'Connect failed')
+[Trial 2] score=0.507089, confidence=0.5440
+[Trial 3] sampled=16 params, delta_len=410 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: memhp_default_state=online/offline/online_kernel/online_movable=offline cma=nn[MG]@[start[MG][-end[MG]]]=384 kvm.nx_huge_pages_recovery_ratio=30 rcupdate.rcu_tasks_rude_lazy_ms=950 intel_pstate=per_cpu_perf_limits rcutree.kthread_prio=41 pcie_bus_tune_off=True libata.force=3.0Gbps vmalloc=nn[KMG]=128 noreplace-smp=True noaliencache=False nohugeiomap=True movablecore=50% kernelcore=64G max_loop=40 nohz_full 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash memhp_default_state=online/offline/online_kernel/online_movable=offline cma=nn[MG]@[start[MG][-end[MG]]]=384 kvm.nx_huge_pages_recovery_ratio=30 rcupdate.rcu_tasks_rude_lazy_ms=950 intel_pstate=per_cpu_perf_limits rcutree.kthread_prio=41 pcie_bus_tune_off=True libata.force=3.0Gbps vmalloc=nn[KMG]=128 noreplace-smp=True noaliencache=False nohugeiomap=True movablecore=50% kernelcore=64G max_loop=40 nohz_full 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 3] score=1.082723, confidence=0.9304
+[Trial 4] sampled=16 params, delta_len=366 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: rcutree.nocb_nobypass_lim_per_jiffy=391 workqueue.unbound_cpus=all online CPUs sunrpc.tcp_slot_table_entries=1024 rcuscale.kfree_by_call_rcu=0 transparent_hugepage=always srcutree.big_cpu_lim=256 hugetlb_free_vmemmap=off default_hugepagesz=32G rcuscale.nwriters=20 dhash_entries=524288 intel_iommu=strict irqaffinity=0-31 grcan.enable1=1 init_on_free=0 smt=24 raid=1 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash rcutree.nocb_nobypass_lim_per_jiffy=391 workqueue.unbound_cpus=all online CPUs sunrpc.tcp_slot_table_entries=1024 rcuscale.kfree_by_call_rcu=0 transparent_hugepage=always srcutree.big_cpu_lim=256 hugetlb_free_vmemmap=off default_hugepagesz=32G rcuscale.nwriters=20 dhash_entries=524288 intel_iommu=strict irqaffinity=0-31 grcan.enable1=1 init_on_free=0 smt=24 raid=1 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 4] score=1.080343, confidence=0.9503
+[Trial 5] sampled=16 params, delta_len=315 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: rcupdate.rcu_tasks_rude_lazy_ms=280 rcupdate.rcu_task_contend_lim=625 rcutree.rcu_min_cached_objs=453 rcutree.kthread_prio=92 cpu_init_udelay=N=19000 rcuscale.nreaders=17 pcie_bus_perf=False noreplace-smp=False threadirqs=False iommu.strict=0 hugepages=694 nocache=False hugepagesz=1G topology=off failslab=1 pti=on 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash rcupdate.rcu_tasks_rude_lazy_ms=280 rcupdate.rcu_task_contend_lim=625 rcutree.rcu_min_cached_objs=453 rcutree.kthread_prio=92 cpu_init_udelay=N=19000 rcuscale.nreaders=17 pcie_bus_perf=False noreplace-smp=False threadirqs=False iommu.strict=0 hugepages=694 nocache=False hugepagesz=1G topology=off failslab=1 pti=on 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 5] score=1.048717, confidence=0.9488
+[Trial 6] sampled=16 params, delta_len=411 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: rcutree.nocb_nobypass_lim_per_jiffy=388 sunrpc.svc_rpc_per_connection_limit=671 workqueue.unbound_cpus=all online CPUs cma=nn[MG]@[start[MG][-end[MG]]]=0 rcutree.rcu_min_cached_objs=766 rcupdate.rcu_task_ipi_delay=929 rcutree.rcu_resched_ns=84000 mtrr_chunk_size=nn[KMG]=16 rcuscale.kfree_mult=7 hugetlb_cma=990904320 libata.ignore_hpa=1 uhash_entries=16384 rcu_nocbs=0,2-31 slub_max_order=3 hashdist=0 ports=21 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash rcutree.nocb_nobypass_lim_per_jiffy=388 sunrpc.svc_rpc_per_connection_limit=671 workqueue.unbound_cpus=all online CPUs cma=nn[MG]@[start[MG][-end[MG]]]=0 rcutree.rcu_min_cached_objs=766 rcupdate.rcu_task_ipi_delay=929 rcutree.rcu_resched_ns=84000 mtrr_chunk_size=nn[KMG]=16 rcuscale.kfree_mult=7 hugetlb_cma=990904320 libata.ignore_hpa=1 uhash_entries=16384 rcu_nocbs=0,2-31 slub_max_order=3 hashdist=0 ports=21 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 6] score=1.102164, confidence=0.9593
+[Trial 6] new best score=1.102164
+[Trial 7] sampled=16 params, delta_len=344 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: workqueue.cpu_intensive_thresh_us=44000 workqueue.unbound_cpus=all online CPUs cpufreq.default_governor=userspace rcutree.jiffies_till_sched_qs=817 kvm-intel.nested=False dhash_entries=131072 memchunk=nn[KMG]=512 carrier_timeout=90 accept_memory=lazy slub_min_order=5 slub_merge=True init_on_free=1 iommu.strict=1 nosmt=False skew_tick=1 smt=25 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash workqueue.cpu_intensive_thresh_us=44000 workqueue.unbound_cpus=all online CPUs cpufreq.default_governor=userspace rcutree.jiffies_till_sched_qs=817 kvm-intel.nested=False dhash_entries=131072 memchunk=nn[KMG]=512 carrier_timeout=90 accept_memory=lazy slub_min_order=5 slub_merge=True init_on_free=1 iommu.strict=1 nosmt=False skew_tick=1 smt=25 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command exception: schbench -m 2 -t 24 -r 10 -> SSH execution timed out: SSH command timed out after 30s
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+Secsh channel 116 open FAILED: open failed: Connect failed
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> ChannelException(2, 'Connect failed')
+Secsh channel 118 open FAILED: open failed: Connect failed
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> ChannelException(2, 'Connect failed')
+Secsh channel 120 open FAILED: open failed: Connect failed
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> ChannelException(2, 'Connect failed')
+[Trial 7] score=0.382079, confidence=0.7440
+[Trial 8] sampled=16 params, delta_len=311 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: workqueue.cpu_intensive_thresh_us=2000 rcuscale.scale_type=tree_scale nfs.idmap_cache_timeout=380 cma_pernuma=nn[MG]=321 rcutree.rcu_divisor=8 early_page_ext=False intel_iommu=sp_off rhash_entries=8192 powersave=off=on slab_merge=True rcu_nocbs=2-31 userpte=nohigh cs89x0_dma=30 libata.dma=7 shapers=853 smart2 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash workqueue.cpu_intensive_thresh_us=2000 rcuscale.scale_type=tree_scale nfs.idmap_cache_timeout=380 cma_pernuma=nn[MG]=321 rcutree.rcu_divisor=8 early_page_ext=False intel_iommu=sp_off rhash_entries=8192 powersave=off=on slab_merge=True rcu_nocbs=2-31 userpte=nohigh cs89x0_dma=30 libata.dma=7 shapers=853 smart2 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 8] score=1.093579, confidence=0.9440
+[Trial 9] sampled=16 params, delta_len=402 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: rcutree.nocb_nobypass_lim_per_jiffy=410 page_reporting.page_reporting_order=8 rcupdate.rcu_task_contend_lim=481 sunrpc.tcp_slot_table_entries=16 rcupdate.rcu_task_ipi_delay=968 netpoll.carrier_timeout=7 stack_depot_disable=False rcuscale.kfree_nthreads=1 intel_idle.max_cstate=3 rcuscale.minruntime=18 rcuscale.kfree_mult=2 elanfreq=performance x2apic_phys=False libata.noacpi=0 userpte=nohigh nohz=off 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash rcutree.nocb_nobypass_lim_per_jiffy=410 page_reporting.page_reporting_order=8 rcupdate.rcu_task_contend_lim=481 sunrpc.tcp_slot_table_entries=16 rcupdate.rcu_task_ipi_delay=968 netpoll.carrier_timeout=7 stack_depot_disable=False rcuscale.kfree_nthreads=1 intel_idle.max_cstate=3 rcuscale.minruntime=18 rcuscale.kfree_mult=2 elanfreq=performance x2apic_phys=False libata.noacpi=0 userpte=nohigh nohz=off 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 8/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 9/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 10/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Trial 9] score=1.076562, confidence=0.9535
+[Trial 10] sampled=16 params, delta_len=368 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: memory_hotplug.memmap_on_memory=off rcupdate.rcu_tasks_rude_lazy_ms=430 nfsd.inter_copy_offload_enable=0 nfs.cache_getent_timeout=65 srcutree.exp_holdoff=638000 rcuscale.kfree_nthreads=26 cgroup_favordynmods=False hugetlb_free_vmemmap=on tcpmhash_entries=16384 highmem=nn[KMG]=7168 nohugeiomap=False slab_max_order=3 spia_fio_base=9 userpte=nohigh highres=off ports=21 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash memory_hotplug.memmap_on_memory=off rcupdate.rcu_tasks_rude_lazy_ms=430 nfsd.inter_copy_offload_enable=0 nfs.cache_getent_timeout=65 srcutree.exp_holdoff=638000 rcuscale.kfree_nthreads=26 cgroup_favordynmods=False hugetlb_free_vmemmap=on tcpmhash_entries=16384 highmem=nn[KMG]=7168 nohugeiomap=False slab_max_order=3 spia_fio_base=9 userpte=nohigh highres=off ports=21 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 2/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 3/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 4/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 5/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 6/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+
+[Run 7/10] Collecting micro capability vector...
+[Warning] command exception: sysbench memory --threads=32 --time=10 --memory-block-size=1M --memory-total-size=0 run -> Timeout opening channel.
+[Warning] command exception: sysbench threads --threads=32 --time=10 --thread-yields=100 --thread-locks=8 run -> SSH execution timed out: SSH command timed out after 30s
+Socket exception: Connection reset by peer (104)
+[Warning] command exception: stream -> [Errno 104] Connection reset by peer
+[Warning] command exception: schbench -m 2 -t 32 -r 10 -> SSH session not active
+[Warning] command exception: netserver -D -p 12865 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_RR -- -r 1,1 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> SSH session not active
+[Warning] command exception: pkill -f '^netserver' >/dev/null 2>&1 || true -> SSH session not active
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> SSH session not active
+[Warning] command exception: fio --name=kt_randread --filename=/var/tmp/kernel_tuner_fio/kt_fio.dat --rw=randread --bs=4k --ioengine=libaio --direct=1 --iodepth=32 --numjobs=1 --size=512M --time_based --runtime=10 --group_reporting=1 --output-format=json -> SSH session not active
+[Warning] fio json parse failed: 
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> SSH session not active
+[Run 8/10] Collecting micro capability vector...
+[Warning] command exception: sysbench cpu --threads=32 --time=10 --cpu-max-prime=20000 run -> SSH session not active
+[Warning] command exception: sysbench memory --threads=32 --time=10 --memory-block-size=1M --memory-total-size=0 run -> SSH session not active
+[Warning] command exception: sysbench threads --threads=32 --time=10 --thread-yields=100 --thread-locks=8 run -> SSH session not active
+[Warning] command exception: stream -> SSH session not active
+[Warning] command exception: schbench -m 2 -t 32 -r 10 -> SSH session not active
+[Warning] command exception: netserver -D -p 12865 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_RR -- -r 1,1 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> SSH session not active
+[Warning] command exception: pkill -f '^netserver' >/dev/null 2>&1 || true -> SSH session not active
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> SSH session not active
+[Warning] command exception: fio --name=kt_randread --filename=/var/tmp/kernel_tuner_fio/kt_fio.dat --rw=randread --bs=4k --ioengine=libaio --direct=1 --iodepth=32 --numjobs=1 --size=512M --time_based --runtime=10 --group_reporting=1 --output-format=json -> SSH session not active
+[Warning] fio json parse failed: 
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> SSH session not active
+[Run 9/10] Collecting micro capability vector...
+[Warning] command exception: sysbench cpu --threads=32 --time=10 --cpu-max-prime=20000 run -> SSH session not active
+[Warning] command exception: sysbench memory --threads=32 --time=10 --memory-block-size=1M --memory-total-size=0 run -> SSH session not active
+[Warning] command exception: sysbench threads --threads=32 --time=10 --thread-yields=100 --thread-locks=8 run -> SSH session not active
+[Warning] command exception: stream -> SSH session not active
+[Warning] command exception: schbench -m 2 -t 32 -r 10 -> SSH session not active
+[Warning] command exception: netserver -D -p 12865 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_RR -- -r 1,1 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> SSH session not active
+[Warning] command exception: pkill -f '^netserver' >/dev/null 2>&1 || true -> SSH session not active
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> SSH session not active
+[Warning] command exception: fio --name=kt_randread --filename=/var/tmp/kernel_tuner_fio/kt_fio.dat --rw=randread --bs=4k --ioengine=libaio --direct=1 --iodepth=32 --numjobs=1 --size=512M --time_based --runtime=10 --group_reporting=1 --output-format=json -> SSH session not active
+[Warning] fio json parse failed: 
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> SSH session not active
+[Run 10/10] Collecting micro capability vector...
+[Warning] command exception: sysbench cpu --threads=32 --time=10 --cpu-max-prime=20000 run -> SSH session not active
+[Warning] command exception: sysbench memory --threads=32 --time=10 --memory-block-size=1M --memory-total-size=0 run -> SSH session not active
+[Warning] command exception: sysbench threads --threads=32 --time=10 --thread-yields=100 --thread-locks=8 run -> SSH session not active
+[Warning] command exception: stream -> SSH session not active
+[Warning] command exception: schbench -m 2 -t 32 -r 10 -> SSH session not active
+[Warning] command exception: netserver -D -p 12865 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_RR -- -r 1,1 -> SSH session not active
+[Warning] command exception: netperf -H 127.0.0.1 -p 12865 -l 10 -t TCP_STREAM -> SSH session not active
+[Warning] command exception: pkill -f '^netserver' >/dev/null 2>&1 || true -> SSH session not active
+[Warning] command exception: mkdir -p /var/tmp/kernel_tuner_fio -> SSH session not active
+[Warning] command exception: fio --name=kt_randread --filename=/var/tmp/kernel_tuner_fio/kt_fio.dat --rw=randread --bs=4k --ioengine=libaio --direct=1 --iodepth=32 --numjobs=1 --size=512M --time_based --runtime=10 --group_reporting=1 --output-format=json -> SSH session not active
+[Warning] fio json parse failed: 
+[Warning] command exception: rm -f /var/tmp/kernel_tuner_fio/kt_fio.dat -> SSH session not active
+[Trial 10] score=1.095523, confidence=0.9194
+[Trial 11] sampled=16 params, delta_len=358 bytes / budget=1024
+[Actuator] Requesting one-shot boot with params: cpufreq.default_governor=performance sunrpc.tcp_slot_table_entries=512 transparent_hugepage=madvise rcupdate.rcu_expedited=1 intel_idle.max_cstate=5 rcutree.kthread_prio=23 cpuidle.governor=ladder rcutree.use_softirq=0 kvm-intel.nested=True intel_iommu=igfx_off xen_timer_slop=2000 iommu.forcedac=0 x2apic_phys=True grcan.enable0=1 realloc=False libata.dma=5 3 systemd.unit=multi-user.target
+[Actuator] Triggering system reboot...
+[Actuator] reconnect attempt 1/6 failed, retrying in 10s...
+[Actuator] Target back online. Verifying parameters...
+[Actuator] Current cmdline: BOOT_IMAGE=/boot/vmlinuz-6.8.0-101-generic root=UUID=909962f4-b345-43ed-841e-e217237cee61 ro quiet splash cpufreq.default_governor=performance sunrpc.tcp_slot_table_entries=512 transparent_hugepage=madvise rcupdate.rcu_expedited=1 intel_idle.max_cstate=5 rcutree.kthread_prio=23 cpuidle.governor=ladder rcutree.use_softirq=0 kvm-intel.nested=True intel_iommu=igfx_off xen_timer_slop=2000 iommu.forcedac=0 x2apic_phys=True grcan.enable0=1 realloc=False libata.dma=5 3 systemd.unit=multi-user.target
+[Run 1/10] Collecting micro capability vector...
+[Warning] command failed rc=1: netserver -D -p 12865
+Unable to start netserver with  'IN(6)ADDR_ANY' port '12865' and family AF_UNSPEC
+

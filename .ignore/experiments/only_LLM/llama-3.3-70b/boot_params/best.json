@@ -1,0 +1,135 @@
+{
+    "timestamp": "2026-03-04T23:52:37.799273",
+    "trial": 1,
+    "status": "success",
+    "score": 0.9159059108617067,
+    "params": {
+        "nosve": null,
+        "dfltcc": "on",
+        "hashdist": 1,
+        "init_on_alloc": 0,
+        "hvc_iucv": 4,
+        "early_page_ext": null,
+        "cpuhp.parallel": true,
+        "init_on_free": true,
+        "ipcmni_extend": null,
+        "cmo_free_hint": true,
+        "int_pln_enable": 1,
+        "iommu.strict": 1,
+        "dt_cpu_ftrs": "known",
+        "idxd.tc_override": true
+    },
+    "packed": [
+        {
+            "token": "nosve",
+            "bytes": 5,
+            "reason": "可能提高syscall_ops_sec和ctx_switch_ops_sec"
+        },
+        {
+            "token": "dfltcc=on",
+            "bytes": 9,
+            "reason": "可能提高系统吞吐"
+        },
+        {
+            "token": "hashdist=1",
+            "bytes": 10,
+            "reason": "提高syscall_ops_sec和ctx_switch_ops_sec"
+        },
+        {
+            "token": "init_on_alloc=0",
+            "bytes": 15,
+            "reason": "可能提高syscall_ops_sec和page_fault_ops_sec"
+        },
+        {
+            "token": "hvc_iucv=4",
+            "bytes": 10,
+            "reason": "优化虚拟化性能"
+        },
+        {
+            "token": "early_page_ext",
+            "bytes": 14,
+            "reason": "可能提高page_fault_ops_sec和mmap_ops_sec"
+        },
+        {
+            "token": "cpuhp.parallel=True",
+            "bytes": 19,
+            "reason": "启用 CPU 并行处理，可能提高 syscall_ops_sec 和 ctx_switch_ops_sec"
+        },
+        {
+            "token": "init_on_free=True",
+            "bytes": 17,
+            "reason": "提高内存安全性"
+        },
+        {
+            "token": "ipcmni_extend",
+            "bytes": 13,
+            "reason": "可能提高mmap_ops_sec和vfs_shm_p99_ns"
+        },
+        {
+            "token": "cmo_free_hint=True",
+            "bytes": 18,
+            "reason": "可能提高syscall_ops_sec和ctx_switch_ops_sec"
+        },
+        {
+            "token": "int_pln_enable=1",
+            "bytes": 16,
+            "reason": "提高page_fault_ops_sec和mmap_ops_sec"
+        },
+        {
+            "token": "iommu.strict=1",
+            "bytes": 14,
+            "reason": "可能提高系统安全性"
+        },
+        {
+            "token": "dt_cpu_ftrs=known",
+            "bytes": 17,
+            "reason": "可能提高syscall_ops_sec和page_fault_ops_sec"
+        },
+        {
+            "token": "idxd.tc_override=True",
+            "bytes": 21,
+            "reason": "启用 idxd.tc_override，可能提高系统吞吐量"
+        }
+    ],
+    "metrics": {
+        "syscall_ops_sec": 720.5175,
+        "ctx_switch_ops_sec": 88679.98,
+        "page_fault_ops_sec": 6382.8525,
+        "mmap_ops_sec": 7.0841666666666665,
+        "sched_contention_sec": 1.0408333333333333,
+        "tcp_loopback_p99_usec": 3.1399166666666667,
+        "vfs_shm_p99_ns": 3984.0
+    },
+    "metrics_confidence": {
+        "syscall_ops_sec": 0.957222914461416,
+        "ctx_switch_ops_sec": 0.9257106868591617,
+        "page_fault_ops_sec": 0.9318438508737313,
+        "mmap_ops_sec": 0.9191090731001829,
+        "sched_contention_sec": 0.9457379845529714,
+        "tcp_loopback_p99_usec": 0.8789781900934114,
+        "vfs_shm_p99_ns": 0.910204583781386
+    },
+    "overall_confidence": 0.9241153262460372,
+    "baseline": {
+        "syscall_ops_sec": 770.085,
+        "ctx_switch_ops_sec": 94929.70166666666,
+        "page_fault_ops_sec": 6887.0425000000005,
+        "mmap_ops_sec": 7.776666666666666,
+        "sched_contention_sec": 0.9894166666666666,
+        "tcp_loopback_p99_usec": 2.968166666666667,
+        "vfs_shm_p99_ns": 3218.6666666666665
+    },
+    "baseline_overall_confidence": 0.9409409256170509,
+    "baseline_metrics_confidence": {
+        "syscall_ops_sec": 0.9631729589539546,
+        "ctx_switch_ops_sec": 0.9407129055575739,
+        "page_fault_ops_sec": 0.9410414267741963,
+        "mmap_ops_sec": 0.9302547179000145,
+        "sched_contention_sec": 0.9510443830872697,
+        "tcp_loopback_p99_usec": 0.91479730612496,
+        "vfs_shm_p99_ns": 0.9455627809213871
+    },
+    "llm_concurrency": 10,
+    "suggestions_count": 32,
+    "error": null
+}

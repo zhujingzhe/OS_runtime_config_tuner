@@ -1,0 +1,12 @@
+{
+    "/sys/devices/system/cpu/uevent": "该参数为只读、不可调、信息展示类参数，根据筛选规则丢弃",
+    "/sys/devices/system/cpu/cpu{index}/uevent": "该参数为只读、信息展示类参数，根据筛选规则丢弃",
+    "/sys/devices/system/cpu/cpu{index}/hotplug/fail": "性能影响较低，且与目标优化方向不直接相关",
+    "/sys/kernel/mm/page_idle/bitmap": "该参数类型为字符串，且safe_range和recommended_value为空，难以量化其性能收益，且可能与目标无关",
+    "/sys/devices/system/cpu/cpu{index}/cache/uevent": "该参数类型为字符串，且其语义为触发 uevent，难以量化其性能收益，并且其设置语法不明确，可能会导致系统不稳定。",
+    "/sys/devices/system/cpu/cpu{index}/cache/index0/uevent": "该参数类型为字符串，且为uevent触发器，难以量化其性能收益，并且可能与系统的具体配置和设备相关，故不纳入初始搜索空间。",
+    "/sys/devices/system/cpu/cpu{index}/cache/index3/uevent": "该参数类型为字符串，且没有明确的安全范围和推荐值，难以量化其性能影响，同时其行为可能依赖于特定的CPU和缓存实现，存在较高的不确定性和潜在风险。",
+    "/sys/devices/system/cpu/cpu{index}/cache/index2/uevent": "该参数类型为字符串，且没有明确的安全范围和推荐值，难以量化其性能影响，同时其行为可能依赖于特定的CPU和缓存实现，存在较高的不确定性和潜在风险。",
+    "/sys/devices/system/cpu/cpu{index}/cache/index1/uevent": "该参数类型为字符串，且为uevent触发器，可能不直接影响性能，且风险较低，但由于其类型和用途不明确，且没有明确的性能影响和安全范围，根据选择规则，丢弃该参数。",
+    "/sys/kernel/mm/numa/demotion_enabled": "由于目标机器没有 NUMA 节点（has_numa 为 false），因此该参数在此环境下不适用。"
+}

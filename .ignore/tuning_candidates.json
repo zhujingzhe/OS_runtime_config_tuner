@@ -1,0 +1,1861 @@
+[
+  {
+    "name": "isolcpus",
+    "keywords": [
+      "sched",
+      "isolation",
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL,SMP,ISOL] Isolate a given set of CPUs from disturbance. [Deprecated - use cpusets instead] Form..."
+  },
+  {
+    "name": "no_timer_check",
+    "keywords": [
+      "sched",
+      "page",
+      "iommu"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[X86,APIC] Disables the code which tests for broken timer IRQ sources. noisapnp\t[ISAPNP] Disables IS..."
+  },
+  {
+    "name": "pci",
+    "keywords": [
+      "page",
+      "isolation",
+      "iommu"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[PCI] various PCI subsystem options. Some options herein operate on a specific device or a set of de..."
+  },
+  {
+    "name": "rcutree.rcu_min_cached_objs",
+    "keywords": [
+      "page",
+      "rcu",
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Minimum number of objects which are cached and maintained per one CPU. Object size is equal to..."
+  },
+  {
+    "name": "rcutree.rcu_delay_page_cache_fill_msec",
+    "keywords": [
+      "page",
+      "rcu",
+      "cache"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL] Set the page-cache refill delay (in milliseconds) in response to low-memory conditions.  The r..."
+  },
+  {
+    "name": "rcutorture.shuffle_interval",
+    "keywords": [
+      "rcu",
+      "idle",
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set task-shuffle interval (s).  Shuffling tasks allows some CPUs to go into dyntick-idle mode ..."
+  },
+  {
+    "name": "rcutorture.test_no_idle_hz",
+    "keywords": [
+      "rcu",
+      "idle",
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Test RCU's dyntick-idle handling.  See also the rcutorture.shuffle_interval parameter...."
+  },
+  {
+    "name": "amd_iommu",
+    "keywords": [
+      "isolation",
+      "iommu"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[HW,X86-64] Pass parameters to the AMD IOMMU driver in the system. Possible values are: fullflush - ..."
+  },
+  {
+    "name": "cca",
+    "keywords": [
+      "page",
+      "cache"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[MIPS] Override the kernel pages' cache coherency algorithm.  Accepted values range from 0 to 7 incl..."
+  },
+  {
+    "name": "default_hugepagesz",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [HW] The size of the default HugeTLB page. This is the size represented by the legacy /proc/ hugepa..."
+  },
+  {
+    "name": "hugetlb_cma",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,CMA] The size of a CMA area used for allocation of gigantic hugepages. Format: nn[KMGTPE] Reserv..."
+  },
+  {
+    "name": "hugepages",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW] Number of HugeTLB pages to allocate at boot. If this follows hugepagesz (below), it specifies t..."
+  },
+  {
+    "name": "hugepagesz",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [HW] The size of the HugeTLB pages.  This is used in conjunction with hugepages (above) to allocate..."
+  },
+  {
+    "name": "hugetlb_free_vmemmap",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [KNL] Reguires CONFIG_HUGETLB_PAGE_FREE_VMEMMAP enabled. Allows heavy hugetlb users to free up some..."
+  },
+  {
+    "name": "intel_iommu",
+    "keywords": [
+      "page",
+      "iommu"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[DMAR] Intel IOMMU driver (DMAR) option on Enable intel iommu driver. off Disable intel iommu driver..."
+  },
+  {
+    "name": "intel_idle.max_cstate",
+    "keywords": [
+      "idle",
+      "cstate"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,HW,ACPI,X86] 0\tdisables intel_idle and fall back on acpi_idle. 1 to 9\tspecify maximum depth of ..."
+  },
+  {
+    "name": "iommu.strict",
+    "keywords": [
+      "isolation",
+      "iommu"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[ARM64, X86] Configure TLB invalidation behaviour Format: { \"0\" | \"1\" } 0 - Lazy mode. Request that ..."
+  },
+  {
+    "name": "kpti",
+    "keywords": [
+      "page",
+      "isolation"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[ARM64] Control page table isolation of user and kernel address spaces. Default: enabled on cores wh..."
+  },
+  {
+    "name": "kvm.nx_huge_pages",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [KVM] Controls the software workaround for the X86_BUG_ITLB_MULTIHIT bug. force\t: Always deploy wor..."
+  },
+  {
+    "name": "kvm.nx_huge_pages_recovery_ratio",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [KVM] Controls how many 4KiB pages are periodically zapped back to huge pages.  0 disables the reco..."
+  },
+  {
+    "name": "locktorture.shuffle_interval",
+    "keywords": [
+      "idle",
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set task-shuffle interval (jiffies).  Shuffling tasks allows some CPUs to go into dyntick-idle..."
+  },
+  {
+    "name": "memory_hotplug.memmap_on_memory",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " [KNL,X86,ARM] Boolean flag to enable this feature. Format: {on | off (default)} When enabled, runti..."
+  },
+  {
+    "name": "mitigations",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [X86,PPC,S390,ARM64] Control optional mitigations for CPU vulnerabilities.  This is a set of curate..."
+  },
+  {
+    "name": "no_console_suspend",
+    "keywords": [
+      "numa",
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " [HW] Never suspend the console Disable suspending of consoles during suspend and hibernate operatio..."
+  },
+  {
+    "name": "noapic",
+    "keywords": [
+      "sched",
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[SMP,APIC] Tells the kernel to not make use of any IOAPICs that may be present in the system. noauto..."
+  },
+  {
+    "name": "no_entry_flush",
+    "keywords": [
+      "huge",
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[PPC] Don't flush the L1-D cache when entering the kernel. noexec\t\t[IA-64] noexec\t\t[X86] On X86-32 a..."
+  },
+  {
+    "name": "no_uaccess_flush",
+    "keywords": [
+      "idle",
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " [PPC] Don't flush the L1-D cache after accessing user data. noxsave\t\t[BUGS=X86] Disables x86 extend..."
+  },
+  {
+    "name": "nohz_full",
+    "keywords": [
+      "rcu",
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL,BOOT,SMP,ISOL] The argument is a cpu list, as described above. In kernels built with CONFIG_NO_..."
+  },
+  {
+    "name": "page_alloc.shuffle",
+    "keywords": [
+      "page",
+      "cache"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [KNL] Boolean flag to control whether the page allocator should randomize its free lists. The rando..."
+  },
+  {
+    "name": "pti",
+    "keywords": [
+      "page",
+      "isolation"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86-64] Control Page Table Isolation of user and kernel address spaces.  Disabling this feature rem..."
+  },
+  {
+    "name": "rcu_nocbs",
+    "keywords": [
+      "sched",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] The argument is a cpu list, as described above. In kernels built with CONFIG_RCU_NOCB_CPU=y, s..."
+  },
+  {
+    "name": "rcutree.rcu_fanout_exact",
+    "keywords": [
+      "rcu",
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Disable autobalancing of the rcu_node combining tree.  This is used by rcutorture, and might p..."
+  },
+  {
+    "name": "rcutree.rcu_fanout_leaf",
+    "keywords": [
+      "numa",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Change the number of CPUs assigned to each leaf rcu_node structure.  Useful for very large sys..."
+  },
+  {
+    "name": "rcutree.jiffies_till_sched_qs",
+    "keywords": [
+      "sched",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set required age in jiffies for a given grace period before RCU starts soliciting quiescent-st..."
+  },
+  {
+    "name": "rcutree.kthread_prio",
+    "keywords": [
+      "sched",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,BOOT] Set the SCHED_FIFO priority of the RCU per-CPU kthreads (rcuc/N). This value is also used..."
+  },
+  {
+    "name": "rcutree.qovld",
+    "keywords": [
+      "sched",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set threshold of queued RCU callbacks beyond which RCU's force-quiescent-state scan will aggre..."
+  },
+  {
+    "name": "rcutree.rcu_idle_gp_delay",
+    "keywords": [
+      "rcu",
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set wakeup interval for idle CPUs that have RCU callbacks (RCU_FAST_NO_HZ=y)...."
+  },
+  {
+    "name": "rcutorture.fwd_progress_need_resched",
+    "keywords": [
+      "sched",
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Enclose cond_resched() calls within checks for need_resched() during tight-loop forward-progre..."
+  },
+  {
+    "name": "rcutorture.stutter",
+    "keywords": [
+      "rcu",
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Time (s) to stutter testing, for example, specifying five seconds causes the test to run for f..."
+  },
+  {
+    "name": "skew_tick",
+    "keywords": [
+      "rcu",
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL] Offset the periodic timer tick per cpu to mitigate xtime_lock contention on larger systems, an..."
+  },
+  {
+    "name": "slab_nomerge",
+    "keywords": [
+      "slub",
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[MM] Disable merging of slabs with similar size. May be necessary if there is some reason to disting..."
+  },
+  {
+    "name": "slub_min_order",
+    "keywords": [
+      "page",
+      "slub"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[MM, SLUB] Determines the minimum page order for slabs. Must be lower than slub_max_order. For more ..."
+  },
+  {
+    "name": "tcpmhash_entries",
+    "keywords": [
+      "page",
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,NET] Set the number of tcp_metrics_hash slots. Default value is 8192 or 16384 depending on tota..."
+  },
+  {
+    "name": "transparent_hugepage",
+    "keywords": [
+      "page",
+      "huge"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [KNL] Format: [always|madvise|never] Can be used to control the default behavior of the system with..."
+  },
+  {
+    "name": "amd_iommu_dump",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[HW,X86-64] Enable AMD IOMMU driver option to dump the ACPI table for AMD IOMMU. With this option en..."
+  },
+  {
+    "name": "amd_iommu_intr",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[HW,X86-64] Specifies one of the following AMD IOMMU interrupt remapping modes: legacy     - Use leg..."
+  },
+  {
+    "name": "amijoy.map",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,JOY] Amiga joystick support Map of devices attached to JOY0DAT and JOY1DAT Format: <a>,<b> See a..."
+  },
+  {
+    "name": "analog.map",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,JOY] Analog joystick and gamepad support Specifies type or capabilities of an analog joystick co..."
+  },
+  {
+    "name": "apc",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,SPARC] Power management functions (SPARCstation-4/5 + deriv.) Format: noidle Disable APC CPU sta..."
+  },
+  {
+    "name": "cachesize",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[BUGS=X86-32] Override level 2 CPU cache size detection. Sometimes CPU hardware bugs make them repor..."
+  },
+  {
+    "name": "clocksource",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "Override the default clocksource Format: <string> Override the default clocksource and use the clock..."
+  },
+  {
+    "name": "cma_pernuma",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [ARM64,KNL,CMA] Sets the size of kernel per-numa memory area for contiguous memory allocations. A v..."
+  },
+  {
+    "name": "cmo_free_hint",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[PPC] Format: { yes | no } Specify whether pages are marked as being inactive when they are freed.  ..."
+  },
+  {
+    "name": "cpuidle.off",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[CPU_IDLE] disable the cpuidle sub-system..."
+  },
+  {
+    "name": "cpuidle.governor",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [CPU_IDLE] Name of the cpuidle governor to use...."
+  },
+  {
+    "name": "crashkernel",
+    "keywords": [
+      "swiotlb"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [KNL, X86-64, ARM64] range under 4G. When crashkernel=X,high is passed, kernel could allocate physi..."
+  },
+  {
+    "name": "db9.dev[2|3]",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,JOY] Multisystem joystick support via parallel port (one device per port) Format: <port#>,<type>..."
+  },
+  {
+    "name": "debug_guardpage_minorder",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [KNL] When CONFIG_DEBUG_PAGEALLOC is set, this parameter allows control of the order of pages that ..."
+  },
+  {
+    "name": "debug_pagealloc",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [KNL] When CONFIG_DEBUG_PAGEALLOC is set, this parameter enables the feature at boot time. By defau..."
+  },
+  {
+    "name": "dhash_entries",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of hash buckets for dentry cache...."
+  },
+  {
+    "name": "disable_1tb_segments",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[PPC] Disables the use of 1TB hash page table segments. This causes the kernel to fall back to 256MB..."
+  },
+  {
+    "name": "disable_mtrr_trim",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[X86, Intel and AMD only] By default the kernel will trim any uncacheable memory out of your availab..."
+  },
+  {
+    "name": "drm.edid_firmware",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " Broken monitors, graphic adapters, KVMs and EDIDless panels may send no or incorrect EDID data sets..."
+  },
+  {
+    "name": "earlycon",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Output early console device and options. When used with no options, the early console is deter..."
+  },
+  {
+    "name": "fail_page_alloc",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "..."
+  },
+  {
+    "name": "force_pal_cache_flush",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " [IA-64] Avoid check_sal_cache_flush which may hang on buggy SAL_CACHE_FLUSH implementations. Using ..."
+  },
+  {
+    "name": "gamecon.map[2|3]",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [HW,JOY] Multisystem joystick and NES/SNES/PSX pad support via parallel port (up to 5 devices per p..."
+  },
+  {
+    "name": "hashdist",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL,NUMA] Large hashes allocated during boot are distributed across NUMA nodes.  Defaults on for 64..."
+  },
+  {
+    "name": "hv_nopvspin",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[X86,HYPER_V] Disables the paravirt spinlock optimizations which allow the hypervisor to 'idle' the ..."
+  },
+  {
+    "name": "idle",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[X86] Format: idle=poll, idle=halt, idle=nomwait Poll forces a polling idle loop that can slightly i..."
+  },
+  {
+    "name": "ihash_entries",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of hash buckets for inode cache...."
+  },
+  {
+    "name": "indirect_target_selection",
+    "keywords": [
+      "isolation"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86,Intel] Mitigation control for Indirect Target Selection(ITS) bug in Intel CPUs. Updated microco..."
+  },
+  {
+    "name": "init_on_alloc",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[MM] Fill newly allocated pages and heap objects with zeroes. Format: 0 | 1 Default set by CONFIG_IN..."
+  },
+  {
+    "name": "init_on_free",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[MM] Fill freed pages and heap objects with zeroes. Format: 0 | 1 Default set by CONFIG_INIT_ON_FREE..."
+  },
+  {
+    "name": "intel_pstate",
+    "keywords": [
+      "pstate"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86] disable Do not enable intel_pstate as the default scaling driver for the supported processors ..."
+  },
+  {
+    "name": "intremap",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86-64, Intel-IOMMU] on\tenable Interrupt Remapping (default) off\tdisable Interrupt Remapping nosid\t..."
+  },
+  {
+    "name": "iommu",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86] off force noforce biomerge panic nopanic merge nomerge soft pt\t\t[X86] nopt\t\t[X86] nobypass\t[PP..."
+  },
+  {
+    "name": "iommu.forcedac",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[ARM64, X86] Control IOVA allocation for PCI devices. Format: { \"0\" | \"1\" } 0 - Try to allocate a 32..."
+  },
+  {
+    "name": "iommu.passthrough",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [ARM64, X86] Configure DMA to bypass the IOMMU by default. Format: { \"0\" | \"1\" } 0 - Use IOMMU tran..."
+  },
+  {
+    "name": "irqchip.gicv2_force_probe",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [ARM, ARM64] Format: <bool> Force the kernel to look for the second 4kB page of a GICv2 controller ..."
+  },
+  {
+    "name": "js",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[HW,JOY] Analog joystick See Documentation/input/joydev/joystick.rst. nokaslr\t\t[KNL] When CONFIG_RAN..."
+  },
+  {
+    "name": "kernelcore",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL,X86,IA-64,PPC] Format: nn[KMGTPE] | nn% | \"mirror\" This parameter specifies the amount of memor..."
+  },
+  {
+    "name": "kvm_cma_resv_ratio",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[PPC] Reserves given percentage from system memory area for contiguous memory allocation for KVM has..."
+  },
+  {
+    "name": "kvm-intel.ept",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KVM,Intel] Disable extended page tables (virtualized MMU) support on capable Intel chips. Default i..."
+  },
+  {
+    "name": "kvm-intel.unrestricted_guest",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [KVM,Intel] Disable unrestricted guest feature (virtualized real and unpaged mode) on capable Intel..."
+  },
+  {
+    "name": "kvm-intel.vmentry_l1d_flush",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "Mitigation for L1 Terminal Fault CVE-2018-3620. Valid arguments: never, cond, always always: L1D cac..."
+  },
+  {
+    "name": "l1d_flush",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86,INTEL] Control mitigation for L1D based snooping vulnerability. Certain CPUs are vulnerable to ..."
+  },
+  {
+    "name": "locktorture.stutter",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Time (s) to stutter testing, for example, specifying five seconds causes the test to run for f..."
+  },
+  {
+    "name": "mds",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86,INTEL] Control mitigation for the Micro-architectural Data Sampling (MDS) vulnerability. Certai..."
+  },
+  {
+    "name": "mem",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[BUGS=X86-32] Disable usage of 4MB pages for kernel memory...."
+  },
+  {
+    "name": "mem_sleep_default",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[SUSPEND] Default system suspend mode: s2idle  - Suspend-To-Idle shallow - Power-On Suspend or equiv..."
+  },
+  {
+    "name": "movable_node",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Boot-time switch to make hotplugable memory NUMA nodes to be movable. This means that the memo..."
+  },
+  {
+    "name": "nfs.cache_getent",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [NFS] sets the pathname to the program which is used to update the NFS client cache entries...."
+  },
+  {
+    "name": "nfs.cache_getent_timeout",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [NFS] sets the timeout after which an attempt to update a cache entry is deemed to have failed...."
+  },
+  {
+    "name": "nfs.idmap_cache_timeout",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [NFS] set the maximum lifetime for idmapper cache entries...."
+  },
+  {
+    "name": "nmi_backtrace.backtrace_idle",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Dump stacks even of idle CPUs in response to an NMI stack-backtrace request...."
+  },
+  {
+    "name": "no_file_caps",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "Tells the kernel not to honor file capabilities.  The only way then for a file to be executed with p..."
+  },
+  {
+    "name": "nohz",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Boottime enable/disable dynamic ticks Valid arguments: on, off Default: on..."
+  },
+  {
+    "name": "nonmi_ipi",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[X86] Disable using NMI IPIs during panic/reboot to shutdown the other cpus.  Instead use the REBOOT..."
+  },
+  {
+    "name": "numa",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL, ARM64, PPC, RISCV, SPARC, X86] Disable NUMA, Only set up a single NUMA node spanning all memor..."
+  },
+  {
+    "name": "numa_balancing",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,ARM64,PPC,RISCV,S390,X86] Enable or disable automatic NUMA balancing. Allowed values are enable..."
+  },
+  {
+    "name": "numa_zonelist_order",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL, BOOT] Select zonelist order for NUMA. 'node', 'default' can be specified This can be set from ..."
+  },
+  {
+    "name": "page_owner",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KNL] Boot-time page_owner enabling option. Storage of the information about who allocated each page..."
+  },
+  {
+    "name": "page_poison",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Boot-time parameter changing the state of poisoning on the buddy allocator, available with CON..."
+  },
+  {
+    "name": "page_reporting.page_reporting_order",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [KNL] Minimal page reporting order Format: <integer> Adjust the minimal page reporting order. The p..."
+  },
+  {
+    "name": "percpu_alloc",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "Select which percpu first chunk allocator to use. Currently supported values are \"embed\" and \"page\"...."
+  },
+  {
+    "name": "powersave",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[PPC] This option disables power saving features. It specifically disables cpuidle and sets the plat..."
+  },
+  {
+    "name": "preempt",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KNL] Select preemption mode if you have CONFIG_PREEMPT_DYNAMIC none - Limited to cond_resched() cal..."
+  },
+  {
+    "name": "processor.max_cstate",
+    "keywords": [
+      "cstate"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[HW,ACPI] Limit processor to maximum C-state max_cstate=9 overrides any DMI blacklist limit...."
+  },
+  {
+    "name": "profile",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL] Enable kernel profiling via /proc/profile Format: [<profiletype>,]<number> Param: <profiletype..."
+  },
+  {
+    "name": "rcu_nocb_poll",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Rather than requiring that offloaded CPUs (specified by rcu_nocbs= above) explicitly awaken th..."
+  },
+  {
+    "name": "rcutree.blimit",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set maximum number of finished RCU callbacks to process in one batch...."
+  },
+  {
+    "name": "rcutree.dump_tree",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Dump the structure of the rcu_node combining tree out at early boot.  This is used for diagnos..."
+  },
+  {
+    "name": "rcutree.gp_cleanup_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the number of jiffies to delay each step of RCU grace-period cleanup...."
+  },
+  {
+    "name": "rcutree.gp_init_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the number of jiffies to delay each step of RCU grace-period initialization...."
+  },
+  {
+    "name": "rcutree.gp_preinit_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the number of jiffies to delay each step of RCU grace-period pre-initialization, that is, ..."
+  },
+  {
+    "name": "rcutree.use_softirq",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] If set to zero, move all RCU_SOFTIRQ processing to per-CPU rcuc kthreads.  Defaults to a non-z..."
+  },
+  {
+    "name": "rcutree.jiffies_till_first_fqs",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set delay from grace-period initialization to first attempt to force quiescent states. Units a..."
+  },
+  {
+    "name": "rcutree.jiffies_till_next_fqs",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set delay between subsequent attempts to force quiescent states.  Units are jiffies, minimum v..."
+  },
+  {
+    "name": "rcutree.rcu_nocb_gp_stride",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the number of NOCB callback kthreads in each group, which defaults to the square root of t..."
+  },
+  {
+    "name": "rcutree.qhimark",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KNL] Set threshold of queued RCU callbacks beyond which batch limiting is disabled...."
+  },
+  {
+    "name": "rcutree.qlowmark",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KNL] Set threshold of queued RCU callbacks below which batch limiting is re-enabled...."
+  },
+  {
+    "name": "rcutree.rcu_kick_kthreads",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Cause the grace-period kthread to get an extra wake_up() if it sleeps three times longer than ..."
+  },
+  {
+    "name": "rcutree.rcu_unlock_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] In CONFIG_RCU_STRICT_GRACE_PERIOD=y kernels, this specifies an rcu_read_unlock()-time delay in..."
+  },
+  {
+    "name": "rcutree.sysrq_rcu",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Commandeer a sysrq key to dump out Tree RCU's rcu_node tree with an eye towards determining wh..."
+  },
+  {
+    "name": "rcuscale.gp_async",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Measure performance of asynchronous grace-period primitives such as call_rcu()...."
+  },
+  {
+    "name": "rcuscale.gp_async_max",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Specify the maximum number of outstanding callbacks per writer thread.  When a writer thread e..."
+  },
+  {
+    "name": "rcuscale.gp_exp",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Measure performance of expedited synchronous grace-period primitives...."
+  },
+  {
+    "name": "rcuscale.holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set test-start holdoff period.  The purpose of this parameter is to delay the start of the tes..."
+  },
+  {
+    "name": "rcuscale.kfree_rcu_test",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set to measure performance of kfree_rcu() flooding...."
+  },
+  {
+    "name": "rcuscale.kfree_rcu_test_double",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Test the double-argument variant of kfree_rcu(). If this parameter has the same value as rcusc..."
+  },
+  {
+    "name": "rcuscale.kfree_rcu_test_single",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Test the single-argument variant of kfree_rcu(). If this parameter has the same value as rcusc..."
+  },
+  {
+    "name": "rcuscale.kfree_nthreads",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] The number of threads running loops of kfree_rcu()...."
+  },
+  {
+    "name": "rcuscale.kfree_alloc_num",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Number of allocations and frees done in an iteration...."
+  },
+  {
+    "name": "rcuscale.kfree_loops",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Number of loops doing rcuscale.kfree_alloc_num number of allocations and frees...."
+  },
+  {
+    "name": "rcuscale.nreaders",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of RCU readers.  The value -1 selects N, where N is the number of CPUs.  A value \"n..."
+  },
+  {
+    "name": "rcuscale.nwriters",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of RCU writers.  The values operate the same as for rcuscale.nreaders. N, where N i..."
+  },
+  {
+    "name": "rcuscale.perf_type",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Specify the RCU implementation to test...."
+  },
+  {
+    "name": "rcuscale.shutdown",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Shut the system down after performance tests complete.  This is useful for hands-off automated..."
+  },
+  {
+    "name": "rcuscale.verbose",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Enable additional printk() statements...."
+  },
+  {
+    "name": "rcuscale.writer_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Write-side holdoff between grace periods, in microseconds.  The default of zero says no holdof..."
+  },
+  {
+    "name": "rcutorture.fqs_duration",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set duration of force_quiescent_state bursts in microseconds...."
+  },
+  {
+    "name": "rcutorture.fqs_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set holdoff time within force_quiescent_state bursts in microseconds...."
+  },
+  {
+    "name": "rcutorture.fqs_stutter",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set wait time between force_quiescent_state bursts in seconds...."
+  },
+  {
+    "name": "rcutorture.fwd_progress",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Enable RCU grace-period forward-progress testing for the types of RCU supporting this notion...."
+  },
+  {
+    "name": "rcutorture.fwd_progress_div",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Specify the fraction of a CPU-stall-warning period to do tight-loop forward-progress testing...."
+  },
+  {
+    "name": "rcutorture.fwd_progress_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Number of seconds to wait between successive forward-progress tests...."
+  },
+  {
+    "name": "rcutorture.gp_cond",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use conditional/asynchronous update-side primitives, if available...."
+  },
+  {
+    "name": "rcutorture.gp_exp",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use expedited update-side primitives, if available...."
+  },
+  {
+    "name": "rcutorture.gp_normal",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use normal (non-expedited) asynchronous update-side primitives, if available...."
+  },
+  {
+    "name": "rcutorture.gp_sync",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use normal (non-expedited) synchronous update-side primitives, if available.  If all of rcutor..."
+  },
+  {
+    "name": "rcutorture.irqreader",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Run RCU readers from irq handlers, or, more accurately, from a timer handler.  Not all RCU fla..."
+  },
+  {
+    "name": "rcutorture.leakpointer",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Leak an RCU-protected pointer out of the reader. This can of course result in splats, and is i..."
+  },
+  {
+    "name": "rcutorture.n_barrier_cbs",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set callbacks/threads for rcu_barrier() testing...."
+  },
+  {
+    "name": "rcutorture.nfakewriters",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of concurrent RCU writers.  These just stress RCU, they don't participate in the ac..."
+  },
+  {
+    "name": "rcutorture.nocbs_nthreads",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of RCU callback-offload togglers. Zero (the default) disables toggling...."
+  },
+  {
+    "name": "rcutorture.nocbs_toggle",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the delay in milliseconds between successive callback-offload toggling attempts...."
+  },
+  {
+    "name": "rcutorture.nreaders",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set number of RCU readers.  The value -1 selects N-1, where N is the number of CPUs.  A value ..."
+  },
+  {
+    "name": "rcutorture.object_debug",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Enable debug-object double-call_rcu() testing...."
+  },
+  {
+    "name": "rcutorture.onoff_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set time (s) after boot for CPU-hotplug testing...."
+  },
+  {
+    "name": "rcutorture.onoff_interval",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set time (jiffies) between CPU-hotplug operations, or zero to disable CPU-hotplug testing...."
+  },
+  {
+    "name": "rcutorture.read_exit",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set the number of read-then-exit kthreads used to test the interaction of RCU updaters and tas..."
+  },
+  {
+    "name": "rcutorture.read_exit_burst",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] The number of times in a given read-then-exit episode that a set of read-then-exit kthreads is..."
+  },
+  {
+    "name": "rcutorture.read_exit_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] The delay, in seconds, between successive read-then-exit testing episodes...."
+  },
+  {
+    "name": "rcutorture.shutdown_secs",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set time (s) after boot system shutdown.  This is useful for hands-off automated testing...."
+  },
+  {
+    "name": "rcutorture.stall_cpu",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Duration of CPU stall (s) to test RCU CPU stall warnings, zero to disable...."
+  },
+  {
+    "name": "rcutorture.stall_cpu_block",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Sleep while stalling if set.  This will result in warnings from preemptible RCU in addition to..."
+  },
+  {
+    "name": "rcutorture.stall_cpu_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Time to wait (s) after boot before inducing stall...."
+  },
+  {
+    "name": "rcutorture.stall_cpu_irqsoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Disable interrupts while stalling if set...."
+  },
+  {
+    "name": "rcutorture.stall_gp_kthread",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Duration (s) of forced sleep within RCU grace-period kthread to test RCU CPU stall warnings, z..."
+  },
+  {
+    "name": "rcutorture.stat_interval",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Time (s) between statistics printk()s...."
+  },
+  {
+    "name": "rcutorture.test_boost",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Test RCU priority boosting?  0=no, 1=maybe, 2=yes. \"Maybe\" means test if the RCU implementatio..."
+  },
+  {
+    "name": "rcutorture.test_boost_duration",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Duration (s) of each individual boost test...."
+  },
+  {
+    "name": "rcutorture.test_boost_interval",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Interval (s) between each boost test...."
+  },
+  {
+    "name": "rcutorture.torture_type",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Specify the RCU implementation to test...."
+  },
+  {
+    "name": "rcutorture.verbose",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Enable additional printk() statements...."
+  },
+  {
+    "name": "rcupdate.rcu_cpu_stall_ftrace_dump",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Dump ftrace buffer after reporting RCU CPU stall warning...."
+  },
+  {
+    "name": "rcupdate.rcu_cpu_stall_suppress",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Suppress RCU CPU stall warning messages...."
+  },
+  {
+    "name": "rcupdate.rcu_cpu_stall_suppress_at_boot",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Suppress RCU CPU stall warning messages and rcutorture writer stall warnings that occur during..."
+  },
+  {
+    "name": "rcupdate.rcu_cpu_stall_timeout",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set timeout for RCU CPU stall warning messages...."
+  },
+  {
+    "name": "rcupdate.rcu_expedited",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use expedited grace-period primitives, for example, synchronize_rcu_expedited() instead of syn..."
+  },
+  {
+    "name": "rcupdate.rcu_normal",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Use only normal grace-period primitives, for example, synchronize_rcu() instead of synchronize..."
+  },
+  {
+    "name": "rcupdate.rcu_normal_after_boot",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Once boot has completed (that is, after rcu_end_inkernel_boot() has been invoked), use only no..."
+  },
+  {
+    "name": "rcupdate.rcu_task_ipi_delay",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set time in jiffies during which RCU tasks will avoid sending IPIs, starting with the beginnin..."
+  },
+  {
+    "name": "rcupdate.rcu_task_stall_timeout",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Set timeout in jiffies for RCU task stall warning messages.  Disable with a value less than or..."
+  },
+  {
+    "name": "rcupdate.rcu_self_test",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Run the RCU early boot self tests..."
+  },
+  {
+    "name": "relax_domain_level",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [KNL, SMP] Set scheduler's default relax_domain_level. See Documentation/admin-guide/cgroup-v1/cpus..."
+  },
+  {
+    "name": "resume_offset",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[SWSUSP] Specify the offset from the beginning of the partition given by \"resume=\" at which the swap..."
+  },
+  {
+    "name": "hibernate",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[HIBERNATION] noresume\tDon't check if there's a hibernation image present during boot. nocompress\tDo..."
+  },
+  {
+    "name": "rhash_entries",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,NET] Set number of hash buckets for route cache..."
+  },
+  {
+    "name": "s390_iommu",
+    "keywords": [
+      "iommu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[HW,S390] Set s390 IOTLB flushing mode strict With strict flushing every unmap operation will result..."
+  },
+  {
+    "name": "sched_verbose",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Enables verbose scheduler debug messages...."
+  },
+  {
+    "name": "schedstats",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL,X86] Enable or disable scheduled statistics. Allowed values are enable and disable. This featur..."
+  },
+  {
+    "name": "sched_thermal_decay_shift",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": " [KNL, SMP] Set a decay shift for scheduler thermal pressure signal. Thermal pressure signal follows..."
+  },
+  {
+    "name": "scftorture.longwait",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[KNL] Request ridiculously long waits randomly selected up to the chosen limit in seconds.  Zero (th..."
+  },
+  {
+    "name": "slub_debug[",
+    "keywords": [
+      "slub"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[MM, SLUB] Enabling slub_debug allows one to determine the culprit if slab objects become corrupted...."
+  },
+  {
+    "name": "slub_max_order",
+    "keywords": [
+      "slub"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[MM, SLUB] Determines the maximum allowed order for slabs. A high setting may cause OOMs due to memo..."
+  },
+  {
+    "name": "slub_min_objects",
+    "keywords": [
+      "slub"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[MM, SLUB] The minimum number of objects per slab. SLUB will increase the slab order up to slub_max_..."
+  },
+  {
+    "name": "slub_merge",
+    "keywords": [
+      "slub"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[MM, SLUB] Same with slab_merge...."
+  },
+  {
+    "name": "slub_nomerge",
+    "keywords": [
+      "slub"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[MM, SLUB] Same with slab_nomerge. This is supported for legacy. See slab_nomerge for more informati..."
+  },
+  {
+    "name": "spec_store_bypass_disable",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [HW] Control Speculative Store Bypass (SSB) Disable mitigation (Speculative Store Bypass vulnerabil..."
+  },
+  {
+    "name": "split_lock_detect",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": " [X86] Enable split lock detection or bus lock detection When enabled (and if hardware support is pr..."
+  },
+  {
+    "name": "srcutree.counter_wrap_check",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Specifies how frequently to check for grace-period sequence counter wrap for the srcu_data str..."
+  },
+  {
+    "name": "srcutree.exp_holdoff",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": "[KNL] Specifies how many nanoseconds must elapse since the end of the last SRCU grace period for a g..."
+  },
+  {
+    "name": "stack_guard_gap",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[MM] override the default stack gap protection. The value is in page units and it defines how many p..."
+  },
+  {
+    "name": "sunrpc.pool_mode",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [NFS] Control how the NFS server code allocates CPUs to service thread pools.  Depending on how man..."
+  },
+  {
+    "name": "swiotlb",
+    "keywords": [
+      "swiotlb"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[ARM,IA-64,PPC,MIPS,X86] Format: { <int> | force | noforce } <int> -- Number of I/O TLB slabs force ..."
+  },
+  {
+    "name": "topology",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[S390] Format: {off | on} Specify if the kernel should make use of the cpu topology information if t..."
+  },
+  {
+    "name": "topology_updates",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[KNL, PPC, NUMA] Format: {off} Specify if the kernel should ignore (off) topology updates sent by th..."
+  },
+  {
+    "name": "tp_printk[FTRACE]",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " Have the tracepoints sent to printk as well as the tracing ring buffer. This is useful for early bo..."
+  },
+  {
+    "name": "tsa",
+    "keywords": [
+      "sched"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86] Control mitigation for Transient Scheduler Attacks on AMD CPUs. Search the following in your f..."
+  },
+  {
+    "name": "tsx_async_abort",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[X86,INTEL] Control mitigation for the TSX Async Abort (TAA) vulnerability. Similar to Micro-archite..."
+  },
+  {
+    "name": "turbografx.map[2|3]",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "integer/range",
+    "description_snippet": "[HW,JOY] TurboGraFX parallel port interface Format: <port#>,<js1>,<js2>,<js3>,<js4>,<js5>,<js6>,<js7..."
+  },
+  {
+    "name": "uhci-hcd.ignore_oc",
+    "keywords": [
+      "rcu"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [USB] Ignore overcurrent events (default N). Some badly-designed motherboards generate lots of bogu..."
+  },
+  {
+    "name": "usbcore.autosuspend",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [USB] The autosuspend time delay (in seconds) used for newly-detected USB devices (default 2).  Thi..."
+  },
+  {
+    "name": "usbhid.jspoll",
+    "keywords": [
+      "tick"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [USBHID] The interval which joysticks are to be polled at...."
+  },
+  {
+    "name": "usb-storage.quirks",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [UMS] A list of quirks entries to supplement or override the built-in unusual_devs list.  List entr..."
+  },
+  {
+    "name": "userpte",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": " [X86] Flags controlling user PTE allocations. nohigh = do not allocate PTE pages in HIGHMEM regardl..."
+  },
+  {
+    "name": "vm_debug[",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "boolean (switch)",
+    "description_snippet": "[KNL] Available with CONFIG_DEBUG_VM=y. May slow down system boot speed, especially when enabled on ..."
+  },
+  {
+    "name": "vsyscall",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86-64] Controls the behavior of vsyscalls (i.e. calls to fixed addresses of 0xffffffffff600x00 fro..."
+  },
+  {
+    "name": "workqueue.disable_numa",
+    "keywords": [
+      "numa"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " By default, all work items queued to unbound workqueues are affine to the NUMA nodes they're issued..."
+  },
+  {
+    "name": "workqueue.power_efficient",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " Per-cpu workqueues are generally preferred because they show better performance thanks to cache loc..."
+  },
+  {
+    "name": "workqueue.debug_force_rr_cpu",
+    "keywords": [
+      "cache"
+    ],
+    "inferred_type": "boolean (flag)",
+    "description_snippet": " Workqueue used to implicitly guarantee that work items queued without explicit CPU specified are pu..."
+  },
+  {
+    "name": "xen_scrub_pages",
+    "keywords": [
+      "page"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[XEN] Boolean option to control scrubbing pages before giving them back to Xen, for use by other dom..."
+  },
+  {
+    "name": "nopv",
+    "keywords": [
+      "idle"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86,XEN,KVM,HYPER_V,VMWARE] Disables the PV optimizations forcing the guest to run as generic guest..."
+  },
+  {
+    "name": "amd_pstate",
+    "keywords": [
+      "pstate"
+    ],
+    "inferred_type": "unknown",
+    "description_snippet": "[X86] disable Do not enable amd_pstate as the default scaling driver for the supported processors pa..."
+  }
+]

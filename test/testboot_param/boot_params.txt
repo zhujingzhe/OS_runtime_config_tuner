@@ -1,0 +1,11 @@
+# Boot参数配置文件
+# 在这里填写要注入的boot参数，每行一个
+# 格式：参数名=参数值 或 仅参数名
+
+# 示例：
+# mitigations=off
+# audit=0
+# quiet
+
+mitigations=off
+cpuidle.off=1

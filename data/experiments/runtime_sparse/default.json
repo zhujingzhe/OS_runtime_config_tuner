@@ -1,0 +1,106 @@
+[
+  {
+    "fio_randread_clat_p99_usec": 293.20533333333333,
+    "fio_randread_iops": 319933.30000399996,
+    "netperf_tcp_rr_trans_sec": 131072.0,
+    "netperf_tcp_stream_mbps": 64108.47666666667,
+    "schbench_wakeup_p999_usec": 6557.333333333333,
+    "schbench_wakeup_p99_usec": 4313.333333333333,
+    "stream_triad_mib_sec": 54924.9,
+    "sysbench_cpu_events_sec": 21194.87,
+    "sysbench_memory_mib_sec": 36378.263333333336,
+    "sysbench_threads_avg_latency_ms": 0.3666666666666667
+  },
+  {
+    "fio_randread_clat_p99_usec": {
+      "n": 3,
+      "mean": 293.20533333333333,
+      "std": 49.49568730034299,
+      "ci95_lower": 170.24130622588575,
+      "ci95_upper": 416.1693604407809,
+      "ci95_half_width": 122.96402710744758,
+      "confidence": 0.5806214514943535
+    },
+    "fio_randread_iops": {
+      "n": 3,
+      "mean": 319933.30000399996,
+      "std": 25982.705417000012,
+      "ci95_lower": 255383.4721809469,
+      "ci95_upper": 384483.127827053,
+      "ci95_half_width": 64549.82782305307,
+      "confidence": 0.7982397336499638
+    },
+    "netperf_tcp_rr_trans_sec": {
+      "n": 3,
+      "mean": 131072.0,
+      "std": 0.0,
+      "ci95_lower": 131072.0,
+      "ci95_upper": 131072.0,
+      "ci95_half_width": 0.0,
+      "confidence": 1.0
+    },
+    "netperf_tcp_stream_mbps": {
+      "n": 3,
+      "mean": 64108.47666666667,
+      "std": 3349.1609201758793,
+      "ci95_lower": 55788.028226851646,
+      "ci95_upper": 72428.92510648169,
+      "ci95_half_width": 8320.44843981502,
+      "confidence": 0.8702129753748891
+    },
+    "schbench_wakeup_p999_usec": {
+      "n": 3,
+      "mean": 6557.333333333333,
+      "std": 201.32891827388667,
+      "ci95_lower": 6057.164209225186,
+      "ci95_upper": 7057.50245744148,
+      "ci95_half_width": 500.16912410814723,
+      "confidence": 0.9237237000648413
+    },
+    "schbench_wakeup_p99_usec": {
+      "n": 3,
+      "mean": 4313.333333333333,
+      "std": 626.767367795527,
+      "ci95_lower": 2756.2312137888957,
+      "ci95_upper": 5870.43545287777,
+      "ci95_half_width": 1557.102119544437,
+      "confidence": 0.6390025997964983
+    },
+    "stream_triad_mib_sec": {
+      "n": 3,
+      "mean": 54924.9,
+      "std": 236.58345250672227,
+      "ci95_lower": 54337.14668948059,
+      "ci95_upper": 55512.65331051941,
+      "ci95_half_width": 587.7533105194104,
+      "confidence": 0.989298964394666
+    },
+    "sysbench_cpu_events_sec": {
+      "n": 3,
+      "mean": 21194.87,
+      "std": 1705.2911828482536,
+      "ci95_lower": 16958.349958133826,
+      "ci95_upper": 25431.390041866172,
+      "ci95_half_width": 4236.520041866172,
+      "confidence": 0.8001157807589208
+    },
+    "sysbench_memory_mib_sec": {
+      "n": 3,
+      "mean": 36378.263333333336,
+      "std": 2748.5233361267547,
+      "ci95_lower": 29550.00179292635,
+      "ci95_upper": 43206.52487374032,
+      "ci95_half_width": 6828.261540406987,
+      "confidence": 0.8122983090797997
+    },
+    "sysbench_threads_avg_latency_ms": {
+      "n": 3,
+      "mean": 0.3666666666666667,
+      "std": 0.025166114784235825,
+      "ci95_lower": 0.3041455261531483,
+      "ci95_upper": 0.42918780718018507,
+      "ci95_half_width": 0.06252114051351838,
+      "confidence": 0.8294877985994953
+    }
+  }
+]

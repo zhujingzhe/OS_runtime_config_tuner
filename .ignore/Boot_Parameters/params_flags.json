@@ -1,0 +1,1222 @@
+[
+    {
+        "name": "acpi_force_32bit_fadt_addr",
+        "full_text": "acpi_force_32bit_fadt_addr",
+        "description": " force FADT to use 32 bit addresses rather than the 64 bit X_* addresses. Some firmware have broken 64 bit addresses for force ACPI ignore these and use the older legacy 32 bit addresses."
+    },
+    {
+        "name": "acpica_no_return_repair",
+        "full_text": "acpica_no_return_repair",
+        "description": "[HW, ACPI] Disable AML predefined validation mechanism This mechanism can repair the evaluation result to make the return objects more ACPI specification compliant. This option is useful for developers to identify the root cause of an AML interpreter issue when the issue has something to do with the repair mechanism."
+    },
+    {
+        "name": "acpi_force_table_verification",
+        "full_text": "acpi_force_table_verification",
+        "description": "[HW,ACPI] Enable table checksum verification during early stage. By default, this is disabled due to x86 early mapping size limitation."
+    },
+    {
+        "name": "acpi_irq_balance",
+        "full_text": "acpi_irq_balance",
+        "description": "[HW,ACPI] ACPI will balance active IRQs default in APIC mode"
+    },
+    {
+        "name": "acpi_irq_nobalance",
+        "full_text": "acpi_irq_nobalance",
+        "description": "[HW,ACPI] ACPI will not move active IRQs (default) default in PIC mode"
+    },
+    {
+        "name": "acpi_no_auto_serialize",
+        "full_text": "acpi_no_auto_serialize",
+        "description": "[HW,ACPI] Disable auto-serialization of AML methods AML control methods that contain the opcodes to create named objects will be marked as \"Serialized\" by the auto-serialization feature. This feature is enabled by default. This option allows to turn off the feature."
+    },
+    {
+        "name": "acpi_no_memhotplug",
+        "full_text": "acpi_no_memhotplug",
+        "description": "[ACPI] Disable memory hotplug.  Useful for kdump kernels."
+    },
+    {
+        "name": "acpi_no_static_ssdt",
+        "full_text": "acpi_no_static_ssdt",
+        "description": "[HW,ACPI] Disable installation of static SSDTs at early boot time By default, SSDTs contained in the RSDT/XSDT will be installed automatically and they will appear under /sys/firmware/acpi/tables. This option turns off this feature. Note that specifying this option does not affect dynamic table installation which will install SSDT tables to /sys/firmware/acpi/tables/dynamic."
+    },
+    {
+        "name": "acpi_no_watchdog",
+        "full_text": "acpi_no_watchdog",
+        "description": "[HW,ACPI,WDT] Ignore the ACPI-based watchdog interface (WDAT) and let a native driver control the watchdog device instead."
+    },
+    {
+        "name": "acpi_rev_override",
+        "full_text": "acpi_rev_override",
+        "description": "[ACPI] Override the _REV object to return 5 (instead of 2 which is mandated by ACPI 6) as the supported ACPI specification revision (when using this switch, it may be necessary to carry out a cold reboot _twice_ in a row to make it take effect on the platform firmware)."
+    },
+    {
+        "name": "acpi_pm_good",
+        "full_text": "acpi_pm_good",
+        "description": "[X86] Override the pmtimer bug detection: force the kernel to assume that this machine's pmtimer latches its value and always returns good values."
+    },
+    {
+        "name": "acpi_skip_timer_override",
+        "full_text": "acpi_skip_timer_override",
+        "description": "[HW,ACPI] Recognize and ignore IRQ0/pin2 Interrupt Override. For broken nForce2 BIOS resulting in XT-PIC timer."
+    },
+    {
+        "name": "acpi_use_timer_override",
+        "full_text": "acpi_use_timer_override",
+        "description": "[HW,ACPI] Use timer override. For some broken Nvidia NF5 boards that require a timer override, but don't have HPET"
+    },
+    {
+        "name": "add_efi_memmap",
+        "full_text": "add_efi_memmap",
+        "description": "[EFI; X86] Include EFI memory map in kernel's map of available physical RAM."
+    },
+    {
+        "name": "ALSA",
+        "full_text": "ALSA",
+        "description": "[HW,ALSA] See Documentation/sound/alsa-configuration.rst"
+    },
+    {
+        "name": "alloc_snapshot",
+        "full_text": "alloc_snapshot",
+        "description": "[FTRACE] Allocate the ftrace snapshot buffer on boot up when the main buffer is allocated. This is handy if debugging and you need to use tracing_snapshot() on boot up, and do not want to use tracing_snapshot_alloc() as it needs to be done where GFP_KERNEL allocations are allowed."
+    },
+    {
+        "name": "allow_mismatched_32bit_el0",
+        "full_text": "allow_mismatched_32bit_el0",
+        "description": "[ARM64] Allow execve() of 32-bit applications and setting of the PER_LINUX32 personality on systems where only a strict subset of the CPUs support 32-bit EL0. When this parameter is present, the set of CPUs supporting 32-bit EL0 is indicated by /sys/devices/system/cpu/aarch32_el0 and hot-unplug operations may be restricted. See Documentation/arm64/asymmetric-32bit.rst for more information."
+    },
+    {
+        "name": "arm64.nobti",
+        "full_text": "arm64.nobti",
+        "description": "[ARM64] Unconditionally disable Branch Target Identification support"
+    },
+    {
+        "name": "arm64.nopauth",
+        "full_text": "arm64.nopauth",
+        "description": "[ARM64] Unconditionally disable Pointer Authentication support"
+    },
+    {
+        "name": "arm64.nomte",
+        "full_text": "arm64.nomte",
+        "description": "[ARM64] Unconditionally disable Memory Tagging Extension support"
+    },
+    {
+        "name": "bert_disable",
+        "full_text": "bert_disable",
+        "description": "[ACPI] Disable BERT OS support on buggy BIOSes."
+    },
+    {
+        "name": "bgrt_disable",
+        "full_text": "bgrt_disable",
+        "description": "[ACPI][X86] Disable BGRT to avoid flickering OEM logo."
+    },
+    {
+        "name": "bulk_remove",
+        "full_text": "bulk_remove=off",
+        "description": "[PPC]  This parameter disables the use of the pSeries firmware feature for flushing multiple hpte entries at a time."
+    },
+    {
+        "name": "ccw_timeout_log",
+        "full_text": "ccw_timeout_log",
+        "description": "[S390] See Documentation/s390/common_io.rst for details."
+    },
+    {
+        "name": "clk_ignore_unused",
+        "full_text": "clk_ignore_unused",
+        "description": " [CLK] Prevents the clock framework from automatically gating clocks that have not been explicitly enabled by a Linux device driver but are enabled in hardware at reset or by the bootloader/firmware. Note that this does not force such clocks to be always-on nor does it reserve those clocks in any way. This parameter is useful for debug and development, but should not be needed on a platform with proper driver support.  For more information, see Documentation/driver-api/clk.rst."
+    },
+    {
+        "name": "clearcpuid",
+        "full_text": "clearcpuid=BITNUM[,BITNUM...]",
+        "description": "[X86] Disable CPUID feature X for the kernel. See arch/x86/include/asm/cpufeatures.h for the valid bit numbers. Note the Linux specific bits are not necessarily stable over kernel options, but the vendor specific ones should be. Also note that user programs calling CPUID directly or using the feature without checking anything will still see it. This just prevents it from being used by the kernel or shown in /proc/cpuinfo. Also note the kernel might malfunction if you disable some critical bits."
+    },
+    {
+        "name": "cma",
+        "full_text": "cma=nn[MG]@[start[MG][-end[MG]]]",
+        "description": " [KNL,CMA] Sets the size of kernel global memory area for contiguous memory allocations and optionally the placement constraint by the physical address range of memory allocations. A value of 0 disables CMA altogether. For more information, see kernel/dma/contiguous.c"
+    },
+    {
+        "name": "cma_pernuma",
+        "full_text": "cma_pernuma=nn[MG]",
+        "description": " [ARM64,KNL,CMA] Sets the size of kernel per-numa memory area for contiguous memory allocations. A value of 0 disables per-numa CMA altogether. And If this option is not specificed, the default value is 0. With per-numa CMA enabled, DMA users on node nid will first try to allocate buffer from the pernuma area which is located in node nid, if the allocation fails, they will fallback to the global default memory area."
+    },
+    {
+        "name": "coherent_pool",
+        "full_text": "coherent_pool=nn[KMG]",
+        "description": "[ARM,KNL] Sets the size of memory pool for coherent, atomic dma allocations, by default set to 256K."
+    },
+    {
+        "name": "coresight_cpu_debug.enable",
+        "full_text": "coresight_cpu_debug.enable",
+        "description": " [ARM,ARM64] Format: <bool> Enable/disable the CPU sampling based debugging. 0: default value, disable debugging 1: enable debugging at boot time"
+    },
+    {
+        "name": "cpuidle.off",
+        "full_text": "cpuidle.off=1",
+        "description": "[CPU_IDLE] disable the cpuidle sub-system"
+    },
+    {
+        "name": "cpufreq.off",
+        "full_text": "cpufreq.off=1",
+        "description": "[CPU_FREQ] disable the cpufreq sub-system"
+    },
+    {
+        "name": "cpu_init_udelay",
+        "full_text": "cpu_init_udelay=N",
+        "description": " [X86] Delay for N microsec between assert and de-assert of APIC INIT to start processors.  This delay occurs on every CPU online, such as boot, and resume from suspend. Default: 10000"
+    },
+    {
+        "name": "crashkernel",
+        "full_text": "crashkernel=size[KMG][@offset[KMG]]",
+        "description": " [KNL] Using kexec, Linux can switch to a 'crash kernel' upon panic. This parameter reserves the physical memory region [offset, offset + size] for that kernel image. If '@offset' is omitted, then a suitable offset is selected automatically. [KNL, X86-64, ARM64] Select a region under 4G first, and fall back to reserve region above 4G when '@offset' hasn't been specified. See Documentation/admin-guide/kdump/kdump.rst for further details."
+    },
+    {
+        "name": "crashkernel",
+        "full_text": "crashkernel=range1:size1[,range2:size2,...][@offset]",
+        "description": " [KNL] Same as above, but depends on the memory in the running system. The syntax of range is start-[end] where start and end are both a memory unit (amount[KMG]). See also Documentation/admin-guide/kdump/kdump.rst for an example."
+    },
+    {
+        "name": "crashkernel",
+        "full_text": "crashkernel=size[KMG],high",
+        "description": " [KNL, X86-64, ARM64] range could be above 4G. Allow kernel to allocate physical memory region from top, so could be above 4G if system have more than 4G ram installed. Otherwise memory region will be allocated below 4G, if available. It will be ignored if crashkernel=X is specified."
+    },
+    {
+        "name": "crashkernel",
+        "full_text": "crashkernel=size[KMG],low",
+        "description": " [KNL, X86-64, ARM64] range under 4G. When crashkernel=X,high is passed, kernel could allocate physical memory region above 4G, that cause second kernel crash on system that require some amount of low memory, e.g. swiotlb requires at least 64M+32K low memory, also enough extra low memory is needed to make sure DMA buffers for 32-bit devices won't run out. Kernel would try to allocate default\tsize of memory below 4G automatically. The default size is\tplatform dependent. --> x86: max(swiotlb_size_or_default() + 8MiB, 256MiB) --> arm64: 128MiB This one lets the user specify own low range under 4G for second kernel instead. 0: to disable low allocation. It will be ignored when crashkernel=X,high is not used or memory reserved is below 4G."
+    },
+    {
+        "name": "cryptomgr.notests",
+        "full_text": "cryptomgr.notests",
+        "description": " [KNL] Disable crypto self-tests"
+    },
+    {
+        "name": "debug",
+        "full_text": "debug",
+        "description": "[KNL] Enable kernel debugging (events log level)."
+    },
+    {
+        "name": "debug_boot_weak_hash",
+        "full_text": "debug_boot_weak_hash",
+        "description": " [KNL] Enable printing [hashed] pointers early in the boot sequence.  If enabled, we use a weak hash instead of siphash to hash pointers.  Use this option if you are seeing instances of '(___ptrval___)') and need to see a value (hashed pointer) instead. Cryptographically insecure, please do not use on production kernels."
+    },
+    {
+        "name": "debug_objects",
+        "full_text": "debug_objects",
+        "description": "[KNL] Enable object debugging"
+    },
+    {
+        "name": "no_debug_objects",
+        "full_text": "no_debug_objects",
+        "description": " [KNL] Disable object debugging"
+    },
+    {
+        "name": "disable_1tb_segments",
+        "full_text": "disable_1tb_segments",
+        "description": "[PPC] Disables the use of 1TB hash page table segments. This causes the kernel to fall back to 256MB segments which can be useful when debugging issues that require an SLB miss to occur."
+    },
+    {
+        "name": "stress_slb",
+        "full_text": "stress_slb",
+        "description": "[PPC] Limits the number of kernel SLB entries, and flushes them frequently to increase the rate of SLB faults on kernel addresses."
+    },
+    {
+        "name": "disable_radix",
+        "full_text": "disable_radix",
+        "description": "[PPC] Disable RADIX MMU mode on POWER9"
+    },
+    {
+        "name": "radix_hcall_invalidate",
+        "full_text": "radix_hcall_invalidate=on",
+        "description": "[PPC/PSERIES] Disable RADIX GTSE feature and use hcall for TLB invalidate."
+    },
+    {
+        "name": "disable_tlbie",
+        "full_text": "disable_tlbie",
+        "description": "[PPC] Disable TLBIE instruction. Currently does not work with KVM, with HASH MMU, or with coherent accelerators."
+    },
+    {
+        "name": "disable_ddw",
+        "full_text": "disable_ddw",
+        "description": "[PPC/PSERIES] Disable Dynamic DMA Window support. Use this to workaround buggy firmware."
+    },
+    {
+        "name": "disable_mtrr_cleanup",
+        "full_text": "disable_mtrr_cleanup",
+        "description": "[X86] The kernel tries to adjust MTRR layout from continuous to discrete, to make X server driver able to add WB entry later. This parameter disables that."
+    },
+    {
+        "name": "disable_mtrr_trim",
+        "full_text": "disable_mtrr_trim",
+        "description": "[X86, Intel and AMD only] By default the kernel will trim any uncacheable memory out of your available memory pool based on MTRR settings.  This parameter disables that behavior, possibly causing your machine to run very slowly."
+    },
+    {
+        "name": "disable_timer_pin_1",
+        "full_text": "disable_timer_pin_1",
+        "description": "[X86] Disable PIN 1 of APIC timer Can be useful to work around chipset bugs."
+    },
+    {
+        "name": "dis_ucode_ldr",
+        "full_text": "dis_ucode_ldr",
+        "description": "[X86] Disable the microcode loader."
+    },
+    {
+        "name": "dma_debug",
+        "full_text": "dma_debug=off",
+        "description": "If the kernel is compiled with DMA_API_DEBUG support, this option disables the debugging code at boot."
+    },
+    {
+        "name": "dma_debug_entries",
+        "full_text": "dma_debug_entries=<number>",
+        "description": " This option allows to tune the number of preallocated entries for DMA-API debugging code. One entry is required per DMA-API allocation. Use this if the DMA-API debugging code disables itself because the architectural default is too low."
+    },
+    {
+        "name": "dma_debug_driver",
+        "full_text": "dma_debug_driver=<driver_name>",
+        "description": " With this option the DMA-API debugging driver filter feature can be enabled at boot time. Just pass the driver to filter for as the parameter. The filter can be disabled or changed to another driver later using sysfs."
+    },
+    {
+        "name": "drm.edid_firmware",
+        "full_text": "drm.edid_firmware=[<connector>:]<file>[,[<connector>:]<file>]",
+        "description": " Broken monitors, graphic adapters, KVMs and EDIDless panels may send no or incorrect EDID data sets. This parameter allows to specify an EDID data sets in the /lib/firmware directory that are used instead. Generic built-in EDID data sets are used, if one of edid/1024x768.bin, edid/1280x1024.bin, edid/1680x1050.bin, or edid/1920x1080.bin is given and no file with the same name exists. Details and instructions how to build your own EDID data are available in Documentation/admin-guide/edid.rst. An EDID data set will only be used for a particular connector, if its name and a colon are prepended to the EDID name. Each connector may use a unique EDID data set by separating the files with a comma.  An EDID data set with no connector name will be used for any connectors not explicitly specified."
+    },
+    {
+        "name": "dump_apple_properties",
+        "full_text": "dump_apple_properties",
+        "description": "[X86] Dump name and content of EFI device properties on x86 Macs.  Useful for driver authors to determine what data is available or for reverse-engineering."
+    },
+    {
+        "name": "dyndbg[",
+        "full_text": "dyndbg[=\"val\"]",
+        "description": "[KNL,DYNAMIC_DEBUG]"
+    },
+    {
+        "name": "<module>.dyndbg[",
+        "full_text": "<module>.dyndbg[=\"val\"]",
+        "description": " Enable debug messages at boot time.  See Documentation/admin-guide/dynamic-debug-howto.rst for details. nopku\t\t[X86] Disable Memory Protection Keys CPU feature found in some Intel CPUs."
+    },
+    {
+        "name": "<module>.async_probe[",
+        "full_text": "<module>.async_probe[=<bool>]",
+        "description": "[KNL] If no <bool> value is specified or if the value specified is not a valid <bool>, enable asynchronous probe on this module.  Otherwise, enable/disable asynchronous probe on this module as indicated by the <bool> value. See also: module.async_probe"
+    },
+    {
+        "name": "early_ioremap_debug",
+        "full_text": "early_ioremap_debug",
+        "description": "[KNL] Enable debug messages in early_ioremap support. This is useful for tracking down temporary early mappings which are not unmapped."
+    },
+    {
+        "name": "efi_no_storage_paranoia",
+        "full_text": "efi_no_storage_paranoia",
+        "description": "[EFI; X86] Using this parameter you can use more than 50% of your efi variable storage. Use this parameter only if you are really sure that your UEFI does sane gc and fulfills the spec otherwise your board may brick."
+    },
+    {
+        "name": "elfcorehdr",
+        "full_text": "elfcorehdr=[size[KMG]@]offset[KMG]",
+        "description": "[IA64,PPC,SH,X86,S390] Specifies physical address of start of kernel core image elf header and optionally the size. Generally kexec loader will pass this option to capture kernel. See Documentation/admin-guide/kdump/kdump.rst for details."
+    },
+    {
+        "name": "enable_mtrr_cleanup",
+        "full_text": "enable_mtrr_cleanup",
+        "description": "[X86] The kernel tries to adjust MTRR layout from continuous to discrete, to make X server driver able to add WB entry later. This parameter enables that."
+    },
+    {
+        "name": "enable_timer_pin_1",
+        "full_text": "enable_timer_pin_1",
+        "description": "[X86] Enable PIN 1 of APIC timer Can be useful to work around chipset bugs (in particular on some ATI chipsets). The kernel tries to set a reasonable default. enforcing\t[SELINUX] Set initial enforcing status. Format: {\"0\" | \"1\"} See security/selinux/Kconfig help text. 0 -- permissive (log only, no denials). 1 -- enforcing (deny and log). Default value is 0. Value can be changed at runtime via /sys/fs/selinux/enforce."
+    },
+    {
+        "name": "erst_disable",
+        "full_text": "erst_disable",
+        "description": "[ACPI] Disable Error Record Serialization Table (ERST) support."
+    },
+    {
+        "name": "fail_make_request",
+        "full_text": "fail_make_request=[KNL]",
+        "description": " General fault injection mechanism. Format: <interval>,<probability>,<space>,<times> See also Documentation/fault-injection/."
+    },
+    {
+        "name": "force_pal_cache_flush",
+        "full_text": "force_pal_cache_flush",
+        "description": " [IA-64] Avoid check_sal_cache_flush which may hang on buggy SAL_CACHE_FLUSH implementations. Using this parameter will force ia64_sal_cache_flush to call ia64_pal_cache_flush instead of SAL_CACHE_FLUSH. forcepae\t[X86-32] Forcefully enable Physical Address Extension (PAE). Many Pentium M systems disable PAE but may have a functionally usable PAE implementation. Warning: use of this parameter will taint the kernel and may cause unknown problems."
+    },
+    {
+        "name": "ftrace",
+        "full_text": "ftrace=[tracer]",
+        "description": " [FTRACE] will set and start the specified tracer as early as possible in order to facilitate early boot debugging."
+    },
+    {
+        "name": "ftrace_dump_on_oops[",
+        "full_text": "ftrace_dump_on_oops[=orig_cpu]",
+        "description": " [FTRACE] will dump the trace buffers on oops. If no parameter is passed, ftrace will dump buffers of all CPUs, but if you pass orig_cpu, it will dump only the buffer of the CPU that triggered the oops."
+    },
+    {
+        "name": "ftrace_filter",
+        "full_text": "ftrace_filter=[function-list]",
+        "description": " [FTRACE] Limit the functions traced by the function tracer at boot up. function-list is a comma-separated list of functions. This list can be changed at run time by the set_ftrace_filter file in the debugfs tracing directory."
+    },
+    {
+        "name": "ftrace_notrace",
+        "full_text": "ftrace_notrace=[function-list]",
+        "description": " [FTRACE] Do not trace the functions specified in function-list. This list can be changed at run time by the set_ftrace_notrace file in the debugfs tracing directory."
+    },
+    {
+        "name": "ftrace_graph_filter",
+        "full_text": "ftrace_graph_filter=[function-list]",
+        "description": " [FTRACE] Limit the top level callers functions traced by the function graph tracer at boot up. function-list is a comma-separated list of functions that can be changed at run time by the set_graph_function file in the debugfs tracing directory."
+    },
+    {
+        "name": "ftrace_graph_notrace",
+        "full_text": "ftrace_graph_notrace=[function-list]",
+        "description": " [FTRACE] Do not trace from the functions specified in function-list.  This list is a comma-separated list of functions that can be changed at run time by the set_graph_notrace file in the debugfs tracing directory."
+    },
+    {
+        "name": "ftrace_graph_max_depth",
+        "full_text": "ftrace_graph_max_depth=<uint>",
+        "description": " [FTRACE] Used with the function graph tracer. This is the max depth it will trace into a function. This value can be changed at run time by the max_graph_depth file in the tracefs tracing directory. default: 0 (no limit)"
+    },
+    {
+        "name": "fw_devlink.strict",
+        "full_text": "fw_devlink.strict=<bool>",
+        "description": " [KNL] Treat all inferred dependencies as mandatory dependencies. This only applies for fw_devlink=on|rpm. Format: <bool>"
+    },
+    {
+        "name": "gpio-mockup.gpio_mockup_ranges",
+        "full_text": "gpio-mockup.gpio_mockup_ranges",
+        "description": " [HW] Sets the ranges of gpiochip of for this device. Format: <start1>,<end1>,<start2>,<end2>..."
+    },
+    {
+        "name": "gpio-mockup.gpio_mockup_named_lines",
+        "full_text": "gpio-mockup.gpio_mockup_named_lines",
+        "description": " [HW] Let the driver know GPIO lines should be named. gpt\t\t[EFI] Forces disk with valid GPT signature but invalid Protective MBR to be treated as GPT. If the primary GPT is corrupted, it enables the backup/alternate GPT to be used instead."
+    },
+    {
+        "name": "hest_disable",
+        "full_text": "hest_disable",
+        "description": "[ACPI] Disable Hardware Error Source Table (HEST) support; corresponding firmware-first mode error processing logic will be disabled."
+    },
+    {
+        "name": "highmem",
+        "full_text": "highmem=nn[KMG]",
+        "description": "[KNL,BOOT] forces the highmem zone to have an exact size of <nn>. This works even on boxes that have no highmem otherwise. This also works to reduce highmem size on bigger boxes."
+    },
+    {
+        "name": "hv_nopvspin",
+        "full_text": "hv_nopvspin",
+        "description": "[X86,HYPER_V] Disables the paravirt spinlock optimizations which allow the hypervisor to 'idle' the guest on lock contention."
+    },
+    {
+        "name": "keep_bootcon",
+        "full_text": "keep_bootcon",
+        "description": "[KNL] Do not unregister boot console at start. This is only useful for debugging when something happens in the window between unregistering the boot console and initializing the real console."
+    },
+    {
+        "name": "i8042.debug",
+        "full_text": "i8042.debug",
+        "description": "[HW] Toggle i8042 debug mode"
+    },
+    {
+        "name": "i8042.unmask_kbd_data",
+        "full_text": "i8042.unmask_kbd_data",
+        "description": " [HW] Enable printing of interrupt data from the KBD port (disabled by default, and as a pre-condition requires that i8042.debug=1 be enabled)"
+    },
+    {
+        "name": "i8042.direct",
+        "full_text": "i8042.direct",
+        "description": "[HW] Put keyboard port into non-translated mode"
+    },
+    {
+        "name": "i8042.dumbkbd",
+        "full_text": "i8042.dumbkbd",
+        "description": "[HW] Pretend that controller can only read data from keyboard and cannot control its state (Don't attempt to blink the leds)"
+    },
+    {
+        "name": "i8042.noaux",
+        "full_text": "i8042.noaux",
+        "description": "[HW] Don't check for auxiliary (== mouse) port"
+    },
+    {
+        "name": "i8042.nokbd",
+        "full_text": "i8042.nokbd",
+        "description": "[HW] Don't check/create keyboard port"
+    },
+    {
+        "name": "i8042.noloop",
+        "full_text": "i8042.noloop",
+        "description": "[HW] Disable the AUX Loopback command while probing for the AUX port"
+    },
+    {
+        "name": "i8042.nomux",
+        "full_text": "i8042.nomux",
+        "description": "[HW] Don't check presence of an active multiplexing controller"
+    },
+    {
+        "name": "i8042.nopnp",
+        "full_text": "i8042.nopnp",
+        "description": "[HW] Don't use ACPIPnP / PnPBIOS to discover KBD/AUX controllers"
+    },
+    {
+        "name": "i8042.notimeout",
+        "full_text": "i8042.notimeout",
+        "description": "[HW] Ignore timeout condition signalled by controller"
+    },
+    {
+        "name": "i8042.reset",
+        "full_text": "i8042.reset",
+        "description": "[HW] Reset the controller during init, cleanup and suspend-to-ram transitions, only during s2r transitions, or never reset Format: { 1 | Y | y | 0 | N | n } 1, Y, y: always reset controller 0, N, n: don't ever reset controller Default: only on s2r transitions on x86; most other architectures force reset to be always executed"
+    },
+    {
+        "name": "i8042.unlock",
+        "full_text": "i8042.unlock",
+        "description": "[HW] Unlock (ignore) the keylock"
+    },
+    {
+        "name": "i8042.kbdreset",
+        "full_text": "i8042.kbdreset",
+        "description": "[HW] Reset device connected to KBD port"
+    },
+    {
+        "name": "i8042.probe_defer",
+        "full_text": "i8042.probe_defer",
+        "description": " [HW] Allow deferred probing upon i8042 probe errors"
+    },
+    {
+        "name": "i8k.ignore_dmi",
+        "full_text": "i8k.ignore_dmi",
+        "description": "[HW] Continue probing hardware even if DMI data indicates that the driver is running on unsupported hardware."
+    },
+    {
+        "name": "i8k.force",
+        "full_text": "i8k.force",
+        "description": "[HW] Activate i8k driver even if SMM BIOS signature does not match list of supported models."
+    },
+    {
+        "name": "i8k.power_status",
+        "full_text": "i8k.power_status",
+        "description": " [HW] Report power status in /proc/i8k (disabled by default)"
+    },
+    {
+        "name": "i8k.restricted",
+        "full_text": "i8k.restricted",
+        "description": "[HW] Allow controlling fans only if SYS_ADMIN capability is set."
+    },
+    {
+        "name": "ide-pci-generic.all-generic-ide",
+        "full_text": "ide-pci-generic.all-generic-ide",
+        "description": "[HW] (E)IDE subsystem Claim all unknown PCI IDE storage controllers."
+    },
+    {
+        "name": "ignore_loglevel",
+        "full_text": "ignore_loglevel",
+        "description": "[KNL] Ignore loglevel setting - this will print /all/ kernel messages to the console. Useful for debugging. We also add it as printk module parameter, so users could change it dynamically, usually by /sys/module/printk/parameters/ignore_loglevel."
+    },
+    {
+        "name": "ignore_rlimit_data",
+        "full_text": "ignore_rlimit_data",
+        "description": " Ignore RLIMIT_DATA setting for data mappings, print warning at first misuse.  Can be changed via /sys/module/kernel/parameters/ignore_rlimit_data."
+    },
+    {
+        "name": "ima_appraise_tcb",
+        "full_text": "ima_appraise_tcb",
+        "description": "[IMA] Deprecated.  Use ima_policy= instead. The builtin appraise policy appraises all files owned by uid=0."
+    },
+    {
+        "name": "ima_canonical_fmt",
+        "full_text": "ima_canonical_fmt",
+        "description": "[IMA] Use the canonical format for the binary runtime measurements, instead of host native format."
+    },
+    {
+        "name": "ima_tcb",
+        "full_text": "ima_tcb",
+        "description": "[IMA] Deprecated.  Use ima_policy= instead. Load a policy which meets the needs of the Trusted Computing Base.  This means IMA will measure all programs exec'd, files mmap'd for exec, and all files opened for read by uid=0."
+    },
+    {
+        "name": "initcall_debug",
+        "full_text": "initcall_debug",
+        "description": "[KNL] Trace initcalls as they are executed.  Useful for working out where the kernel is dying during startup."
+    },
+    {
+        "name": "int_pln_enable",
+        "full_text": "int_pln_enable",
+        "description": "[X86] Enable power limit notification interrupt"
+    },
+    {
+        "name": "integrity_audit",
+        "full_text": "integrity_audit=[IMA]",
+        "description": " Format: { \"0\" | \"1\" } 0 -- basic integrity auditing messages. (Default) 1 -- additional integrity auditing messages."
+    },
+    {
+        "name": "ipcmni_extend",
+        "full_text": "ipcmni_extend",
+        "description": "[KNL] Extend the maximum number of unique System V IPC identifiers from 32,768 to 16,777,216."
+    },
+    {
+        "name": "ivrs_ioapic",
+        "full_text": "ivrs_ioapic",
+        "description": "[HW,X86-64] Provide an override to the IOAPIC-ID<->DEVICE-ID mapping provided in the IVRS ACPI table. By default, PCI segment is 0, and can be omitted. For example, to map IOAPIC-ID decimal 10 to PCI segment 0x1 and PCI device 00:14.0, write the parameter as: ivrs_ioapic=10@0001:00:14.0 Deprecated formats: * To map IOAPIC-ID decimal 10 to PCI device 00:14.0 write the parameter as: ivrs_ioapic[10]=00:14.0 * To map IOAPIC-ID decimal 10 to PCI segment 0x1 and PCI device 00:14.0 write the parameter as: ivrs_ioapic[10]=0001:00:14.0"
+    },
+    {
+        "name": "ivrs_hpet",
+        "full_text": "ivrs_hpet",
+        "description": "[HW,X86-64] Provide an override to the HPET-ID<->DEVICE-ID mapping provided in the IVRS ACPI table. By default, PCI segment is 0, and can be omitted. For example, to map HPET-ID decimal 10 to PCI segment 0x1 and PCI device 00:14.0, write the parameter as: ivrs_hpet=10@0001:00:14.0 Deprecated formats: * To map HPET-ID decimal 0 to PCI device 00:14.0 write the parameter as: ivrs_hpet[0]=00:14.0 * To map HPET-ID decimal 10 to PCI segment 0x1 and PCI device 00:14.0 write the parameter as: ivrs_ioapic[10]=0001:00:14.0"
+    },
+    {
+        "name": "ivrs_acpihid",
+        "full_text": "ivrs_acpihid",
+        "description": "[HW,X86-64] Provide an override to the ACPI-HID:UID<->DEVICE-ID mapping provided in the IVRS ACPI table. By default, PCI segment is 0, and can be omitted. For example, to map UART-HID:UID AMD0020:0 to PCI segment 0x1 and PCI device ID 00:14.5, write the parameter as: ivrs_acpihid=AMD0020:0@0001:00:14.5 Deprecated formats: * To map UART-HID:UID AMD0020:0 to PCI segment is 0, PCI device ID 00:14.5, write the parameter as: ivrs_acpihid[00:14.5]=AMD0020:0 * To map UART-HID:UID AMD0020:0 to PCI segment 0x1 and PCI device ID 00:14.5, write the parameter as: ivrs_acpihid[0001:00:14.5]=AMD0020:0"
+    },
+    {
+        "name": "kasan_multi_shot",
+        "full_text": "kasan_multi_shot",
+        "description": " [KNL] Enforce KASAN (Kernel Address Sanitizer) to print report on every invalid memory access. Without this parameter KASAN will print report only for the first invalid access. keepinitrd\t[HW,ARM]"
+    },
+    {
+        "name": "kprobe_event",
+        "full_text": "kprobe_event=[probe-list]",
+        "description": " [FTRACE] Add kprobe events and enable at boot time. The probe-list is a semicolon delimited list of probe definitions. Each definition is same as kprobe_events interface, but the parameters are comma delimited. For example, to add a kprobe event on vfs_read with arg1 and arg2, add to the command line; kprobe_event=p,vfs_read,$arg1,$arg2 See also Documentation/trace/kprobetrace.rst \"Kernel Boot Parameter\" section."
+    },
+    {
+        "name": "kvm.ignore_msrs",
+        "full_text": "kvm.ignore_msrs=[KVM]",
+        "description": "Ignore guest accesses to unhandled MSRs. Default is 0 (don't ignore, but inject #GP)"
+    },
+    {
+        "name": "kvm.enable_vmware_backdoor",
+        "full_text": "kvm.enable_vmware_backdoor=[KVM]",
+        "description": "Support VMware backdoor PV interface. Default is false (don't support)."
+    },
+    {
+        "name": "kvm_cma_resv_ratio",
+        "full_text": "kvm_cma_resv_ratio=n",
+        "description": "[PPC] Reserves given percentage from system memory area for contiguous memory allocation for KVM hash pagetable allocation. By default it reserves 5% of total system memory. Format: <integer> Default: 5"
+    },
+    {
+        "name": "kvm-intel.vmentry_l1d_flush",
+        "full_text": "kvm-intel.vmentry_l1d_flush=[KVM,Intel]",
+        "description": "Mitigation for L1 Terminal Fault CVE-2018-3620. Valid arguments: never, cond, always always: L1D cache flush on every VMENTER. cond:\tFlush L1D on VMENTER only when the code between VMEXIT and VMENTER can leak host memory. never:\tDisables the mitigation Default is cond (do L1 cache flush in specific instances)"
+    },
+    {
+        "name": "lapic_timer_c2_ok",
+        "full_text": "lapic_timer_c2_ok",
+        "description": "[X86,APIC] trust the local apic timer in C2 power state."
+    },
+    {
+        "name": "libata.noacpi",
+        "full_text": "libata.noacpi",
+        "description": "[LIBATA] Disables use of ACPI in libata suspend/resume when set. Format: <int>"
+    },
+    {
+        "name": "memblock",
+        "full_text": "memblock=debug",
+        "description": "[KNL] Enable memblock debug messages."
+    },
+    {
+        "name": "lockd.nlm_grace_period",
+        "full_text": "lockd.nlm_grace_period=P",
+        "description": "[NFS] Assign grace period. Format: <integer>"
+    },
+    {
+        "name": "lockd.nlm_tcpport",
+        "full_text": "lockd.nlm_tcpport=N",
+        "description": "[NFS] Assign TCP port. Format: <integer>"
+    },
+    {
+        "name": "lockd.nlm_timeout",
+        "full_text": "lockd.nlm_timeout=T",
+        "description": "[NFS] Assign timeout value. Format: <integer>"
+    },
+    {
+        "name": "lockd.nlm_udpport",
+        "full_text": "lockd.nlm_udpport=M",
+        "description": "[NFS] Assign UDP port. Format: <integer>"
+    },
+    {
+        "name": "log_buf_len",
+        "full_text": "log_buf_len=n[KMG]",
+        "description": "Sets the size of the printk ring buffer, in bytes.  n must be a power of two and greater than the minimal size. The minimal size is defined by LOG_BUF_SHIFT kernel config parameter. There is also CONFIG_LOG_CPU_MAX_BUF_SHIFT config parameter that allows to increase the default size depending on the number of CPUs. See init/Kconfig for more details."
+    },
+    {
+        "name": "logo.nologo",
+        "full_text": "logo.nologo",
+        "description": "[FB] Disables display of the built-in Linux logo. This may be used to provide more screen space for kernel log messages and is useful when debugging kernel boot problems."
+    },
+    {
+        "name": "lp",
+        "full_text": "lp=0",
+        "description": "[LP]\tSpecify parallel ports to use, e.g,"
+    },
+    {
+        "name": "lp",
+        "full_text": "lp=port[,port...]",
+        "description": "lp=none,parport0 (lp0 not configured, lp1 uses"
+    },
+    {
+        "name": "lp",
+        "full_text": "lp=reset",
+        "description": "first parallel port). 'lp=0' disables the"
+    },
+    {
+        "name": "lp",
+        "full_text": "lp=auto",
+        "description": "printer driver. 'lp=reset' (which can be specified in addition to the ports) causes attached printers to be reset. Using lp=port1,port2,... specifies the parallel ports to associate lp devices with, starting with lp0. A port specification may be 'none' to skip that lp device, or a parport name such as 'parport0'. Specifying 'lp=auto' instead of a port specification list means that device IDs from each port should be examined, to see if an IEEE 1284-compliant printer is attached; if so, the driver will manage that printer. See also header of drivers/char/lp.c."
+    },
+    {
+        "name": "lpj",
+        "full_text": "lpj=n",
+        "description": "[KNL] Sets loops_per_jiffy to given constant, thus avoiding time-consuming boot-time autodetection (up to 250 ms per CPU). 0 enables autodetection (default). To determine the correct value for your kernel, boot with normal autodetection and see what value is printed. Note that on SMP systems the preset will be applied to all CPUs, which is likely to cause problems if your CPUs need significantly divergent settings. An incorrect value will cause delays in the kernel to be wrong, leading to unpredictable I/O errors and other breakage. Although unlikely, in the extreme case this might damage your hardware."
+    },
+    {
+        "name": "lsm.debug",
+        "full_text": "lsm.debug",
+        "description": "[SECURITY] Enable LSM initialization debugging output."
+    },
+    {
+        "name": "lsm",
+        "full_text": "lsm=lsm1,...,lsmN",
+        "description": " [SECURITY] Choose order of LSM initialization. This overrides CONFIG_LSM, and the \"security=\" parameter."
+    },
+    {
+        "name": "max_addr",
+        "full_text": "max_addr=nn[KMG]",
+        "description": "[KNL,BOOT,ia64] All physical memory greater than or equal to this physical address is ignored."
+    },
+    {
+        "name": "(loop.max_loop)",
+        "full_text": "(loop.max_loop)",
+        "description": "unconditionally pre-created at init time. The default number is configured by BLK_DEV_LOOP_MIN_COUNT. Instead of statically allocating a predefined number, loop devices can be requested on-demand with the /dev/loop-control interface. mce\t\t[X86-32] Machine Check Exception"
+    },
+    {
+        "name": "mce",
+        "full_text": "mce=option",
+        "description": "[X86-64] See Documentation/x86/x86_64/boot-options.rst"
+    },
+    {
+        "name": "mem",
+        "full_text": "mem=nn[KMG]",
+        "description": "[KNL,BOOT] Force usage of a specific amount of memory Amount of memory to be used in cases as follows: 1 for test; 2 when the kernel is not able to see the whole system memory; 3 memory that lies after 'mem=' boundary is excluded from the hypervisor, then assigned to KVM guests. [X86] Work as limiting max address. Use together with memmap= to avoid physical address space collisions. Without memmap= PCI devices could be placed at addresses belonging to unused RAM. Note that this only takes effects during boot time since in above case 3, memory may need be hot added after boot if system memory of hypervisor is not sufficient."
+    },
+    {
+        "name": "mem",
+        "full_text": "mem=nopentium",
+        "description": "[BUGS=X86-32] Disable usage of 4MB pages for kernel memory."
+    },
+    {
+        "name": "memchunk",
+        "full_text": "memchunk=nn[KMG]",
+        "description": " [KNL,SH] Allow user to override the default size for per-device physically contiguous DMA buffers."
+    },
+    {
+        "name": "memhp_default_state",
+        "full_text": "memhp_default_state=online/offline",
+        "description": " [KNL] Set the initial state for the memory hotplug onlining policy. If not specified, the default value is set according to the CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE kernel config option. See Documentation/admin-guide/mm/memory-hotplug.rst."
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=exactmap",
+        "description": "[KNL,X86] Enable setting of an exact E820 memory map, as specified by the user. Such memmap=exactmap lines can be constructed based on BIOS output or other requirements. See the memmap=nn@ss option description."
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=nn[KMG]@ss[KMG]",
+        "description": " [KNL, X86, MIPS, XTENSA] Force usage of a specific region of memory. Region of memory to be used is from ss to ss+nn. If @ss[KMG] is omitted, it is equivalent to mem=nn[KMG], which limits max address to nn[KMG]. Multiple different regions can be specified, comma delimited. Example: memmap=100M@2G,100M#3G,1G!1024G"
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=nn[KMG]#ss[KMG]",
+        "description": " [KNL,ACPI] Mark specific memory as ACPI data. Region of memory to be marked is from ss to ss+nn."
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=nn[KMG]$ss[KMG]",
+        "description": " [KNL,ACPI] Mark specific memory as reserved. Region of memory to be reserved is from ss to ss+nn. Example: Exclude memory from 0x18690000-0x1869ffff memmap=64K$0x18690000 or memmap=0x10000$0x18690000 Some bootloaders may need an escape character before '$', like Grub2, otherwise '$' and the following number will be eaten."
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=nn[KMG]!ss[KMG]",
+        "description": " [KNL,X86] Mark specific memory as protected. Region of memory to be used, from ss to ss+nn. The memory region may be marked as e820 type 12 (0xc) and is NVDIMM or ADR memory."
+    },
+    {
+        "name": "memmap",
+        "full_text": "memmap=<size>%<offset>-<oldtype>+<newtype>",
+        "description": " [KNL,ACPI] Convert memory within the specified region from <oldtype> to <newtype>. If \"-<oldtype>\" is left out, the whole region will be marked as <newtype>, even if previously unavailable. If \"+<newtype>\" is left out, matching memory will be removed. Types are specified as e820 types, e.g., 1 = RAM, 2 = reserved, 3 = ACPI, 12 = PRAM."
+    },
+    {
+        "name": "memory_corruption_check",
+        "full_text": "memory_corruption_check=0/1",
+        "description": "[X86] Some BIOSes seem to corrupt the first 64k of memory when doing things like suspend/resume. Setting this option will scan the memory looking for corruption.  Enabling this will both detect corruption and prevent the kernel from using the memory being corrupted. However, its intended as a diagnostic tool; if repeatable BIOS-originated corruption always affects the same memory, you can use memmap= to prevent the kernel from using that memory."
+    },
+    {
+        "name": "memory_corruption_check_size",
+        "full_text": "memory_corruption_check_size=size",
+        "description": "[X86] By default it checks for corruption in the low 64k, making this memory unavailable for normal use.  Use this parameter to scan for corruption in more or less memory."
+    },
+    {
+        "name": "memory_corruption_check_period",
+        "full_text": "memory_corruption_check_period=seconds",
+        "description": "[X86] By default it checks for corruption every 60 seconds.  Use this parameter to check at some other rate.  0 disables periodic checking."
+    },
+    {
+        "name": "memory_hotplug.memmap_on_memory",
+        "full_text": "memory_hotplug.memmap_on_memory",
+        "description": " [KNL,X86,ARM] Boolean flag to enable this feature. Format: {on | off (default)} When enabled, runtime hotplugged memory will allocate its internal metadata (struct pages) from the hotadded memory which will allow to hotadd a lot of memory without requiring additional memory to do so. This feature is disabled by default because it has some implication on large (e.g. GB) allocations in some configurations (e.g. small memory blocks). The state of the flag can be read in /sys/module/memory_hotplug/parameters/memmap_on_memory. Note that even when enabled, there are a few cases where the feature is not effective. This is not compatible with hugetlb_free_vmemmap. If both parameters are enabled, hugetlb_free_vmemmap takes precedence over memory_hotplug.memmap_on_memory."
+    },
+    {
+        "name": "min_addr",
+        "full_text": "min_addr=nn[KMG]",
+        "description": "[KNL,BOOT,ia64] All physical memory below this physical address is ignored."
+    },
+    {
+        "name": "module.async_probe",
+        "full_text": "module.async_probe=<bool>",
+        "description": " [KNL] When set to true, modules will use async probing by default. To enable/disable async probing for a specific module, use the module specific control that is documented under <module>.async_probe. When both module.async_probe and <module>.async_probe are specified, <module>.async_probe takes precedence for the specific module."
+    },
+    {
+        "name": "module.sig_enforce",
+        "full_text": "module.sig_enforce",
+        "description": " [KNL] When CONFIG_MODULE_SIG is set, this means that modules without (valid) signatures will fail to load. Note that if CONFIG_MODULE_SIG_FORCE is set, that is always true, so this option does nothing."
+    },
+    {
+        "name": "movable_node",
+        "full_text": "movable_node",
+        "description": "[KNL] Boot-time switch to make hotplugable memory NUMA nodes to be movable. This means that the memory of such nodes will be usable only for movable allocations which rules out almost all kernel allocations. Use with caution!"
+    },
+    {
+        "name": "multitce",
+        "full_text": "multitce=off",
+        "description": "[PPC]  This parameter disables the use of the pSeries firmware feature for updating multiple TCE entries at a time."
+    },
+    {
+        "name": "mtrr_chunk_size",
+        "full_text": "mtrr_chunk_size=nn[KMG]",
+        "description": "[X86] used for mtrr cleanup. It is largest continuous chunk that could hold holes aka. UC entries."
+    },
+    {
+        "name": "mtrr_gran_size",
+        "full_text": "mtrr_gran_size=nn[KMG]",
+        "description": "[X86] Used for mtrr cleanup. It is granularity of mtrr block. Default is 1. Large value could prevent small alignment from using up MTRRs."
+    },
+    {
+        "name": "mtrr_spare_reg_nr",
+        "full_text": "mtrr_spare_reg_nr=n",
+        "description": "[X86] Format: <integer> Range: 0,7 : spare reg number Default : 1 Used for mtrr cleanup. It is spare mtrr entries number. Set to 2 or more if your graphical card needs more."
+    },
+    {
+        "name": "nfs.send_implementation_id",
+        "full_text": "nfs.send_implementation_id",
+        "description": "= [NFSv4.1] Send client implementation identification information in exchange_id requests. If zero, no implementation identification information will be sent. The default is to send the implementation identification information."
+    },
+    {
+        "name": "nfs.recover_lost_locks",
+        "full_text": "nfs.recover_lost_locks",
+        "description": "= [NFSv4] Attempt to recover locks that were lost due to a lease timeout on the server. Please note that doing this risks data corruption, since there are no guarantees that the file will remain unchanged after the locks are lost. If you want to enable the kernel legacy behaviour of attempting to recover these locks, then set this parameter to '1'. The default parameter value of '0' causes the kernel not to attempt recovery of lost locks."
+    },
+    {
+        "name": "nfs4.layoutstats_timer",
+        "full_text": "nfs4.layoutstats_timer",
+        "description": "= [NFSv4.2] Change the rate at which the kernel sends layoutstats to the pNFS metadata server. Setting this to value to 0 causes the kernel to use whatever value is the default set by the layout driver. A non-zero value sets the minimum interval in seconds between layoutstats transmissions."
+    },
+    {
+        "name": "nmi_backtrace.backtrace_idle",
+        "full_text": "nmi_backtrace.backtrace_idle",
+        "description": "[KNL] Dump stacks even of idle CPUs in response to an NMI stack-backtrace request."
+    },
+    {
+        "name": "no_console_suspend",
+        "full_text": "no_console_suspend",
+        "description": " [HW] Never suspend the console Disable suspending of consoles during suspend and hibernate operations.  Once disabled, debugging messages can reach various consoles while the rest of the system is being put to sleep (ie, while debugging driver suspend/resume hooks).  This may not work reliably with all consoles, but is known to work with serial and VGA consoles. To facilitate more flexible debugging, we also add console_suspend, a printk module parameter to control it. Users could use console_suspend (usually /sys/module/printk/parameters/console_suspend) to turn on/off it dynamically. novmcoredd\t[KNL,KDUMP] Disable device dump. Device dump allows drivers to append dump data to vmcore so you can collect driver specified debug info.  Drivers can append the data without any limit and this data is stored in memory, so this may cause significant memory stress.  Disabling device dump can help save memory but the driver debug data will be no longer available.  This parameter is only available when CONFIG_PROC_VMCORE_DEVICE_DUMP is set. noaliencache\t[MM, NUMA, SLAB] Disables the allocation of alien caches in the slab allocator.  Saves per-node memory, but will impact performance. noalign\t\t[KNL,ARM] noaltinstr\t[S390] Disables alternative instructions patching (CPU alternatives feature)."
+    },
+    {
+        "name": "noapic",
+        "full_text": "noapic",
+        "description": "[SMP,APIC] Tells the kernel to not make use of any IOAPICs that may be present in the system. noautogroup\tDisable scheduler automatic task group creation. nocache\t\t[ARM] noclflush\t[BUGS=X86] Don't use the CLFLUSH instruction delayacct\t[KNL] Enable per-task delay accounting nodsp\t\t[SH] Disable hardware DSP at boot time. noefi\t\tDisable EFI runtime services support."
+    },
+    {
+        "name": "no_entry_flush",
+        "full_text": "no_entry_flush",
+        "description": "[PPC] Don't flush the L1-D cache when entering the kernel. noexec\t\t[IA-64] noexec\t\t[X86] On X86-32 available only on PAE configured kernels. noexec=on: enable non-executable mappings (default) noexec=off: disable non-executable mappings nosmap\t\t[X86,PPC] Disable SMAP (Supervisor Mode Access Prevention) even if it is supported by processor. nosmep\t\t[X86,PPC] Disable SMEP (Supervisor Mode Execution Prevention) even if it is supported by processor. noexec32\t[X86-64] This affects only 32-bit executables. noexec32=on: enable non-executable mappings (default) read doesn't imply executable mappings noexec32=off: disable non-executable mappings read implies executable mappings nofpu\t\t[MIPS,SH] Disable hardware FPU at boot time. nofxsr\t\t[BUGS=X86-32] Disables x86 floating point extended register save and restore. The kernel will only save legacy floating-point registers on task switch. nohugeiomap\t[KNL,X86,PPC,ARM64] Disable kernel huge I/O mappings. nohugevmalloc\t[PPC] Disable kernel huge vmalloc mappings. nosmt\t\t[KNL,S390] Disable symmetric multithreading (SMT). Equivalent to smt=1. [KNL,X86] Disable symmetric multithreading (SMT). nosmt=force: Force disable SMT, cannot be undone via the sysfs control file."
+    },
+    {
+        "name": "nospectre_v1",
+        "full_text": "nospectre_v1",
+        "description": "[X86,PPC] Disable mitigations for Spectre Variant 1 (bounds check bypass). With this option data leaks are possible in the system."
+    },
+    {
+        "name": "nospectre_v2",
+        "full_text": "nospectre_v2",
+        "description": "[X86,PPC_FSL_BOOK3E,ARM64] Disable all mitigations for the Spectre variant 2 (indirect branch prediction) vulnerability. System may allow data leaks with this option."
+    },
+    {
+        "name": "nospectre_bhb",
+        "full_text": "nospectre_bhb",
+        "description": "[ARM64] Disable all mitigations for Spectre-BHB (branch history injection) vulnerability. System may allow data leaks with this option."
+    },
+    {
+        "name": "nospec_store_bypass_disable",
+        "full_text": "nospec_store_bypass_disable",
+        "description": " [HW] Disable all mitigations for the Speculative Store Bypass vulnerability"
+    },
+    {
+        "name": "no_uaccess_flush",
+        "full_text": "no_uaccess_flush",
+        "description": " [PPC] Don't flush the L1-D cache after accessing user data. noxsave\t\t[BUGS=X86] Disables x86 extended register state save and restore using xsave. The kernel will fallback to enabling legacy floating-point and sse state. noxsaveopt\t[X86] Disables xsaveopt used in saving x86 extended register states. The kernel will fall back to use xsave to save the states. By using this parameter, performance of saving the states is degraded because xsave doesn't support modified optimization while xsaveopt supports it on xsaveopt enabled systems. noxsaves\t[X86] Disables xsaves and xrstors used in saving and restoring x86 extended register state in compacted form of xsave area. The kernel will fall back to use xsaveopt and xrstor to save and restore the states in standard form of xsave area. By using this parameter, xsave area per process might occupy more memory on xsaves enabled systems. nohlt\t\t[ARM,ARM64,MICROBLAZE,SH] Forces the kernel to busy wait in do_idle() and not use the arch_cpu_idle() implementation; requires CONFIG_GENERIC_IDLE_POLL_SETUP to be effective. This is useful on platforms where the sleep(SH) or wfi(ARM,ARM64) instructions do not work correctly or when doing power measurements to evalute the impact of the sleep instructions. This is also useful when using JTAG debugger."
+    },
+    {
+        "name": "no_file_caps",
+        "full_text": "no_file_caps",
+        "description": "Tells the kernel not to honor file capabilities.  The only way then for a file to be executed with privilege is to be setuid root or executed by root. nohalt\t\t[IA-64] Tells the kernel not to use the power saving function PAL_HALT_LIGHT when idle. This increases power-consumption. On the positive side, it reduces interrupt wake-up latency, which may improve performance in certain environments such as networked servers or real-time systems."
+    },
+    {
+        "name": "no_hash_pointers",
+        "full_text": "no_hash_pointers",
+        "description": " Force pointers printed to the console or buffers to be unhashed.  By default, when a pointer is printed via %p format string, that pointer is \"hashed\", i.e. obscured by hashing the pointer value.  This is a security feature that hides actual kernel addresses from unprivileged users, but it also makes debugging the kernel more difficult since unequal pointers can no longer be compared.  However, if this command-line option is specified, then all normal pointers will have their true value printed. This option should only be specified when debugging the kernel.  Please do not use on production kernels. nohibernate\t[HIBERNATION] Disable hibernation and resume."
+    },
+    {
+        "name": "no_timer_check",
+        "full_text": "no_timer_check",
+        "description": "[X86,APIC] Disables the code which tests for broken timer IRQ sources. noisapnp\t[ISAPNP] Disables ISA PnP code. noinitrd\t[RAM] Tells the kernel not to load any configured initial RAM disk. nointremap\t[X86-64, Intel-IOMMU] Do not enable interrupt remapping. [Deprecated - use intremap=off] nointroute\t[IA-64] noinvpcid\t[X86] Disable the INVPCID cpu feature. nojitter\t[IA-64] Disables jitter checking for ITC timers. no-kvmclock\t[X86,KVM] Disable paravirtualized KVM clock driver no-kvmapf\t[X86,KVM] Disable paravirtualized asynchronous page fault handling. no-vmw-sched-clock [X86,PV_OPS] Disable paravirtualized VMware scheduler clock and use the default one. no-steal-acc\t[X86,PV_OPS,ARM64] Disable paravirtualized steal time accounting. steal time is computed, but won't influence scheduler behaviour nolapic\t\t[X86-32,APIC] Do not enable or use the local APIC."
+    },
+    {
+        "name": "nolapic_timer",
+        "full_text": "nolapic_timer",
+        "description": "[X86-32,APIC] Do not use the local APIC timer. nomca\t\t[IA-64] Disable machine check abort handling nomce\t\t[X86-32] Disable Machine Check Exception nomfgpt\t\t[X86-32] Disable Multi-Function General Purpose Timer usage (for AMD Geode machines)."
+    },
+    {
+        "name": "nonmi_ipi",
+        "full_text": "nonmi_ipi",
+        "description": "[X86] Disable using NMI IPIs during panic/reboot to shutdown the other cpus.  Instead use the REBOOT_VECTOR irq. nomodule\tDisable module load nopat\t\t[X86] Disable PAT (page attribute table extension of pagetables) support. nopcid\t\t[X86-64] Disable the PCID cpu feature. norandmaps\tDon't use address space randomization.  Equivalent to echo 0 > /proc/sys/kernel/randomize_va_space noreplace-smp\t[X86-32,SMP] Don't replace SMP instructions with UP alternatives nordrand\t[X86] Disable kernel use of the RDRAND and RDSEED instructions even if they are supported by the processor.  RDRAND and RDSEED are still available to user space applications. noresume\t[SWSUSP] Disables resume and restores original swap space. no-scroll\t[VGA] Disables scrollback. This is required for the Braillex ib80-piezo Braille reader made by F.H. Papenmeier (Germany). nosbagart\t[IA-64] nosep\t\t[BUGS=X86-32] Disables x86 SYSENTER/SYSEXIT support. nosgx\t\t[X86-64,SGX] Disables Intel SGX kernel support."
+    },
+    {
+        "name": "nosmp",
+        "full_text": "nosmp",
+        "description": "[SMP] Tells an SMP kernel to act as a UP kernel, and disable the IO APIC.  legacy for \"maxcpus=0\". nosoftlockup\t[KNL] Disable the soft-lockup detector. nosync\t\t[HW,M68K] Disables sync negotiation for all devices. nowatchdog\t[KNL] Disable both lockup detectors, i.e. soft-lockup and NMI watchdog (hard-lockup). nowb\t\t[ARM] nox2apic\t[X86-64,APIC] Do not enable x2APIC mode."
+    },
+    {
+        "name": "cpu0_hotplug",
+        "full_text": "cpu0_hotplug",
+        "description": "[X86] Turn on CPU0 hotplug feature when CONFIG_BOOTPARAM_HOTPLUG_CPU0 is off. Some features depend on CPU0. Known dependencies are: 1. Resume from suspend/hibernate depends on CPU0. Suspend/hibernate will fail if CPU0 is offline and you need to online CPU0 before suspend/hibernate. 2. PIC interrupts also depend on CPU0. CPU0 can't be removed if a PIC interrupt is detected. It's said poweroff/reboot may depend on CPU0 on some machines although I haven't seen such issues so far after CPU0 is offline on a few tested machines. If the dependencies are under your control, you can turn on cpu0_hotplug."
+    },
+    {
+        "name": "numa",
+        "full_text": "numa=off",
+        "description": "[KNL, ARM64, PPC, RISCV, SPARC, X86] Disable NUMA, Only set up a single NUMA node spanning all memory."
+    },
+    {
+        "name": "ohci1394_dma",
+        "full_text": "ohci1394_dma=early",
+        "description": "[HW] enable debugging via the ohci1394 driver. See Documentation/core-api/debugging-via-ohci1394.rst for more info."
+    },
+    {
+        "name": "oops",
+        "full_text": "oops=panic",
+        "description": "Always panic on oopses. Default is to just kill the process, but there is a small probability of deadlocking the machine. This will also cause panics on machine check exceptions. Useful together with panic=30 to trigger a reboot."
+    },
+    {
+        "name": "panic_on_warn",
+        "full_text": "panic_on_warn",
+        "description": "panic() instead of WARN().  Useful to cause kdump on a WARN()."
+    },
+    {
+        "name": "crash_kexec_post_notifiers",
+        "full_text": "crash_kexec_post_notifiers",
+        "description": " Run kdump after running panic-notifiers and dumping kmsg. This only for the users who doubt kdump always succeeds in any situation. Note that this also increases risks of kdump failure, because some panic notifiers can make the crashed kernel more unstable."
+    },
+    {
+        "name": "pcd.",
+        "full_text": "pcd.",
+        "description": "[PARIDE] See header of drivers/block/paride/pcd.c. See also Documentation/admin-guide/blockdev/paride.rst."
+    },
+    {
+        "name": "pci",
+        "full_text": "pci=option[,option...]",
+        "description": "[PCI] various PCI subsystem options. Some options herein operate on a specific device or a set of devices (<pci_dev>). These are specified in one of the following formats: [<domain>:]<bus>:<dev>.<func>[/<dev>.<func>]* pci:<vendor>:<device>[:<subvendor>:<subdevice>] Note: the first format specifies a PCI bus/device/function address which may change if new hardware is inserted, if motherboard firmware changes, or due to changes caused by other kernel parameters. If the domain is left unspecified, it is taken to be zero. Optionally, a path to a device through multiple device/function addresses can be specified after the base address (this is more robust against renumbering issues).  The second format selects devices using IDs from the configuration space which may match multiple devices in the system. earlydump\tdump PCI config space before the kernel changes anything off\t\t[X86] don't probe for the PCI bus bios\t\t[X86-32] force use of PCI BIOS, don't access the hardware directly. Use this if your machine has a non-standard PCI host bridge. nobios\t\t[X86-32] disallow use of PCI BIOS, only direct hardware access methods are allowed. Use this if you experience crashes upon bootup and you suspect they are caused by the BIOS. conf1\t\t[X86] Force use of PCI Configuration Access Mechanism 1 (config address in IO port 0xCF8, data in IO port 0xCFC, both 32-bit). conf2\t\t[X86] Force use of PCI Configuration Access Mechanism 2 (IO port 0xCF8 is an 8-bit port for the function, IO port 0xCFA, also 8-bit, sets bus number. The config space is then accessed through ports 0xC000-0xCFFF). See http://wiki.osdev.org/PCI for more info on the configuration access mechanisms. noaer\t\t[PCIE] If the PCIEAER kernel config parameter is enabled, this kernel boot option can be used to disable the use of PCIE advanced error reporting. nodomains\t[PCI] Disable support for multiple PCI root domains (aka PCI segments, in ACPI-speak). nommconf\t[X86] Disable use of MMCONFIG for PCI Configuration check_enable_amd_mmconf [X86] check for and enable properly configured MMIO access to PCI config space on AMD family 10h CPU nomsi\t\t[MSI] If the PCI_MSI kernel config parameter is enabled, this kernel boot option can be used to disable the use of MSI interrupts system-wide. clearmsi\t[X86] Clears MSI/MSI-X enable bits early in boot time in order to avoid issues like adapters screaming irqs and preventing boot progress. Also, it enforces the PCI Local Bus spec rule that those bits should be 0 in system reset events (useful for kexec/kdump cases). noioapicquirk\t[APIC] Disable all boot interrupt quirks. Safety option to keep boot IRQs enabled. This should never be necessary. ioapicreroute\t[APIC] Enable rerouting of boot IRQs to the primary IO-APIC for bridges that cannot disable boot IRQs. This fixes a source of spurious IRQs when the system masks IRQs. noioapicreroute\t[APIC] Disable workaround that uses the boot IRQ equivalent of an IRQ that connects to a chipset where boot IRQs cannot be disabled. The opposite of ioapicreroute. biosirq\t\t[X86-32] Use PCI BIOS calls to get the interrupt routing table. These calls are known to be buggy on several machines and they hang the machine when used, but on other computers it's the only way to get the interrupt routing table. Try this option if the kernel is unable to allocate IRQs or discover secondary PCI buses on your motherboard. rom\t\t[X86] Assign address space to expansion ROMs. Use with caution as certain devices share address decoders between ROMs and other resources. norom\t\t[X86] Do not assign address space to expansion ROMs that do not already have BIOS assigned address ranges. nobar\t\t[X86] Do not assign address space to the BARs that weren't assigned by the BIOS. irqmask=0xMMMM\t[X86] Set a bit mask of IRQs allowed to be assigned automatically to PCI devices. You can make the kernel exclude IRQs of your ISA cards this way. pirqaddr=0xAAAAA\t[X86] Specify the physical address of the PIRQ table (normally generated by the BIOS) if it is outside the F0000h-100000h range. lastbus=N\t[X86] Scan all buses thru bus #N. Can be useful if the kernel is unable to find your secondary buses and you want to tell it explicitly which ones they are. assign-busses\t[X86] Always assign all PCI bus numbers ourselves, overriding whatever the firmware may have done. usepirqmask\t[X86] Honor the possible IRQ mask stored in the BIOS $PIR table. This is needed on some systems with broken BIOSes, notably some HP Pavilion N5400 and Omnibook XE3 notebooks. This will have no effect if ACPI IRQ routing is enabled. noacpi\t\t[X86] Do not use ACPI for IRQ routing or for PCI scanning. use_crs\t\t[X86] Use PCI host bridge window information from ACPI.  On BIOSes from 2008 or later, this is enabled by default.  If you need to use this, please report a bug. nocrs\t\t[X86] Ignore PCI host bridge windows from ACPI. If you need to use this, please report a bug. use_e820\t[X86] Use E820 reservations to exclude parts of PCI host bridge windows. This is a workaround for BIOS defects in host bridge _CRS methods. If you need to use this, please report a bug to <linux-pci@vger.kernel.org>. no_e820\t\t[X86] Ignore E820 reservations for PCI host bridge windows. This is the default on modern hardware. If you need to use this, please report a bug to <linux-pci@vger.kernel.org>. routeirq\tDo IRQ routing for all PCI devices. This is normally done in pci_enable_device(), so this option is a temporary workaround for broken drivers that don't call it. skip_isa_align\t[X86] do not align io start addr, so can handle more pci cards noearly\t\t[X86] Don't do any early type 1 scanning. This might help on some broken boards which machine check when some devices' config space is read. But various workarounds are disabled and some IOMMU drivers will not work. bfsort\t\tSort PCI devices into breadth-first order. This sorting is done to get a device order compatible with older (<= 2.4) kernels. nobfsort\tDon't sort PCI devices into breadth-first order. pcie_bus_tune_off\tDisable PCIe MPS (Max Payload Size) tuning and use the BIOS-configured MPS defaults. pcie_bus_safe\tSet every device's MPS to the largest value supported by all devices below the root complex. pcie_bus_perf\tSet device MPS to the largest allowable MPS based on its parent bus. Also set MRRS (Max Read Request Size) to the largest supported value (no larger than the MPS that the device or bus can support) for best performance. pcie_bus_peer2peer\tSet every device's MPS to 128B, which every device is guaranteed to support. This configuration allows peer-to-peer DMA between any pair of devices, possibly at the cost of reduced performance.  This also guarantees that hot-added devices will work. cbiosize=nn[KMG]\tThe fixed amount of bus space which is reserved for the CardBus bridge's IO window. The default value is 256 bytes. cbmemsize=nn[KMG]\tThe fixed amount of bus space which is reserved for the CardBus bridge's memory window. The default value is 64 megabytes. resource_alignment= Format: [<order of align>@]<pci_dev>[; ...] Specifies alignment and device to reassign aligned memory resources. How to specify the device is described above. If <order of align> is not specified, PAGE_SIZE is used as alignment. A PCI-PCI bridge can be specified if resource windows need to be expanded. To specify the alignment for several instances of a device, the PCI vendor, device, subvendor, and subdevice may be specified, e.g., 12@pci:8086:9c22:103c:198f for 4096-byte alignment. ecrc=\t\tEnable/disable PCIe ECRC (transaction layer end-to-end CRC checking). bios: Use BIOS/firmware settings. This is the the default. off: Turn ECRC off on: Turn ECRC on. hpiosize=nn[KMG]\tThe fixed amount of bus space which is reserved for hotplug bridge's IO window. Default size is 256 bytes. hpmmiosize=nn[KMG]\tThe fixed amount of bus space which is reserved for hotplug bridge's MMIO window. Default size is 2 megabytes. hpmmioprefsize=nn[KMG]\tThe fixed amount of bus space which is reserved for hotplug bridge's MMIO_PREF window. Default size is 2 megabytes. hpmemsize=nn[KMG]\tThe fixed amount of bus space which is reserved for hotplug bridge's MMIO and MMIO_PREF window. Default size is 2 megabytes. hpbussize=nn\tThe minimum amount of additional bus numbers reserved for buses below a hotplug bridge. Default is 1. realloc=\tEnable/disable reallocating PCI bridge resources if allocations done by BIOS are too small to accommodate resources required by all child devices. off: Turn realloc off on: Turn realloc on realloc\t\tsame as realloc=on noari\t\tdo not use PCIe ARI. noats\t\t[PCIE, Intel-IOMMU, AMD-IOMMU] do not use PCIe ATS (and IOMMU device IOTLB). pcie_scan_all\tScan all possible PCIe devices.  Otherwise we only look for one device below a PCIe downstream port. big_root_window\tTry to add a big 64bit memory window to the PCIe root complex on AMD CPUs. Some GFX hardware can resize a BAR to allow access to all VRAM. Adding the window is slightly risky (it may conflict with unreported devices), so this taints the kernel. disable_acs_redir=<pci_dev>[; ...] Specify one or more PCI devices (in the format specified above) separated by semicolons. Each device specified will have the PCI ACS redirect capabilities forced off which will allow P2P traffic between devices through bridges without forcing it upstream. Note: this removes isolation between devices and may put more devices in an IOMMU group. force_floating\t[S390] Force usage of floating interrupts. nomio\t\t[S390] Do not use MIO instructions. norid\t\t[S390] ignore the RID field and force use of one PCI domain per PCI function"
+    },
+    {
+        "name": "pd_ignore_unused",
+        "full_text": "pd_ignore_unused",
+        "description": " [PM] Keep all power-domains already enabled by bootloader on, even if no driver has claimed them. This is useful for debug and development, but should not be needed on a platform with proper driver support."
+    },
+    {
+        "name": "pd.",
+        "full_text": "pd.",
+        "description": "[PARIDE] See Documentation/admin-guide/blockdev/paride.rst."
+    },
+    {
+        "name": "pf.",
+        "full_text": "pf.",
+        "description": "[PARIDE] See Documentation/admin-guide/blockdev/paride.rst."
+    },
+    {
+        "name": "pg.",
+        "full_text": "pg.",
+        "description": "[PARIDE] See Documentation/admin-guide/blockdev/paride.rst."
+    },
+    {
+        "name": "pm_debug_messages",
+        "full_text": "pm_debug_messages",
+        "description": "[SUSPEND,KNL] Enable suspend/resume debug messages during boot up."
+    },
+    {
+        "name": "pnp.debug",
+        "full_text": "pnp.debug=1",
+        "description": "[PNP] Enable PNP debug messages (depends on the CONFIG_PNP_DEBUG_MESSAGES option).  Change at run-time via /sys/module/pnp/parameters/debug.  We always show current resource usage; turning this on also shows possible settings and some assignment information."
+    },
+    {
+        "name": "powersave",
+        "full_text": "powersave=off",
+        "description": "[PPC] This option disables power saving features. It specifically disables cpuidle and sets the platform machine description specific power_save function to NULL. On Idle the CPU just reduces execution priority."
+    },
+    {
+        "name": "ppc_strict_facility_enable",
+        "full_text": "ppc_strict_facility_enable",
+        "description": " [PPC] This option catches any kernel floating point, Altivec, VSX and SPE outside of regions specifically allowed (eg kernel_enable_fpu()/kernel_disable_fpu()). There is some performance impact when enabling this."
+    },
+    {
+        "name": "printk.devkmsg",
+        "full_text": "printk.devkmsg={on,off,ratelimit}",
+        "description": " Control writing to /dev/kmsg. on - unlimited logging to /dev/kmsg from userspace off - logging to /dev/kmsg disabled ratelimit - ratelimit the logging Default: ratelimit"
+    },
+    {
+        "name": "processor.nocst",
+        "full_text": "processor.nocst",
+        "description": "[HW,ACPI] Ignore the _CST method to determine C-states, instead using the legacy FADT method"
+    },
+    {
+        "name": "pt.",
+        "full_text": "pt.",
+        "description": "[PARIDE] See Documentation/admin-guide/blockdev/paride.rst."
+    },
+    {
+        "name": "quiet",
+        "full_text": "quiet",
+        "description": "[KNL] Disable most log messages"
+    },
+    {
+        "name": "random.trust_cpu",
+        "full_text": "random.trust_cpu={on,off}",
+        "description": " [KNL] Enable or disable trusting the use of the CPU's random number generator (if available) to fully seed the kernel's CRNG. Default is controlled by CONFIG_RANDOM_TRUST_CPU."
+    },
+    {
+        "name": "random.trust_bootloader",
+        "full_text": "random.trust_bootloader={on,off}",
+        "description": " [KNL] Enable or disable trusting the use of a seed passed by the bootloader (if available) to fully seed the kernel's CRNG. Default is controlled by CONFIG_RANDOM_TRUST_BOOTLOADER."
+    },
+    {
+        "name": "ras",
+        "full_text": "ras=option[,option,...]",
+        "description": "[KNL] RAS-specific options cec_disable\t[X86] Disable the Correctable Errors Collector, see CONFIG_RAS_CEC help text."
+    },
+    {
+        "name": "rcu_nocb_poll",
+        "full_text": "rcu_nocb_poll",
+        "description": "[KNL] Rather than requiring that offloaded CPUs (specified by rcu_nocbs= above) explicitly awaken the corresponding \"rcuoN\" kthreads, make these kthreads poll for callbacks. This improves the real-time response for the offloaded CPUs by relieving them of the need to wake up the corresponding kthread, but degrades energy efficiency by requiring that the kthreads periodically wake up to do the polling."
+    },
+    {
+        "name": "reset_devices",
+        "full_text": "reset_devices",
+        "description": "[KNL] Force drivers to reset the underlying device during initialization."
+    },
+    {
+        "name": "retain_initrd",
+        "full_text": "retain_initrd",
+        "description": "[RAM] Keep initrd memory after extraction"
+    },
+    {
+        "name": "ring3mwait",
+        "full_text": "ring3mwait=disable",
+        "description": " [KNL] Disable ring 3 MONITOR/MWAIT feature on supported CPUs."
+    },
+    {
+        "name": "ro",
+        "full_text": "ro",
+        "description": "[KNL] Mount root device read-only on boot"
+    },
+    {
+        "name": "rockchip.usb_uart",
+        "full_text": "rockchip.usb_uart",
+        "description": " Enable the uart passthrough on the designated usb port on Rockchip SoCs. When active, the signals of the debug-uart get routed to the D+ and D- pins of the usb port and the regular usb controller gets disabled."
+    },
+    {
+        "name": "rproc_mem",
+        "full_text": "rproc_mem=nn[KMG][@address]",
+        "description": " [KNL,ARM,CMA] Remoteproc physical memory block. Memory area to be used by remote processor image, managed by CMA."
+    },
+    {
+        "name": "rw",
+        "full_text": "rw",
+        "description": "[KNL] Mount root device read-write on boot S\t\t[KNL] Run init in single mode"
+    },
+    {
+        "name": "sched_verbose",
+        "full_text": "sched_verbose",
+        "description": "[KNL] Enables verbose scheduler debug messages."
+    },
+    {
+        "name": "slab_merge",
+        "full_text": "slab_merge",
+        "description": "[MM] Enable merging of slabs with similar size when the kernel is built without CONFIG_SLAB_MERGE_DEFAULT."
+    },
+    {
+        "name": "slab_nomerge",
+        "full_text": "slab_nomerge",
+        "description": "[MM] Disable merging of slabs with similar size. May be necessary if there is some reason to distinguish allocs to different slabs, especially in hardened environments where the risk of heap overflows and layout control by attackers can usually be frustrated by disabling merging. This will reduce most of the exposure of a heap attack to a single cache (risks via metadata attacks are mostly unchanged). Debug options disable merging on their own. For more information see Documentation/vm/slub.rst."
+    },
+    {
+        "name": "slub_debug[",
+        "full_text": "slub_debug[=options[,slabs][;[options[,slabs]]...]",
+        "description": "[MM, SLUB] Enabling slub_debug allows one to determine the culprit if slab objects become corrupted. Enabling slub_debug can create guard zones around objects and may poison objects when not in use. Also tracks the last alloc / free. For more information see Documentation/vm/slub.rst."
+    },
+    {
+        "name": "slub_merge",
+        "full_text": "slub_merge",
+        "description": "[MM, SLUB] Same with slab_merge."
+    },
+    {
+        "name": "slub_nomerge",
+        "full_text": "slub_nomerge",
+        "description": "[MM, SLUB] Same with slab_nomerge. This is supported for legacy. See slab_nomerge for more information."
+    },
+    {
+        "name": "smsc-ircc2.nopnp",
+        "full_text": "smsc-ircc2.nopnp",
+        "description": "[HW] Don't use PNP to discover SMC devices"
+    },
+    {
+        "name": "srcutree.counter_wrap_check",
+        "full_text": "srcutree.counter_wrap_check",
+        "description": "[KNL] Specifies how frequently to check for grace-period sequence counter wrap for the srcu_data structure's ->srcu_gp_seq_needed field. The greater the number of bits set in this kernel parameter, the less frequently counter wrap will be checked for.  Note that the bottom two bits are ignored."
+    },
+    {
+        "name": "srcutree.exp_holdoff",
+        "full_text": "srcutree.exp_holdoff",
+        "description": "[KNL] Specifies how many nanoseconds must elapse since the end of the last SRCU grace period for a given srcu_struct until the next normal SRCU grace period will be considered for automatic expediting.  Set to zero to disable automatic expediting."
+    },
+    {
+        "name": "stacktrace_filter",
+        "full_text": "stacktrace_filter=[function-list]",
+        "description": " [FTRACE] Limit the functions that the stack tracer will trace at boot up. function-list is a comma-separated list of functions. This list can be changed at run time by the stack_trace_filter file in the debugfs tracing directory. Note, this enables stack tracing and the stacktrace above is not needed."
+    },
+    {
+        "name": "swapaccount",
+        "full_text": "swapaccount=[0|1]",
+        "description": " [KNL] Enable accounting of swap in memory resource controller if no parameter or 1 is given or disable it if 0 is given (See Documentation/admin-guide/cgroup-v1/memory.rst)"
+    },
+    {
+        "name": "sysfs.deprecated",
+        "full_text": "sysfs.deprecated=0|1",
+        "description": "[KNL] Enable/disable old style sysfs layout for old udev on older distributions. When this option is enabled very new udev will not work anymore. When this option is disabled (or CONFIG_SYSFS_DEPRECATED not compiled) in older udev will not work anymore. Default depends on CONFIG_SYSFS_DEPRECATED_V2 set in the kernel configuration."
+    },
+    {
+        "name": "sysrq_always_enabled",
+        "full_text": "sysrq_always_enabled",
+        "description": " [KNL] Ignore sysrq setting - this boot parameter will neutralize any effect of /proc/sys/kernel/sysrq. Useful for debugging."
+    },
+    {
+        "name": "tpm_suspend_pcr",
+        "full_text": "tpm_suspend_pcr=[HW,TPM]",
+        "description": " Format: integer pcr id Specify that at suspend time, the tpm driver should extend the specified pcr with zeros, as a workaround for some chips which fail to flush the last written pcr on TPM_SaveState. This will guarantee that all the other pcrs are saved."
+    },
+    {
+        "name": "trace_buf_size",
+        "full_text": "trace_buf_size=nn[KMG]",
+        "description": " [FTRACE] will set tracing buffer size on each cpu."
+    },
+    {
+        "name": "trace_event",
+        "full_text": "trace_event=[event-list]",
+        "description": " [FTRACE] Set and start specified trace events in order to facilitate early boot debugging. The event-list is a comma-separated list of trace events to enable. See also Documentation/trace/events.rst"
+    },
+    {
+        "name": "trace_options",
+        "full_text": "trace_options=[option-list]",
+        "description": " [FTRACE] Enable or disable tracer options at boot. The option-list is a comma delimited list of options that can be enabled or disabled just as if you were to echo the option name into /sys/kernel/debug/tracing/trace_options For example, to enable stacktrace option (to dump the stack trace of each event), add to the command line: trace_options=stacktrace See also Documentation/trace/ftrace.rst \"trace options\" section."
+    },
+    {
+        "name": "tp_printk[FTRACE]",
+        "full_text": "tp_printk[FTRACE]",
+        "description": " Have the tracepoints sent to printk as well as the tracing ring buffer. This is useful for early boot up where the system hangs or reboots and does not give the option for reading the tracing buffer or performing a ftrace_dump_on_oops. To turn off having tracepoints sent to printk, echo 0 > /proc/sys/kernel/tracepoint_printk Note, echoing 1 into this file without the tracepoint_printk kernel cmdline option has no effect. The tp_printk_stop_on_boot (see below) can also be used to stop the printing of events to console at late_initcall_sync. ** CAUTION ** Having tracepoints sent to printk() and activating high frequency tracepoints such as irq or sched, can cause the system to live lock."
+    },
+    {
+        "name": "tp_printk_stop_on_boot[FTRACE]",
+        "full_text": "tp_printk_stop_on_boot[FTRACE]",
+        "description": " When tp_printk (above) is set, it can cause a lot of noise on the console. It may be useful to only include the printing of events during boot up, as user space may make the system inoperable. This command line option will stop the printing of events to console at the late_initcall_sync() time frame."
+    },
+    {
+        "name": "traceoff_on_warning",
+        "full_text": "traceoff_on_warning",
+        "description": " [FTRACE] enable this option to disable tracing when a warning is hit. This turns off \"tracing_on\". Tracing can be enabled again by echoing '1' into the \"tracing_on\" file located in /sys/kernel/debug/tracing/ This option is useful, as it disables the trace before the WARNING dump is called, which prevents the trace to be filled with content caused by the warning output. This option can also be set at run time via the sysctl option:  kernel/traceoff_on_warning"
+    },
+    {
+        "name": "unknown_nmi_panic",
+        "full_text": "unknown_nmi_panic",
+        "description": " [X86] Cause panic on unknown NMI."
+    },
+    {
+        "name": "usbcore.nousb",
+        "full_text": "usbcore.nousb",
+        "description": "[USB] Disable the USB subsystem"
+    },
+    {
+        "name": "vm_debug[",
+        "full_text": "vm_debug[=options]",
+        "description": "[KNL] Available with CONFIG_DEBUG_VM=y. May slow down system boot speed, especially when enabled on systems with a large amount of memory. All options are enabled by default, and this interface is meant to allow for selectively enabling or disabling specific virtual memory debugging features. Available options are: P\tEnable page structure init time poisoning -\tDisable all of the above options"
+    },
+    {
+        "name": "vmalloc",
+        "full_text": "vmalloc=nn[KMG]",
+        "description": "[KNL,BOOT] Forces the vmalloc area to have an exact size of <nn>. This can be used to increase the minimum size (128MB on x86). It can also be used to decrease the size and leave more room for directly mapped kernel RAM."
+    },
+    {
+        "name": "vmcp_cma",
+        "full_text": "vmcp_cma=nn[MG]",
+        "description": "[KNL,S390] Sets the memory size reserved for contiguous memory allocations for the vmcp device driver."
+    },
+    {
+        "name": "workqueue.disable_numa",
+        "full_text": "workqueue.disable_numa",
+        "description": " By default, all work items queued to unbound workqueues are affine to the NUMA nodes they're issued on, which results in better behavior in general.  If NUMA affinity needs to be disabled for whatever reason, this option can be used.  Note that this also can be controlled per-workqueue for workqueues visible under /sys/bus/workqueue/."
+    },
+    {
+        "name": "workqueue.power_efficient",
+        "full_text": "workqueue.power_efficient",
+        "description": " Per-cpu workqueues are generally preferred because they show better performance thanks to cache locality; unfortunately, per-cpu workqueues tend to be more power hungry than unbound workqueues. Enabling this makes the per-cpu workqueues which were observed to contribute significantly to power consumption unbound, leading to measurably lower power usage at the cost of small performance overhead. The default value of this parameter is determined by the config option CONFIG_WQ_POWER_EFFICIENT_DEFAULT."
+    },
+    {
+        "name": "workqueue.debug_force_rr_cpu",
+        "full_text": "workqueue.debug_force_rr_cpu",
+        "description": " Workqueue used to implicitly guarantee that work items queued without explicit CPU specified are put on the local CPU.  This guarantee is no longer true and while local CPU is still preferred work items may be put on foreign CPUs.  This debug option forces round-robin CPU selection to flush out usages which depend on the now broken guarantee. When enabled, memory and cache locality will be impacted."
+    },
+    {
+        "name": "x2apic_phys",
+        "full_text": "x2apic_phys",
+        "description": "[X86-64,APIC] Use x2apic physical mode instead of default x2apic cluster mode on platforms supporting x2apic."
+    },
+    {
+        "name": "xen_512gb_limit",
+        "full_text": "xen_512gb_limit",
+        "description": "[KNL,X86-64,XEN] Restricts the kernel running paravirtualized under Xen to use only up to 512 GB of RAM. The reason to do so is crash analysis tools and Xen tools for doing domain save/restore/migration must be enabled to handle larger domains."
+    },
+    {
+        "name": "xen_legacy_crash",
+        "full_text": "xen_legacy_crash",
+        "description": "[X86,XEN] Crash from Xen panic notifier, without executing late panic() code such as dumping handler."
+    },
+    {
+        "name": "xen_nopvspin",
+        "full_text": "xen_nopvspin",
+        "description": "[X86,XEN] Disables the qspinlock slowpath using Xen PV optimizations. This parameter is obsoleted by \"nopvspin\" parameter, which has equivalent effect for XEN platform."
+    },
+    {
+        "name": "xen_nopv",
+        "full_text": "xen_nopv",
+        "description": "[X86] Disables the PV optimizations forcing the HVM guest to run as generic HVM guest with no PV drivers. This option is obsoleted by the \"nopv\" option, which has equivalent effect for XEN platform."
+    },
+    {
+        "name": "xen_no_vector_callback",
+        "full_text": "xen_no_vector_callback",
+        "description": " [KNL,X86,XEN] Disable the vector callback for Xen event channel interrupts."
+    },
+    {
+        "name": "xhci-hcd.quirks",
+        "full_text": "xhci-hcd.quirks",
+        "description": "[USB,KNL] A hex value specifying bitmask with supplemental xhci host controller quirks. Meaning of each bit can be consulted in header drivers/usb/host/xhci.h. xmon\t\t[PPC] Format: { early | on | rw | ro | off } Controls if xmon debugger is enabled. Default is off. Passing only \"xmon\" is equivalent to \"xmon=early\". early\tCall xmon as early as possible on boot; xmon debugger is called from setup_arch(). on\txmon debugger hooks will be installed so xmon is only called on a kernel crash. Default mode, i.e. either \"ro\" or \"rw\" mode, is controlled with CONFIG_XMON_DEFAULT_RO_MODE. rw\txmon debugger hooks will be installed so xmon is called only on a kernel crash, mode is write, meaning SPR registers, memory and, other data can be written using xmon commands. ro \tsame as \"rw\" option above but SPR registers, memory, and other data can't be written using xmon commands. off\txmon is disabled."
+    }
+]

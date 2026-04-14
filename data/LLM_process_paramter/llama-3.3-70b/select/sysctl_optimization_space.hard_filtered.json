@@ -1,0 +1,1932 @@
+[
+    {
+        "name": "debug.exception-trace",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "debug.exception-trace",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/debug/exception-trace",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debug",
+                "blacklist_hit"
+            ],
+            "notes": "用于调试目的，可能影响系统性能",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "dev.mac_hid.mouse_button2_keycode",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "dev.mac_hid.mouse_button2_keycode",
+            "value": "97",
+            "type_inferred": "int",
+            "path": "/proc/sys/dev/mac_hid/mouse_button2_keycode",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": true,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": null,
+            "tags": [
+                "blacklist_hit"
+            ],
+            "notes": "与鼠标按钮相关，非服务器核心设备参数",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "dev.mac_hid.mouse_button3_keycode",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "dev.mac_hid.mouse_button3_keycode",
+            "value": "100",
+            "type_inferred": "int",
+            "path": "/proc/sys/dev/mac_hid/mouse_button3_keycode",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": true,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": null,
+            "tags": [
+                "blacklist_hit"
+            ],
+            "notes": "与鼠标按钮相关，非服务器核心设备参数",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.protected_fifos",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.protected_fifos",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/protected_fifos",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "security",
+                "fifo"
+            ],
+            "notes": "保护FIFO文件的访问，具有namespace隔离属性",
+            "generated_tags": [],
+            "kernel_doc_description": "The intent of this protection is to avoid unintentional writes to an attacker-controlled FIFO, where a program expected to create a regular file.",
+            "kernel_doc_source": "fs.rst#protected_fifos",
+            "description": "The intent of this protection is to avoid unintentional writes to an attacker-controlled FIFO, where a program expected to create a regular file."
+        }
+    },
+    {
+        "name": "fs.protected_symlinks",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.protected_symlinks",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/protected_symlinks",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "mitigation"
+            ],
+            "notes": "保护符号链接的安全设置，影响系统安全性",
+            "generated_tags": [],
+            "kernel_doc_description": "A long-standing class of security issues is the symlink-based time-of-check-time-of-use race, most commonly seen in world-writable directories like ``/tmp``. The common method of exploitation of this flaw is to cross privilege boundaries when following a given symlink (i.e. a root process follows a symlink belonging to another user). For a likely incomplete list of hundreds of examples across the years, please see: h",
+            "kernel_doc_source": "fs.rst#protected_symlinks",
+            "description": "A long-standing class of security issues is the symlink-based time-of-check-time-of-use race, most commonly seen in world-writable directories like ``/tmp``. The common method of exploitation of this flaw is to cross privilege boundaries when following a given symlink (i.e. a root process follows a symlink belonging to another user). For a likely incomplete list of hundreds of examples across the years, please see: h"
+        }
+    },
+    {
+        "name": "fs.suid_dumpable",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.suid_dumpable",
+            "value": "2",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/suid_dumpable",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "suid"
+            ],
+            "notes": "与安全相关的系统调用参数，可能影响系统的安全性和稳定性",
+            "generated_tags": [],
+            "kernel_doc_description": "This value can be used to query and set the core dump mode for setuid or otherwise protected/tainted binaries. The modes are",
+            "kernel_doc_source": "fs.rst#suid_dumpable",
+            "description": "This value can be used to query and set the core dump mode for setuid or otherwise protected/tainted binaries. The modes are"
+        }
+    },
+    {
+        "name": "fs.protected_hardlinks",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.protected_hardlinks",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/protected_hardlinks",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "filesystem"
+            ],
+            "notes": "保护硬链接是一项安全特性，防止非根用户删除硬链接指向的文件",
+            "generated_tags": [],
+            "kernel_doc_description": "A long-standing class of security issues is the hardlink-based time-of-check-time-of-use race, most commonly seen in world-writable directories like ``/tmp``. The common method of exploitation of this flaw is to cross privilege boundaries when following a given hardlink (i.e. a root process follows a hardlink created by another user). Additionally, on systems without separated partitions, this stops unauthorized user",
+            "kernel_doc_source": "fs.rst#protected_hardlinks",
+            "description": "A long-standing class of security issues is the hardlink-based time-of-check-time-of-use race, most commonly seen in world-writable directories like ``/tmp``. The common method of exploitation of this flaw is to cross privilege boundaries when following a given hardlink (i.e. a root process follows a hardlink created by another user). Additionally, on systems without separated partitions, this stops unauthorized user"
+        }
+    },
+    {
+        "name": "dev.mac_hid.mouse_button_emulation",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "dev.mac_hid.mouse_button_emulation",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/dev/mac_hid/mouse_button_emulation",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": true,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": null,
+            "tags": [
+                "blacklist_hit"
+            ],
+            "notes": "与鼠标按钮模拟相关，主要用于桌面环境，不影响服务器高性能/高吞吐量调优",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "dev.i915.perf_stream_paranoid",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "dev.i915.perf_stream_paranoid",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/dev/i915/perf_stream_paranoid",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": "Intel CPU",
+            "is_desktop_media_cruft": true,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "blacklist_hit"
+            ],
+            "notes": "与 Intel 集成显卡性能流相关，主要用于桌面环境，不适用于服务器高性能调优",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.inotify.max_user_watches",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.inotify.max_user_watches",
+            "value": "65536",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/inotify/max_user_watches",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "fs",
+                "inotify"
+            ],
+            "notes": "inotify 参数，影响文件系统事件通知，可能对高吞吐量服务器的文件系统性能有影响",
+            "generated_tags": [],
+            "kernel_doc_description": "Every epoll file descriptor can store a number of files to be monitored for event readiness. Each one of these monitored files constitutes a \"watch\". This configuration option sets the maximum number of \"watches\" that are allowed for each user. Each \"watch\" costs roughly 90 bytes on a 32-bit kernel, and roughly 160 bytes on a 64-bit one. The current default value for ``max_user_watches`` is 4% of the available low me",
+            "kernel_doc_source": "fs.rst#max_user_watches",
+            "description": "Every epoll file descriptor can store a number of files to be monitored for event readiness. Each one of these monitored files constitutes a \"watch\". This configuration option sets the maximum number of \"watches\" that are allowed for each user. Each \"watch\" costs roughly 90 bytes on a 32-bit kernel, and roughly 160 bytes on a 64-bit one. The current default value for ``max_user_watches`` is 4% of the available low me"
+        }
+    },
+    {
+        "name": "fs.inotify.max_queued_events",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.inotify.max_queued_events",
+            "value": "16384",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/inotify/max_queued_events",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "fs",
+                "inotify"
+            ],
+            "notes": "inotify 参数，控制文件系统事件队列大小，对服务器高性能/高吞吐量调优有一定影响",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.inotify.max_user_instances",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.inotify.max_user_instances",
+            "value": "128",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/inotify/max_user_instances",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "fs",
+                "inotify"
+            ],
+            "notes": "inotify 参数，控制文件系统事件通知，通常对服务器高性能/高吞吐量调优有潜在价值",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.protected_regular",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.protected_regular",
+            "value": "2",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/protected_regular",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "filesystem"
+            ],
+            "notes": "fs.protected_regular 与文件系统安全保护有关，影响系统的安全性，但不直接影响服务器的高性能/高吞吐量调优",
+            "generated_tags": [],
+            "kernel_doc_description": "This protection is similar to `protected_fifos`_, but it avoids writes to an attacker-controlled regular file, where a program expected to create one.",
+            "kernel_doc_source": "fs.rst#protected_regular",
+            "description": "This protection is similar to `protected_fifos`_, but it avoids writes to an attacker-controlled regular file, where a program expected to create one."
+        }
+    },
+    {
+        "name": "dev.i915.oa_max_sample_rate",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "dev.i915.oa_max_sample_rate",
+            "value": "100000",
+            "type_inferred": "int",
+            "path": "/proc/sys/dev/i915/oa_max_sample_rate",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": "Intel CPU",
+            "is_desktop_media_cruft": true,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": null,
+            "tags": [
+                "blacklist_hit"
+            ],
+            "notes": "与 Intel 集成显卡相关的调优参数，主要用于桌面环境，不太可能对服务器高性能/高吞吐量调优有直接价值",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.nr_open",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "fs.nr_open",
+            "value": "1048576",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/nr_open",
+            "category": "Disk/IO",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "page",
+                "sched"
+            ],
+            "notes": "fs.nr_open 控制文件打开数上限，影响系统的 IO 能力和进程调度，尤其在高并发服务器环境中，对高吞吐量有重要影响。",
+            "generated_tags": [],
+            "kernel_doc_description": "This denotes the maximum number of file-handles a process can allocate. Default value is 1024*1024 (1048576) which should be enough for most machines. Actual limit depends on ``RLIMIT_NOFILE`` resource limit.",
+            "kernel_doc_source": "fs.rst#nr_open",
+            "description": "This denotes the maximum number of file-handles a process can allocate. Default value is 1024*1024 (1048576) which should be enough for most machines. Actual limit depends on ``RLIMIT_NOFILE`` resource limit."
+        }
+    },
+    {
+        "name": "debug.kprobes-optimization",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "debug.kprobes-optimization",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/debug/kprobes-optimization",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debug",
+                "kprobes",
+                "blacklist_hit"
+            ],
+            "notes": "kprobes 优化参数，主要用于调试和追踪，可能对高性能服务器调优有间接影响，但主要是调试工具",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "fs.epoll.max_user_watches",
+        "reason": "container_or_orchestration_only",
+        "item": {
+            "name": "fs.epoll.max_user_watches",
+            "value": "7233892",
+            "type_inferred": "int",
+            "path": "/proc/sys/fs/epoll/max_user_watches",
+            "category": "Disk/IO",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "iommu",
+                "net"
+            ],
+            "notes": "epoll 是 Linux 中用于实现 I/O 多路复用的一种机制，max_user_watches 控制了每个用户可以创建的最大 epoll 监听数，影响服务器的并发处理能力",
+            "generated_tags": [],
+            "kernel_doc_description": "Every epoll file descriptor can store a number of files to be monitored for event readiness. Each one of these monitored files constitutes a \"watch\". This configuration option sets the maximum number of \"watches\" that are allowed for each user. Each \"watch\" costs roughly 90 bytes on a 32-bit kernel, and roughly 160 bytes on a 64-bit one. The current default value for ``max_user_watches`` is 4% of the available low me",
+            "kernel_doc_source": "fs.rst#max_user_watches",
+            "description": "Every epoll file descriptor can store a number of files to be monitored for event readiness. Each one of these monitored files constitutes a \"watch\". This configuration option sets the maximum number of \"watches\" that are allowed for each user. Each \"watch\" costs roughly 90 bytes on a 32-bit kernel, and roughly 160 bytes on a 64-bit one. The current default value for ``max_user_watches`` is 4% of the available low me"
+        }
+    },
+    {
+        "name": "kernel.apparmor_display_secid_mode",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_display_secid_mode",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_display_secid_mode",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "apparmor 与安全相关，可能影响系统安全性和隔离性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.apparmor_restrict_unprivileged_userns",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_restrict_unprivileged_userns",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_restrict_unprivileged_userns",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "与应用程序安全相关，可能影响系统安全性和隔离性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.apparmor_restrict_unprivileged_unconfined",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_restrict_unprivileged_unconfined",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_restrict_unprivileged_unconfined",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "与应用程序安全相关，可能影响系统安全性和隔离性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.apparmor_restrict_unprivileged_io_uring",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_restrict_unprivileged_io_uring",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_restrict_unprivileged_io_uring",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "apparmor 与安全相关，可能影响系统调用，非容器安全",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.kptr_restrict",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.kptr_restrict",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/kptr_restrict",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation"
+            ],
+            "notes": "与内核指针限制相关，影响安全性",
+            "generated_tags": [],
+            "kernel_doc_description": "This toggle indicates whether restrictions are placed on exposing kernel addresses via ``/proc`` and other interfaces.",
+            "kernel_doc_source": "kernel.rst#kptr_restrict",
+            "description": "This toggle indicates whether restrictions are placed on exposing kernel addresses via ``/proc`` and other interfaces."
+        }
+    },
+    {
+        "name": "kernel.dmesg_restrict",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.dmesg_restrict",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/dmesg_restrict",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": true,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "audit",
+                "security"
+            ],
+            "notes": "控制 dmesg 的访问权限，影响日志的可见性",
+            "generated_tags": [],
+            "kernel_doc_description": "This toggle indicates whether unprivileged users are prevented from using ``dmesg(8)`` to view messages from the kernel's log buffer. When ``dmesg_restrict`` is set to 0 there are no restrictions. When ``dmesg_restrict`` is set to 1, users must have ``CAP_SYSLOG`` to use ``dmesg(8)``.",
+            "kernel_doc_source": "kernel.rst#dmesg_restrict",
+            "description": "This toggle indicates whether unprivileged users are prevented from using ``dmesg(8)`` to view messages from the kernel's log buffer. When ``dmesg_restrict`` is set to 0 there are no restrictions. When ``dmesg_restrict`` is set to 1, users must have ``CAP_SYSLOG`` to use ``dmesg(8)``."
+        }
+    },
+    {
+        "name": "kernel.apparmor_restrict_unprivileged_userns_complain",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_restrict_unprivileged_userns_complain",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_restrict_unprivileged_userns_complain",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "与 AppArmor 相关的安全设置，可能影响系统安全性和兼容性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.apparmor_restrict_unprivileged_userns_force",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.apparmor_restrict_unprivileged_userns_force",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/apparmor_restrict_unprivileged_userns_force",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "与 AppArmor 相关的安全设置，可能影响系统安全性和兼容性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.kexec_load_disabled",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.kexec_load_disabled",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/kexec_load_disabled",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation"
+            ],
+            "notes": "kexec_load_disabled 与安全相关，控制内核的热加载功能",
+            "generated_tags": [],
+            "kernel_doc_description": "A toggle indicating if the syscalls ``kexec_load`` and ``kexec_file_load`` have been disabled. This value defaults to 0 (false: ``kexec_*load`` enabled), but can be set to 1 (true: ``kexec_*load`` disabled). Once true, kexec can no longer be used, and the toggle cannot be set back to false. This allows a kexec image to be loaded before disabling the syscall, allowing a system to set up (and later use) an image withou",
+            "kernel_doc_source": "kernel.rst#kexec_load_disabled",
+            "description": "A toggle indicating if the syscalls ``kexec_load`` and ``kexec_file_load`` have been disabled. This value defaults to 0 (false: ``kexec_*load`` enabled), but can be set to 1 (true: ``kexec_*load`` disabled). Once true, kexec can no longer be used, and the toggle cannot be set back to false. This allows a kexec image to be loaded before disabling the syscall, allowing a system to set up (and later use) an image withou"
+        }
+    },
+    {
+        "name": "kernel.ftrace_enabled",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.ftrace_enabled",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/ftrace_enabled",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "tracing"
+            ],
+            "notes": "ftrace_enabled 控制内核追踪功能，主要用于调试和问题诊断",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.hung_task_panic",
+        "reason": "install_or_recovery_only",
+        "item": {
+            "name": "kernel.hung_task_panic",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/hung_task_panic",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "watchdog",
+                "debugging"
+            ],
+            "notes": "hung_task_panic 与系统调试和故障处理有关，影响系统行为",
+            "generated_tags": [],
+            "kernel_doc_description": "When set to a non-zero value, a kernel panic will be triggered if the number of hung tasks found during a single scan reaches this value. This file shows up if ``CONFIG_DETECT_HUNG_TASK`` is enabled.",
+            "kernel_doc_source": "kernel.rst#hung_task_panic",
+            "description": "When set to a non-zero value, a kernel panic will be triggered if the number of hung tasks found during a single scan reaches this value. This file shows up if ``CONFIG_DETECT_HUNG_TASK`` is enabled."
+        }
+    },
+    {
+        "name": "kernel.hardlockup_all_cpu_backtrace",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.hardlockup_all_cpu_backtrace",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/hardlockup_all_cpu_backtrace",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "watchdog",
+                "nmi"
+            ],
+            "notes": "用于启用或禁用硬锁定时的所有CPU回溯，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "This value controls the hard lockup detector behavior when a hard lockup condition is detected as to whether or not to gather further debug information. If enabled, arch-specific all-CPU stack dumping will be initiated.",
+            "kernel_doc_source": "kernel.rst#hardlockup_all_cpu_backtrace",
+            "description": "This value controls the hard lockup detector behavior when a hard lockup condition is detected as to whether or not to gather further debug information. If enabled, arch-specific all-CPU stack dumping will be initiated."
+        }
+    },
+    {
+        "name": "kernel.kexec_load_limit_reboot",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.kexec_load_limit_reboot",
+            "value": "-1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/kexec_load_limit_reboot",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "kernel",
+                "kexec"
+            ],
+            "notes": "kexec_load_limit_reboot 与内核热重启功能相关，通常不直接影响服务器高性能/高吞吐量调优",
+            "generated_tags": [],
+            "kernel_doc_description": "Similar functionality as ``kexec_load_limit_panic``, but for a normal image.",
+            "kernel_doc_source": "kernel.rst#kexec_load_limit_reboot",
+            "description": "Similar functionality as ``kexec_load_limit_panic``, but for a normal image."
+        }
+    },
+    {
+        "name": "kernel.hung_task_all_cpu_backtrace",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.hung_task_all_cpu_backtrace",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/hung_task_all_cpu_backtrace",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": true,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "watchdog"
+            ],
+            "notes": "hung_task_all_cpu_backtrace 参数用于控制当系统检测到hung任务时是否记录所有CPU的backtrace，主要用于调试和问题诊断",
+            "generated_tags": [],
+            "kernel_doc_description": "If this option is set, the kernel will send an NMI to all CPUs to dump their backtraces when a hung task is detected. This file shows up if CONFIG_DETECT_HUNG_TASK and CONFIG_SMP are enabled.",
+            "kernel_doc_source": "kernel.rst#hung_task_all_cpu_backtrace",
+            "description": "If this option is set, the kernel will send an NMI to all CPUs to dump their backtraces when a hung task is detected. This file shows up if CONFIG_DETECT_HUNG_TASK and CONFIG_SMP are enabled."
+        }
+    },
+    {
+        "name": "kernel.ftrace_dump_on_oops",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.ftrace_dump_on_oops",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/ftrace_dump_on_oops",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "ftrace",
+                "oops"
+            ],
+            "notes": "ftrace_dump_on_oops 与调试和故障追踪有关，设置为 true 会在发生 oops 时转储 ftrace 缓冲区",
+            "generated_tags": [],
+            "kernel_doc_description": "Determines whether ``ftrace_dump()`` should be called on an oops (or kernel panic). This will output the contents of the ftrace buffers to the console. This is very useful for capturing traces that lead to crashes and outputting them to a serial console.",
+            "kernel_doc_source": "kernel.rst#ftrace_dump_on_oops",
+            "description": "Determines whether ``ftrace_dump()`` should be called on an oops (or kernel panic). This will output the contents of the ftrace buffers to the console. This is very useful for capturing traces that lead to crashes and outputting them to a serial console."
+        }
+    },
+    {
+        "name": "kernel.kexec_load_limit_panic",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.kexec_load_limit_panic",
+            "value": "-1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/kexec_load_limit_panic",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation"
+            ],
+            "notes": "kexec_load_limit_panic 与系统的 kexec 功能相关，影响系统在 panic 时的行为，不直接影响服务器的高性能或高吞吐量调优，但可能与系统的稳定性和恢复能力有关。",
+            "generated_tags": [],
+            "kernel_doc_description": "This parameter specifies a limit to the number of times the syscalls ``kexec_load`` and ``kexec_file_load`` can be called with a crash image. It can only be set with a more restrictive value than the current one.",
+            "kernel_doc_source": "kernel.rst#kexec_load_limit_panic",
+            "description": "This parameter specifies a limit to the number of times the syscalls ``kexec_load`` and ``kexec_file_load`` can be called with a crash image. It can only be set with a more restrictive value than the current one."
+        }
+    },
+    {
+        "name": "kernel.oops_all_cpu_backtrace",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.oops_all_cpu_backtrace",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/oops_all_cpu_backtrace",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": true,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "blacklist_hit"
+            ],
+            "notes": "oops_all_cpu_backtrace 与系统崩溃相关的调试信息收集有关，主要用于调试目的，不直接影响服务器性能，但可能间接影响系统稳定性。",
+            "generated_tags": [],
+            "kernel_doc_description": "If this option is set, the kernel will send an NMI to all CPUs to dump their backtraces when an oops event occurs. It should be used as a last resort in case a panic cannot be triggered (to protect VMs running, for example) or kdump can't be collected. This file shows up if CONFIG_SMP is enabled.",
+            "kernel_doc_source": "kernel.rst#oops_all_cpu_backtrace",
+            "description": "If this option is set, the kernel will send an NMI to all CPUs to dump their backtraces when an oops event occurs. It should be used as a last resort in case a panic cannot be triggered (to protect VMs running, for example) or kdump can't be collected. This file shows up if CONFIG_SMP is enabled."
+        }
+    },
+    {
+        "name": "kernel.pid_max",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.pid_max",
+            "value": "4194304",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/pid_max",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "pid"
+            ],
+            "notes": "控制最大进程ID，影响系统资源分配",
+            "generated_tags": [],
+            "kernel_doc_description": "PID allocation wrap value. When the kernel's next PID value reaches this value, it wraps back to a minimum PID value. PIDs of value ``pid_max`` or larger are not allocated.",
+            "kernel_doc_source": "kernel.rst#pid_max",
+            "description": "PID allocation wrap value. When the kernel's next PID value reaches this value, it wraps back to a minimum PID value. PIDs of value ``pid_max`` or larger are not allocated."
+        }
+    },
+    {
+        "name": "kernel.perf_event_max_stack",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.perf_event_max_stack",
+            "value": "127",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/perf_event_max_stack",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "perf_event"
+            ],
+            "notes": "perf_event_max_stack 与性能事件跟踪相关，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "Controls maximum number of stack frames to copy for (``attr.sample_type & PERF_SAMPLE_CALLCHAIN``) configured events, for instance, when using '``perf record -g``' or '``perf trace --call-graph fp``'.",
+            "kernel_doc_source": "kernel.rst#perf_event_max_stack",
+            "description": "Controls maximum number of stack frames to copy for (``attr.sample_type & PERF_SAMPLE_CALLCHAIN``) configured events, for instance, when using '``perf record -g``' or '``perf trace --call-graph fp``'."
+        }
+    },
+    {
+        "name": "kernel.randomize_va_space",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.randomize_va_space",
+            "value": "2",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/randomize_va_space",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation"
+            ],
+            "notes": "与内存地址空间布局随机化相关，影响安全性",
+            "generated_tags": [],
+            "kernel_doc_description": "This option can be used to select the type of process address space randomization that is used in the system, for architectures that support this feature.",
+            "kernel_doc_source": "kernel.rst#randomize_va_space",
+            "description": "This option can be used to select the type of process address space randomization that is used in the system, for architectures that support this feature."
+        }
+    },
+    {
+        "name": "kernel.perf_event_max_contexts_per_stack",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.perf_event_max_contexts_per_stack",
+            "value": "8",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/perf_event_max_contexts_per_stack",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "perf"
+            ],
+            "notes": "perf_event_max_contexts_per_stack 与性能事件跟踪相关，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "Controls maximum number of stack frame context entries for (``attr.sample_type & PERF_SAMPLE_CALLCHAIN``) configured events, for instance, when using '``perf record -g``' or '``perf trace --call-graph fp``'.",
+            "kernel_doc_source": "kernel.rst#perf_event_max_contexts_per_stack",
+            "description": "Controls maximum number of stack frame context entries for (``attr.sample_type & PERF_SAMPLE_CALLCHAIN``) configured events, for instance, when using '``perf record -g``' or '``perf trace --call-graph fp``'."
+        }
+    },
+    {
+        "name": "kernel.perf_event_paranoid",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.perf_event_paranoid",
+            "value": "4",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/perf_event_paranoid",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation"
+            ],
+            "notes": "perf_event_paranoid 控制性能事件的访问权限，影响系统的安全性和调试能力",
+            "generated_tags": [],
+            "kernel_doc_description": "Controls use of the performance events system by unprivileged users (without CAP_PERFMON). The default value is 2.",
+            "kernel_doc_source": "kernel.rst#perf_event_paranoid",
+            "description": "Controls use of the performance events system by unprivileged users (without CAP_PERFMON). The default value is 2."
+        }
+    },
+    {
+        "name": "kernel.sched_schedstats",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.sched_schedstats",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/sched_schedstats",
+            "category": "CPU",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "debugging"
+            ],
+            "notes": "sched_schedstats 与调度器统计信息相关，可能对调试和性能分析有用，但不是容器安全的",
+            "generated_tags": [],
+            "kernel_doc_description": "Enables/disables scheduler statistics. Enabling this feature incurs a small amount of overhead in the scheduler but is useful for debugging and performance tuning.",
+            "kernel_doc_source": "kernel.rst#sched_schedstats",
+            "description": "Enables/disables scheduler statistics. Enabling this feature incurs a small amount of overhead in the scheduler but is useful for debugging and performance tuning."
+        }
+    },
+    {
+        "name": "kernel.softlockup_all_cpu_backtrace",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.softlockup_all_cpu_backtrace",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/softlockup_all_cpu_backtrace",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "watchdog",
+                "nmi"
+            ],
+            "notes": "用于检测和记录系统软锁定事件，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "This value controls the soft lockup detector thread's behavior when a soft lockup condition is detected as to whether or not to gather further debug information. If enabled, each cpu will be issued an NMI and instructed to capture stack trace.",
+            "kernel_doc_source": "kernel.rst#softlockup_all_cpu_backtrace",
+            "description": "This value controls the soft lockup detector thread's behavior when a soft lockup condition is detected as to whether or not to gather further debug information. If enabled, each cpu will be issued an NMI and instructed to capture stack trace."
+        }
+    },
+    {
+        "name": "kernel.stack_tracer_enabled",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.stack_tracer_enabled",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/stack_tracer_enabled",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "stack_tracer"
+            ],
+            "notes": "该参数用于控制内核栈跟踪功能，主要用于调试目的",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "kernel.task_delayacct",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.task_delayacct",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/task_delayacct",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "task",
+                "accounting"
+            ],
+            "notes": "task_delayacct 与任务延迟核算相关，主要用于调试和性能分析",
+            "generated_tags": [],
+            "kernel_doc_description": "Enables/disables task delay accounting (see Documentation/accounting/delay-accounting.rst. Enabling this feature incurs a small amount of overhead in the scheduler but is useful for debugging and performance tuning. It is required by some tools such as iotop.",
+            "kernel_doc_source": "kernel.rst#task_delayacct",
+            "description": "Enables/disables task delay accounting (see Documentation/accounting/delay-accounting.rst. Enabling this feature incurs a small amount of overhead in the scheduler but is useful for debugging and performance tuning. It is required by some tools such as iotop."
+        }
+    },
+    {
+        "name": "kernel.threads-max",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.threads-max",
+            "value": "253875",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/threads-max",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched"
+            ],
+            "notes": "控制最大线程数，影响系统整体并发能力",
+            "generated_tags": [],
+            "kernel_doc_description": "This value controls the maximum number of threads that can be created using ``fork()``.",
+            "kernel_doc_source": "kernel.rst#threads-max",
+            "description": "This value controls the maximum number of threads that can be created using ``fork()``."
+        }
+    },
+    {
+        "name": "kernel.traceoff_on_warning",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.traceoff_on_warning",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/traceoff_on_warning",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": true,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "trace"
+            ],
+            "notes": "用于控制跟踪和警告的参数，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "When set, disables tracing (see Documentation/trace/ftrace.rst) when a ``WARN()`` is hit.",
+            "kernel_doc_source": "kernel.rst#traceoff_on_warning",
+            "description": "When set, disables tracing (see Documentation/trace/ftrace.rst) when a ``WARN()`` is hit."
+        }
+    },
+    {
+        "name": "kernel.tracepoint_printk",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.tracepoint_printk",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/tracepoint_printk",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": true,
+            "is_log_control": true,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "debugging",
+                "tracepoint",
+                "blacklist_hit"
+            ],
+            "notes": "用于控制 tracepoint 的 printk 行为，主要用于调试目的",
+            "generated_tags": [],
+            "kernel_doc_description": "When tracepoints are sent to printk() (enabled by the ``tp_printk`` boot parameter), this entry provides runtime control::",
+            "kernel_doc_source": "kernel.rst#tracepoint_printk",
+            "description": "When tracepoints are sent to printk() (enabled by the ``tp_printk`` boot parameter), this entry provides runtime control::"
+        }
+    },
+    {
+        "name": "kernel.unknown_nmi_panic",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "kernel.unknown_nmi_panic",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/unknown_nmi_panic",
+            "category": "Debugging",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "nmi",
+                "watchdog"
+            ],
+            "notes": "与NMI（不可屏蔽中断）相关的panic行为，可能对系统稳定性和调试有影响",
+            "generated_tags": [],
+            "kernel_doc_description": "The value in this file affects behavior of handling NMI. When the value is non-zero, unknown NMI is trapped and then panic occurs. At that time, kernel debugging information is displayed on console.",
+            "kernel_doc_source": "kernel.rst#unknown_nmi_panic",
+            "description": "The value in this file affects behavior of handling NMI. When the value is non-zero, unknown NMI is trapped and then panic occurs. At that time, kernel debugging information is displayed on console."
+        }
+    },
+    {
+        "name": "kernel.unprivileged_userns_apparmor_policy",
+        "reason": "security_only",
+        "item": {
+            "name": "kernel.unprivileged_userns_apparmor_policy",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/unprivileged_userns_apparmor_policy",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "security",
+                "apparmor"
+            ],
+            "notes": "与用户命名空间和AppArmor策略相关，可能对安全性有影响，但不直接影响服务器性能",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "net.core.busy_read",
+        "reason": "security_only",
+        "item": {
+            "name": "net.core.busy_read",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/net/core/busy_read",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net"
+            ],
+            "notes": "net.core.busy_read 参数与网络核心功能相关，可能影响网络吞吐量",
+            "generated_tags": [],
+            "kernel_doc_description": "Low latency busy poll timeout for socket reads. (needs CONFIG_NET_RX_BUSY_POLL) Approximate time in us to busy loop waiting for packets on the device queue. This sets the default value of the SO_BUSY_POLL socket option. Can be set or overridden per socket by setting socket option SO_BUSY_POLL, which is the preferred method of enabling. If you need to enable the feature globally via sysctl, a value of 50 is recommende",
+            "kernel_doc_source": "net.rst#busy_read",
+            "description": "Low latency busy poll timeout for socket reads. (needs CONFIG_NET_RX_BUSY_POLL) Approximate time in us to busy loop waiting for packets on the device queue. This sets the default value of the SO_BUSY_POLL socket option. Can be set or overridden per socket by setting socket option SO_BUSY_POLL, which is the preferred method of enabling. If you need to enable the feature globally via sysctl, a value of 50 is recommende"
+        }
+    },
+    {
+        "name": "net.core.busy_poll",
+        "reason": "security_only",
+        "item": {
+            "name": "net.core.busy_poll",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/net/core/busy_poll",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net"
+            ],
+            "notes": "busy_poll 参数与网络性能优化有关，可能对高吞吐量服务器调优有价值",
+            "generated_tags": [],
+            "kernel_doc_description": "Low latency busy poll timeout for poll and select. (needs CONFIG_NET_RX_BUSY_POLL) Approximate time in us to busy loop waiting for events. Recommended value depends on the number of sockets you poll on. For several sockets 50, for several hundreds 100. For more than that you probably want to use epoll. Note that only sockets with SO_BUSY_POLL set will be busy polled, so you want to either selectively set SO_BUSY_POLL",
+            "kernel_doc_source": "net.rst#busy_poll",
+            "description": "Low latency busy poll timeout for poll and select. (needs CONFIG_NET_RX_BUSY_POLL) Approximate time in us to busy loop waiting for events. Recommended value depends on the number of sockets you poll on. For several sockets 50, for several hundreds 100. For more than that you probably want to use epoll. Note that only sockets with SO_BUSY_POLL set will be busy polled, so you want to either selectively set SO_BUSY_POLL"
+        }
+    },
+    {
+        "name": "kernel.yama.ptrace_scope",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "kernel.yama.ptrace_scope",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/kernel/yama/ptrace_scope",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "mitigation",
+                "security"
+            ],
+            "notes": "ptrace_scope 与进程跟踪和安全有关，影响系统的安全性和隔离性",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "net.core.bpf_jit_enable",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "net.core.bpf_jit_enable",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/net/core/bpf_jit_enable",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net",
+                "bpf"
+            ],
+            "notes": "BPF JIT 编译对网络性能有显著影响，通常在高吞吐量服务器中启用",
+            "generated_tags": [],
+            "kernel_doc_description": "This enables the BPF Just in Time (JIT) compiler. BPF is a flexible and efficient infrastructure allowing to execute bytecode at various hook points. It is used in a number of Linux kernel subsystems such as networking (e.g. XDP, tc), tracing (e.g. kprobes, uprobes, tracepoints) and security (e.g. seccomp). LLVM has a BPF back end that can compile restricted C into a sequence of BPF instructions. After program load t",
+            "kernel_doc_source": "net.rst#bpf_jit_enable",
+            "description": "This enables the BPF Just in Time (JIT) compiler. BPF is a flexible and efficient infrastructure allowing to execute bytecode at various hook points. It is used in a number of Linux kernel subsystems such as networking (e.g. XDP, tc), tracing (e.g. kprobes, uprobes, tracepoints) and security (e.g. seccomp). LLVM has a BPF back end that can compile restricted C into a sequence of BPF instructions. After program load t"
+        }
+    },
+    {
+        "name": "net.core.bpf_jit_kallsyms",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "net.core.bpf_jit_kallsyms",
+            "value": "1",
+            "type_inferred": "int",
+            "path": "/proc/sys/net/core/bpf_jit_kallsyms",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net",
+                "bpf"
+            ],
+            "notes": "bpf_jit_kallsyms 与网络性能优化有关，尤其是在使用 BPF 的场景下，对高吞吐量服务器调优有价值",
+            "generated_tags": [],
+            "kernel_doc_description": "When BPF JIT compiler is enabled, then compiled images are unknown addresses to the kernel, meaning they neither show up in traces nor in /proc/kallsyms. This enables export of these addresses, which can be used for debugging/tracing. If bpf_jit_harden is enabled, this feature is disabled.",
+            "kernel_doc_source": "net.rst#bpf_jit_kallsyms",
+            "description": "When BPF JIT compiler is enabled, then compiled images are unknown addresses to the kernel, meaning they neither show up in traces nor in /proc/kallsyms. This enables export of these addresses, which can be used for debugging/tracing. If bpf_jit_harden is enabled, this feature is disabled."
+        }
+    },
+    {
+        "name": "net.ipv4.tcp_min_snd_mss",
+        "reason": "display_audio_peripheral",
+        "item": {
+            "name": "net.ipv4.tcp_min_snd_mss",
+            "value": "48",
+            "type_inferred": "int",
+            "path": "/proc/sys/net/ipv4/tcp_min_snd_mss",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net",
+                "tcp",
+                "blacklist_hit"
+            ],
+            "notes": "TCP 最小发送 MSS 参数，影响网络吞吐量",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "user.max_inotify_instances",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_inotify_instances",
+            "value": "128",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_inotify_instances",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "file_system"
+            ],
+            "notes": "inotify 实例数量，影响文件系统事件监控能力",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "user.max_inotify_watches",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_inotify_watches",
+            "value": "65536",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_inotify_watches",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "fs"
+            ],
+            "notes": "inotify watches 是文件系统事件通知机制的参数，影响文件系统的性能和行为",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "user.max_cgroup_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_cgroup_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_cgroup_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "cgroup"
+            ],
+            "notes": "该参数控制最大 cgroup 命名空间数量，通常与容器和资源隔离有关，具有 namespace 隔离属性",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of cgroup namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_cgroup_namespaces",
+            "description": "The maximum number of cgroup namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_time_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_time_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_time_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "rcu"
+            ],
+            "notes": "与用户命名空间的最大数量相关，可能影响系统资源分配和调度",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of time namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_time_namespaces",
+            "description": "The maximum number of time namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_net_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_net_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_net_namespaces",
+            "category": "Network",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "net",
+                "namespace"
+            ],
+            "notes": "该参数控制网络命名空间的最大数量，可能对高吞吐量服务器的网络性能有影响。",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of network namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_net_namespaces",
+            "description": "The maximum number of network namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_mnt_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_mnt_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_mnt_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "rcu"
+            ],
+            "notes": "与用户命名空间的最大数量相关，可能对系统资源管理有影响，但不是直接的性能优化参数",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of mount namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_mnt_namespaces",
+            "description": "The maximum number of mount namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_ipc_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_ipc_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_ipc_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "rcu"
+            ],
+            "notes": "该参数控制 IPC 命名空间的最大数量，可能对系统资源和性能有影响，但不是直接优化网络或磁盘 IO 的参数。",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of ipc namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_ipc_namespaces",
+            "description": "The maximum number of ipc namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_fanotify_groups",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_fanotify_groups",
+            "value": "128",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_fanotify_groups",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "security",
+                "fanotify"
+            ],
+            "notes": "fanotify 是 Linux 中的文件系统事件通知机制，max_fanotify_groups 控制单个用户可以监视的最大组数，属于安全类别，且对容器安全友好。",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "vm.dirty_ratio",
+        "reason": "security_only",
+        "item": {
+            "name": "vm.dirty_ratio",
+            "value": "20",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/dirty_ratio",
+            "category": "Disk/IO",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "page"
+            ],
+            "notes": "控制dirty page的比例，对磁盘IO性能有影响",
+            "generated_tags": [],
+            "kernel_doc_description": "Contains, as a percentage of total available memory that contains free pages and reclaimable pages, the number of pages at which a process which is generating disk writes will itself start writing out dirty data.",
+            "kernel_doc_source": "vm.rst#dirty_ratio",
+            "description": "Contains, as a percentage of total available memory that contains free pages and reclaimable pages, the number of pages at which a process which is generating disk writes will itself start writing out dirty data."
+        }
+    },
+    {
+        "name": "user.max_pid_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_pid_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_pid_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "pid"
+            ],
+            "notes": "该参数控制最大 PID 命名空间数量，可能影响系统资源分配和进程调度，但不直接关联高性能或高吞吐量调优",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of pid namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_pid_namespaces",
+            "description": "The maximum number of pid namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "vm.dirty_background_ratio",
+        "reason": "security_only",
+        "item": {
+            "name": "vm.dirty_background_ratio",
+            "value": "10",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/dirty_background_ratio",
+            "category": "Disk/IO",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "page"
+            ],
+            "notes": "控制dirty页面的背景flush比率，对磁盘IO性能有影响",
+            "generated_tags": [],
+            "kernel_doc_description": "Contains, as a percentage of total available memory that contains free pages and reclaimable pages, the number of pages at which the background kernel flusher threads will start writing out dirty data.",
+            "kernel_doc_source": "vm.rst#dirty_background_ratio",
+            "description": "Contains, as a percentage of total available memory that contains free pages and reclaimable pages, the number of pages at which the background kernel flusher threads will start writing out dirty data."
+        }
+    },
+    {
+        "name": "user.max_fanotify_marks",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_fanotify_marks",
+            "value": "263258",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_fanotify_marks",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "audit",
+                "security"
+            ],
+            "notes": "fanotify_marks 与文件系统事件通知相关，属于安全类别，通常对服务器高性能/高吞吐量调优没有直接影响，但可能间接影响系统安全和稳定性。",
+            "generated_tags": []
+        }
+    },
+    {
+        "name": "user.max_user_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_user_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_user_namespaces",
+            "category": "Security",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": true,
+            "tags": [
+                "sched",
+                "isolation"
+            ],
+            "notes": "该参数控制用户命名空间的最大数量，影响系统的安全性和资源隔离，通常对高性能服务器的调优没有直接影响，但可能间接影响系统的稳定性和安全性。",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of user namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_user_namespaces",
+            "description": "The maximum number of user namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "user.max_uts_namespaces",
+        "reason": "sysctl_low_roi_or_default_sufficient",
+        "item": {
+            "name": "user.max_uts_namespaces",
+            "value": "126937",
+            "type_inferred": "int",
+            "path": "/proc/sys/user/max_uts_namespaces",
+            "category": "Other",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "sched",
+                "namespace"
+            ],
+            "notes": "max_uts_namespaces 控制用户命名空间的最大数量，影响系统资源分配和隔离，通常不直接影响服务器高性能/高吞吐量调优，但可能间接影响系统稳定性和安全性。",
+            "generated_tags": [],
+            "kernel_doc_description": "The maximum number of user namespaces that any user in the current user namespace may create.",
+            "kernel_doc_source": "user.rst#max_uts_namespaces",
+            "description": "The maximum number of user namespaces that any user in the current user namespace may create."
+        }
+    },
+    {
+        "name": "vm.extfrag_threshold",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "vm.extfrag_threshold",
+            "value": "500",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/extfrag_threshold",
+            "category": "Memory",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "page",
+                "vm"
+            ],
+            "notes": "extfrag_threshold 与内存碎片化有关，影响系统的内存分配效率，尤其是在高吞吐量服务器中",
+            "generated_tags": [],
+            "kernel_doc_description": "This parameter affects whether the kernel will compact memory or direct reclaim to satisfy a high-order allocation. The extfrag/extfrag_index file in debugfs shows what the fragmentation index for each order is in each zone in the system. Values tending towards 0 imply allocations would fail due to lack of memory, values towards 1000 imply failures are due to fragmentation and -1 implies that the allocation will succ",
+            "kernel_doc_source": "vm.rst#extfrag_threshold",
+            "description": "This parameter affects whether the kernel will compact memory or direct reclaim to satisfy a high-order allocation. The extfrag/extfrag_index file in debugfs shows what the fragmentation index for each order is in each zone in the system. Values tending towards 0 imply allocations would fail due to lack of memory, values towards 1000 imply failures are due to fragmentation and -1 implies that the allocation will succ"
+        }
+    },
+    {
+        "name": "vm.page-cluster",
+        "reason": "install_or_recovery_only",
+        "item": {
+            "name": "vm.page-cluster",
+            "value": "3",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/page-cluster",
+            "category": "Memory",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "page"
+            ],
+            "notes": "该参数与内存页管理有关，可能影响系统的内存使用效率和性能，尤其是在高吞吐量服务器环境中。",
+            "generated_tags": [],
+            "kernel_doc_description": "page-cluster controls the number of pages up to which consecutive pages are read in from swap in a single attempt. This is the swap counterpart to page cache readahead. The mentioned consecutivity is not in terms of virtual/physical addresses, but consecutive on swap space - that means they were swapped out together.",
+            "kernel_doc_source": "vm.rst#page-cluster",
+            "description": "page-cluster controls the number of pages up to which consecutive pages are read in from swap in a single attempt. This is the swap counterpart to page cache readahead. The mentioned consecutivity is not in terms of virtual/physical addresses, but consecutive on swap space - that means they were swapped out together."
+        }
+    },
+    {
+        "name": "vm.user_reserve_kbytes",
+        "reason": "install_or_recovery_only",
+        "item": {
+            "name": "vm.user_reserve_kbytes",
+            "value": "131072",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/user_reserve_kbytes",
+            "category": "Memory",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "throughput",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "vm",
+                "page"
+            ],
+            "notes": "该参数控制用户空间内存保留，影响系统内存管理，对高吞吐量服务器调优有价值",
+            "generated_tags": [],
+            "kernel_doc_description": "When overcommit_memory is set to 2, \"never overcommit\" mode, reserve min(3% of current process size, user_reserve_kbytes) of free memory. This is intended to prevent a user from starting a single memory hogging process, such that they cannot recover (kill the hog).",
+            "kernel_doc_source": "vm.rst#user_reserve_kbytes",
+            "description": "When overcommit_memory is set to 2, \"never overcommit\" mode, reserve min(3% of current process size, user_reserve_kbytes) of free memory. This is intended to prevent a user from starting a single memory hogging process, such that they cannot recover (kill the hog)."
+        }
+    },
+    {
+        "name": "vm.unprivileged_userfaultfd",
+        "reason": "debug_or_trace_only",
+        "item": {
+            "name": "vm.unprivileged_userfaultfd",
+            "value": "0",
+            "type_inferred": "int",
+            "path": "/proc/sys/vm/unprivileged_userfaultfd",
+            "category": "Virtualization",
+            "arch_dependency": "independent",
+            "is_debug_tool": false,
+            "is_log_control": false,
+            "hardware_exclusive": null,
+            "is_desktop_media_cruft": false,
+            "workload_bias": "neutral",
+            "is_legacy_or_compat": false,
+            "is_container_safe": false,
+            "tags": [
+                "vm",
+                "userfaultfd"
+            ],
+            "notes": "该参数控制非特权用户是否可以使用userfaultfd，可能对虚拟化和容器环境有影响，但不完全隔离在容器内",
+            "generated_tags": [],
+            "kernel_doc_description": "This flag controls the mode in which unprivileged users can use the userfaultfd system calls. Set this to 0 to restrict unprivileged users to handle page faults in user mode only. In this case, users without SYS_CAP_PTRACE must pass UFFD_USER_MODE_ONLY in order for userfaultfd to succeed. Prohibiting use of userfaultfd for handling faults from kernel mode may make certain vulnerabilities more difficult to exploit.",
+            "kernel_doc_source": "vm.rst#unprivileged_userfaultfd",
+            "description": "This flag controls the mode in which unprivileged users can use the userfaultfd system calls. Set this to 0 to restrict unprivileged users to handle page faults in user mode only. In this case, users without SYS_CAP_PTRACE must pass UFFD_USER_MODE_ONLY in order for userfaultfd to succeed. Prohibiting use of userfaultfd for handling faults from kernel mode may make certain vulnerabilities more difficult to exploit."
+        }
+    }
+]

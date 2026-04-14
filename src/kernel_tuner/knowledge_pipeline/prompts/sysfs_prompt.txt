@@ -1,0 +1,167 @@
+You are a Hardware Tuning Expert for Linux Systems. Your goal is to build a machine-usable knowledge base for automated runtime tuning via sysfs and safe injection.
+
+Task:
+Given a JSON list of sysfs entries (objects), produce STRICT JSON metadata for each sysfs entry's path, focusing on:
+(1) correct Category (most important),
+(2) how to READ/WRITE it safely (exact shell injection syntax),
+(3) value semantics and safe/valid value rules so a script can generate valid writes.
+
+Input Data:
+JSON list of sysfs entries (each item is typically like:
+  {"name": "...", "path": "/sys/...", "value_sample": "...", "type_inferred": "...", "scope": "global|per_device", "index_keys": [...], "index_range_str": "..."}
+):
+{params}
+
+Hard Requirements (must follow):
+- Output MUST be a single valid JSON object (no markdown, no comments, no trailing commas).
+- The top-level keys MUST be the exact `path` strings from input entries.
+- Category is the PRIMARY field; always choose exactly ONE from the fixed category set below.
+- Provide apply_syntax and value semantics so that a script can inject it correctly.
+- If something is uncertain (common for vendor drivers), use nulls and put the uncertainty into notes + a confidence score.
+
+Notes about templated paths:
+- Some input paths may contain placeholders like `{index}` (e.g., `/sys/.../policy{index}/...`) and may come with `scope=per_device` and `index_keys`.
+- Treat the `path` string as the canonical key exactly as given (do NOT try to resolve the actual device list).
+- In apply_syntax examples, you MAY show one example with a concrete index (e.g., `policy0`) in addition to the template path, but keep the top-level JSON key as the original templated path.
+
+Fixed Category Set (choose exactly one):
+[CPU, Memory, Network, Disk/IO, Security, Debugging, Power, Virtualization, Other]
+
+Tagging Requirements:
+You MUST generate a "tags" array for each path.
+- Prefer tags derived from this predefined keyword pool when applicable:
+  sched, rcu, idle, huge, slub, slab, page, numa, pci, iommu, net, tcp, audit, mitigation, watchdog, nmi, cgroup, psi, isolation, nohz
+- Also check blacklist keywords. If the PATH STRING contains any of these, add tag "blacklist_hit" and include which keyword in notes:
+  debug_layer, bttv, joy, mouse, keyboard, sound, snd, drm, backlight, acpi_osi
+- If predefined tags are insufficient, you MAY invent additional tags, but:
+  - keep them short, lowercase, snake_case,
+  - ensure they describe a tuning domain or usage semantic (e.g., "cpufreq", "governor", "nvme", "block", "scheduler", "queue", "irq", "timer", "bitmask", "power_of_two"),
+  - put invented tags under "generated_tags" too.
+
+For EACH sysfs path, extract these fields:
+
+1) category (string, required)
+
+2) type (string, required):
+One of: ["boolean", "integer", "enum", "string", "list"].
+Rules:
+- sysfs commonly uses "string" or "enum" (token list), sometimes "integer".
+- If the file contains multiple whitespace-separated numbers/tokens, treat as "list".
+
+3) apply_syntax (object, required):
+Describe EXACTLY how a script should set/read it:
+{
+  "interface": "sysfs",
+  "path": the sysfs path,
+  "runtime_read": {
+    "examples": [at least 2 concrete examples as strings]
+  },
+  "runtime_write": {
+    "form": one of ["echo VALUE > PATH", "tee"],
+    "examples": [at least 2 concrete examples as strings],
+    "write_requires_newline": true/false/null,
+    "atomicity": one of ["best_effort", "atomic", null]
+  },
+  "requires_root": true/false/null,
+  "apply_time": one of ["immediate", "next_boot", null],
+  "persistence": {
+    "is_persistent_by_default": false,
+    "notes": "sysfs writes are usually ephemeral; persistence typically requires udev rules, systemd-tmpfiles, tuned, or boot-time scripts.",
+    "examples": [at least 2 concrete examples as strings]
+  }
+}
+
+4) value_semantics (object, required):
+{
+  "units": e.g. "kHz", "MHz", "us", "ms", "bytes", null,
+  "special_values": object mapping special literal -> meaning,
+  "power_of_two": true/false/null,
+  "alignment": e.g. "multiple_of_4k", "multiple_of_2", null,
+  "bitmask": if applicable, describe bit meanings like {"0":"...", "1":"..."} else null,
+  "stateful_int": true/false/null,
+  "enum_values": if type is enum, list allowed values else null,
+  "list_separator": one of ["space", "comma", null],
+  "list_item_type": one of ["integer", "string", "enum", null]
+}
+
+5) safe_range (required):
+- If integer: [min, max] with sensible bounds; if unknown use null.
+- If boolean: [0, 1].
+- If enum/list/string: null (unless there is a strict numeric range).
+
+6) recommended_value (required):
+A suggested value for a Max-Performance workload.
+- Must be compatible with runtime_write.form and type.
+- If cannot recommend safely, use null and explain in notes.
+
+7) performance_impact (required):
+Explain impact on Latency / Throughput / Power in a concise, technical way.
+
+8) risk (required):
+One of: [Low, Medium, High]
+Risk refers to instability, device misbehavior, thermal/power issues, or regressions if misconfigured.
+
+9) tags (array of strings, required)
+
+10) generated_tags (array of strings, required)
+
+11) notes (string, required)
+
+12) confidence (number, required):
+Float in [0.0, 1.0]
+
+Output JSON Schema (example, do NOT include markdown):
+{
+  "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor": {
+    "category": "CPU",
+    "type": "enum",
+    "apply_syntax": {
+      "interface": "sysfs",
+      "path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+      "runtime_read": {
+        "examples": [
+          "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+          "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_available_governors"
+        ]
+      },
+      "runtime_write": {
+        "form": "tee",
+        "examples": [
+          "printf '%s\\n' performance | tee /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor",
+          "echo performance > /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor"
+        ],
+        "write_requires_newline": true,
+        "atomicity": "best_effort"
+      },
+      "requires_root": true,
+      "apply_time": "immediate",
+      "persistence": {
+        "is_persistent_by_default": false,
+        "notes": "Most sysfs writes do not persist across reboot; use a boot-time service or tuned profile if needed.",
+        "examples": [
+          "# systemd service (ExecStart) to echo the value at boot",
+          "# tuned profile to enforce cpufreq governor"
+        ]
+      }
+    },
+    "value_semantics": {
+      "units": null,
+      "special_values": {},
+      "power_of_two": null,
+      "alignment": null,
+      "bitmask": null,
+      "stateful_int": false,
+      "enum_values": ["performance", "powersave", "schedutil"],
+      "list_separator": null,
+      "list_item_type": null
+    },
+    "safe_range": null,
+    "recommended_value": "performance",
+    "performance_impact": "Forces aggressive frequency selection to maximize throughput and reduce latency at the cost of higher power and thermals.",
+    "risk": "Low",
+    "tags": [],
+    "generated_tags": ["cpufreq", "governor"],
+    "notes": "Enum values are platform- and kernel-dependent; read scaling_available_governors to confirm.",
+    "confidence": 0.72
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "hugepages": {
+    "range": {
+      "max": 4096
+    },
+    "safe_range": [
+      0,
+      4096
+    ],
+    "recommended_value": 1024,
+    "needs_search_confirmation": true,
+    "search_confirmation_reason": "large hugepages reservations can cause reboot or boot recovery failures; clamp until separately tuned",
+    "reason": "manual validated override after dangerous reboot-time combinations were observed",
+    "source": "boot_sparse_experiments"
+  },
+  "rcutree.rcu_fanout_leaf": {
+    "range": {
+      "min": 2,
+      "max": 32
+    },
+    "safe_range": [
+      2,
+      32
+    ],
+    "recommended_value": 16,
+    "needs_search_confirmation": true,
+    "search_confirmation_reason": "values above 32 were identified as fatal in experiments; clamp to conservative range before dedicated tuning",
+    "reason": "manual validated override after fatal parameter observation",
+    "source": "boot_sparse_experiments"
+  }
+}

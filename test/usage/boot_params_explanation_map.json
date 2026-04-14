@@ -1,0 +1,1117 @@
+[
+    {
+        "name": "accept_memory=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。accept_memory 参数用于控制 Linux 内核在启动时如何处理内存的接受和分配，特别是在 NUMA（非统一内存访问）系统中。它可以影响系统如何管理和分配内存资源，通常用于调优系统性能或解决特定内存管理问题。"
+    },
+    {
+        "name": "acpi_apic_instance=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。acpi_apic_instance 参数用于设置 ACPI（高级配置和电源接口）中 APIC（可编程中断控制器）的实例号。它通常用于解决多个 APIC 之间的冲突或特定硬件平台的兼容性问题。通过设置这个参数，可以指定使用哪个 APIC 实例来管理中断，帮助系统正确地配置和使用中断控制器。"
+    },
+    {
+        "name": "acpi_enforce_resources=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ACPI_ENFORCE_RESOURCES 选项，通常用于控制ACPI（高级配置和电源接口）是否强制执行资源分配，确保操作系统正确地管理硬件资源。"
+    },
+    {
+        "name": "acpi_irq_balance",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ACPI_IRQ_BALANCE 选项，通常用于控制ACPI中断的平衡和分配，影响系统的中断处理和性能。"
+    },
+    {
+        "name": "acpi_mask_gpe=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ACPI_GPE_MASKING 选项，通常用于设置 ACPI 通用中断（GPE）掩码，以控制 ACPI 设备的中断行为。"
+    },
+    {
+        "name": "acpi_sci=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ACPI_SCI选项，通常用于控制ACPI（高级配置和电源接口）系统控制中断（SCI）的行为。acpi_sci=参数可以用来指定SCI中断的处理方式，例如禁用SCI中断或者指定SCI中断的IRQ号。"
+    },
+    {
+        "name": "acpi_use_timer_override",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ACPI_USE_TIMER_OVERRIDE 选项，通常用于控制ACPI（高级配置和电源接口）是否使用定时器覆盖功能。这个功能可以影响系统的电源管理和时钟相关的行为。"
+    },
+    {
+        "name": "apm=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_APM 选项，通常用于控制高级电源管理（Advanced Power Management，APM）的功能。apm 参数可以用来启用或禁用 APM 功能，或者指定特定的 APM 模式。"
+    },
+    {
+        "name": "bau=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数没有对应的 kconfig 编译参数选项。bau= 参数通常用于设置 Linux 内核的 BAU（Boot Architecture Update）相关配置，控制内核在启动过程中的某些行为或兼容性设置。"
+    },
+    {
+        "name": "cachesize=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。cachesize 参数用于指定 Linux 内核对系统缓存大小的识别和处理方式，通常用于特定硬件平台或嵌入式系统中，手动设置缓存大小以优化系统性能或解决特定问题。"
+    },
+    {
+        "name": "carrier_timeout",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NETDEV_TIMEOUT 选项，通常用于设置网络设备的载波超时时间，单位为毫秒。该参数控制网络设备在检测到载波信号后多长时间内没有收到数据包就会认为连接断开。"
+    },
+    {
+        "name": "clocksource=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CLOCKSOURCE 选项，通常用于指定 Linux 内核在启动时使用的时钟源。clocksource 参数可以用来指定内核使用特定的时钟源，例如 jiffies、acpi_pm 或 tsc 等。这种指定可以影响系统的时钟精度和稳定性，尤其是在某些特定的硬件平台上。"
+    },
+    {
+        "name": "cma=nn[MG]@[start[MG][-end[MG]]]",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CMA 选项，通常用于配置内核的 Contiguous Memory Allocator (CMA) 功能。CMA 是一种内存分配机制，允许内核预留一块连续的内存区域，以便于大块内存的分配。参数 cma=nn[MG]@[start[MG][-end[MG]]] 用于指定 CMA 预留的内存大小和起始地址。"
+    },
+    {
+        "name": "cma_pernuma",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CMA_PERNUMA 选项，通常用于控制是否允许每个NUMA节点有自己的Contiguous Memory Allocator（CMA）区域，用于优化大块内存的分配。"
+    },
+    {
+        "name": "cpufreq.default_governor=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CPU_FREQ_DEFAULT_GOV_XXX 选项，通常用于设置 CPU 频率的默认管理策略。cpufreq.default_governor 参数用于指定 Linux 系统启动时使用的默认 CPU 频率管理器（governor），例如 performance、powersave、ondemand 等。这种设置可以影响系统的性能和功耗。"
+    },
+    {
+        "name": "cpufreq.off=1",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CPU_FREQ 选项，通常用于关闭 CPU 频率调节功能。设置 cpufreq.off=1 会在系统启动时禁用 CPU 频率调节，强制 CPU 以固定频率运行。"
+    },
+    {
+        "name": "crashkernel=size[KMG],low",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CRASH_KERNEL 选项，通常用于指定崩溃内核的大小和位置。crashkernel=size[KMG],low 参数用于设置崩溃内核的大小和是否将其放置在低内存区域。"
+    },
+    {
+        "name": "cs89x0_dma",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CS89x0_DMA 选项，通常用于配置CS89x0网卡的DMA传输模式。"
+    },
+    {
+        "name": "default_hugepagesz=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HUGETLB_PAGE 选项，通常用于设置默认的hugepage大小，单位为字节。hugepage是一种大页内存分配机制，可以提高某些应用程序的性能。通过这个参数，可以在系统启动时指定默认的hugepage大小，以满足不同应用程序的需求。"
+    },
+    {
+        "name": "dhash_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_DHASH_ENTRIES 选项，通常用于设置 Linux 内核的 dentry 哈希表大小，影响文件系统的性能和内存使用。"
+    },
+    {
+        "name": "edd=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_EDD 选项，通常用于启用或禁用增强磁盘驱动器（EDD）支持，EDD是一种用于自动检测和配置硬盘驱动器的技术。"
+    },
+    {
+        "name": "enable_mtrr_cleanup",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MTRR 选项，通常用于控制内核是否在启动时清理 MTRR（Memory Type Range Register）设置。MTRR 是一种用于控制内存访问类型的机制，enable_mtrr_cleanup 参数可以控制内核是否在启动时重置 MTRR 设置，以确保系统的内存访问行为一致。"
+    },
+    {
+        "name": "enable_timer_pin_1",
+        "original_desc": null,
+        "explanation_zh": "no，此参数没有直接对应的 kconfig 编译参数选项。enable_timer_pin_1 参数可能与启用特定定时器引脚（timer pin）相关，用于控制或配置系统中的定时器功能，可能与硬件相关的设置有关。"
+    },
+    {
+        "name": "failslab=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。failslab 参数通常用于控制 slab 分配失败时的行为，特别是在内核内存分配方面。它可以影响系统在内存紧张时的表现，例如是否允许 slab 分配失败或采取其他措施来应对内存压力。"
+    },
+    {
+        "name": "fb_tunnels=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。fb_tunnels 参数主要用于配置Framebuffer（帧缓冲）隧道的设置，通常与图形显示和嵌入式系统的显示控制有关。它可以指定Framebuffer设备的隧道配置，影响系统如何渲染和显示图形。"
+    },
+    {
+        "name": "fw_devlink.strict",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_FW_DEVLINK STRICT 选项，通常用于控制设备链接（devlink）在固件加载过程中的严格模式。fw_devlink.strict 参数用于开启或关闭此严格模式，当设置为 1 时，设备链接将在固件加载过程中严格检查和验证，从而提高系统的稳定性和安全性。"
+    },
+    {
+        "name": "grcan.enable0=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_GRCAN_ENABLE0 选项，通常用于控制 GRCAN（Generic Receive CAN）驱动的启用状态，特别是对于第一个 GRCAN 设备的启用。通过设置 grcan.enable0 参数，可以在内核启动时控制第一个 GRCAN 设备是否被启用。"
+    },
+    {
+        "name": "grcan.enable1=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的Linux内核模块grcan（可能是Generic Receive CAN）相关，grcan.enable1= 参数可能用于控制CAN（Controller Area Network）接口的启用或配置。具体来说，enable1可能指的是启用第一个CAN接口。"
+    },
+    {
+        "name": "grcan.rxsize=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。grcan.rxsize 参数用于设置 GRCAN（Generic Receive CAN）驱动程序的接收缓冲区大小。通过设置这个参数，可以控制 CAN 总线接收数据包的最大大小，从而影响系统对 CAN 总线数据的处理效率和容量。"
+    },
+    {
+        "name": "grcan.select",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。grcan.select 参数似乎与 Generic Receive Channel (GRCAN) 相关，可能用于配置或选择特定的 GRCAN 功能或模式，例如选择要使用的接收通道或配置接收参数。"
+    },
+    {
+        "name": "grcan.txsize=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_GRCAN_TX_SIZE 选项，通常用于设置 GRCAN（Generic Receive and Classification Network）设备的传输缓冲区大小。"
+    },
+    {
+        "name": "hashdist",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。hashdist 参数与内核的哈希函数分布有关，通常用于优化某些内核操作的性能，特别是在处理大量数据或网络包时。它可以影响系统的吞吐量和响应速度，但具体的使用和优化取决于系统的特定需求和配置。"
+    },
+    {
+        "name": "highmem=nn[KMG]",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。highmem=nn[KMG] 参数用于设置高内存区域的大小，通常用于 32 位系统，以允许访问超过 896MB 的内存。"
+    },
+    {
+        "name": "highres=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HIGH_RES_TIMERS 选项，通常用于启用高分辨率定时器，提高系统的时钟精度和实时性。"
+    },
+    {
+        "name": "hpet_mmap=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HPET_MMAP 选项，通常用于控制高精度事件定时器（HPET）的内存映射。HPET 是一种硬件计时器，提供高精度的计时功能。通过此参数，可以控制 HPET 的内存映射方式，影响系统的计时精度和性能。"
+    },
+    {
+        "name": "hugepages=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HUGETLB_PAGE 选项，通常用于设置 HugeTLB（大页）功能的相关参数，特别是指定系统启动时要预留的巨页数量。"
+    },
+    {
+        "name": "hugepagesz=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HUGETLB_PAGE 选项，通常用于设置 HugeTLB（大页）大小。hugepagesz 参数用于指定 HugeTLB 的大小，以字节为单位，例如 hugepagesz=2M 或 hugepagesz=1G。这个参数可以用来优化系统的内存管理和性能，特别是在需要大块连续内存的应用场景中。"
+    },
+    {
+        "name": "hugetlb_cma=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HUGETLB_PAGE 和 CONFIG_CMA 选项，通常用于配置 HugeTLB (大页) 的 CMA (Contiguous Memory Allocator) 内存大小。hugetlb_cma 参数指定了用于 HugeTLB 的 CMA 内存池的大小，以字节为单位。这样可以控制 HugeTLB 的内存分配，优化系统的性能。"
+    },
+    {
+        "name": "hugetlb_free_vmemmap",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HUGETLB_PAGE选项，通常用于控制hugepage的内存映射管理。hugetlb_free_vmemmap参数用于在系统启动时释放hugepage的vmemmap内存，vmemmap是用于存储hugepage的内存映射信息的数据结构。通过释放vmemmap内存，可以减少系统的内存占用，提高系统的性能。"
+    },
+    {
+        "name": "hv_nopvspin",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HYPERV 选项，通常用于控制 Hyper-V 虚拟机的行为。hv_nopvspin 参数用于禁用 Hyper-V 虚拟机中的 PVSPIN 机制，PVSPIN 是一种用于优化虚拟机性能的技术。如果设置了此参数，虚拟机将不使用 PVSPIN 机制，这可能会影响虚拟机的性能。"
+    },
+    {
+        "name": "idxd.sva=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_IDXD_SVA 选项，通常用于启用或配置 Intel 数据直达（Data Streaming Accelerator, DSA）设备的共享虚拟内存地址（Shared Virtual Address, SVA）功能。idxd.sva 参数可以控制 SVA 的行为和配置，例如启用或禁用 SVA 支持、设置 SVA 页面大小等。"
+    },
+    {
+        "name": "ihash_entries=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_INET_HASH_ENTRIES 选项，通常用于设置内核中用于存储网络连接的哈希表的大小。"
+    },
+    {
+        "name": "init_on_free=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_INIT_ON_FREE 选项，通常用于控制内核是否在释放内存时初始化内存内容。启用此选项可以帮助防止敏感数据泄露，但可能会对系统性能产生一定影响。"
+    },
+    {
+        "name": "inport.irq",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。inport.irq 参数通常用于指定中断请求（IRQ）号，特别是在与输入输出端口（inport）相关的硬件配置中。它可能用于某些特定硬件设备的配置，例如指定特定硬件中断的IRQ号，以便Linux内核能够正确地处理硬件中断。"
+    },
+    {
+        "name": "int_pln_enable",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎没有直接对应的 kconfig 编译参数选项。int_pln_enable 参数可能与中断控制或性能优化有关，具体作用需要进一步查阅相关文档或源代码。"
+    },
+    {
+        "name": "intel_pstate",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_INTEL_PSTATE 选项，通常用于控制 Intel 处理器的 P-state（性能状态）管理，影响 CPU 的频率和功耗。"
+    },
+    {
+        "name": "ip=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。ip 参数用于在 Linux 内核启动时指定网络接口的 IP 地址和其他网络设置，通常用于设置静态 IP 地址、网关、子网掩码等网络参数。"
+    },
+    {
+        "name": "ipcmni_extend",
+        "original_desc": null,
+        "explanation_zh": "no，它没有直接对应的kconfig选项。ipcmni_extend参数主要用于调整IPC（进程间通信）消息队列的最大数目，通常用于优化系统的IPC性能。"
+    },
+    {
+        "name": "irqaffinity=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_IRQ_AFFINITY 选项，通常用于设置中断亲和性，指定哪些 CPU 核心可以处理特定的中断请求。通过设置 irqaffinity 参数，可以控制中断处理的 CPU 亲和性，从而优化系统的性能和可靠性。"
+    },
+    {
+        "name": "isolcpus",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ISOLCPUS 选项，通常用于隔离指定的 CPU 核心，以便于实时系统或高性能计算的需求。isolcpus 参数可以指定哪些 CPU 核心需要被隔离，隔离后这些 CPU 核心将不被 Linux 内核的调度器使用，除非显式地将任务或进程绑定到这些 CPU 核心上。"
+    },
+    {
+        "name": "kernelcore=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数 kernelcore= 没有直接对应于 kconfig 中的特定选项。它通常用于指定内核核心转储（core dump）的大小限制，控制内核在发生崩溃时转储的核心文件大小。"
+    },
+    {
+        "name": "libata.dma",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_LIBATA_DMAC选项，通常用于控制libata是否使用DMA传输数据。"
+    },
+    {
+        "name": "libata.force",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ATA 选项，通常用于强制启用或禁用 libata 子系统的特定功能，例如强制将某些 IDE 设备识别为 AHCI 设备。"
+    },
+    {
+        "name": "libata.ignore_hpa",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ATA 选项，通常用于控制 libata 驱动程序是否忽略硬盘的 HPA（Host Protected Area）设置。HPA 是硬盘中的一块区域，操作系统通常无法访问。当设置 libata.ignore_hpa=1 时，libata 驱动程序将忽略 HPA 设置，允许操作系统访问整个硬盘，包括 HPA 区域。"
+    },
+    {
+        "name": "lockd.nlm_grace_period",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4 选项，通常用于设置NFSv4锁定守护进程（lockd）在网络分区后重新连接的宽限期（grace period），单位为秒。这个参数控制了lockd在网络恢复后等待一段时间，以便客户端和服务器能够重新建立连接并同步锁定状态。"
+    },
+    {
+        "name": "lockd.nlm_tcpport",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NLM_TCPPORT 选项，通常用于设置网络锁定管理器（lockd）使用的 TCP 端口号。lockd 是一种用于管理网络文件系统锁定的服务，此参数可以用来指定 lockd 使用的 TCP 端口，以便于网络通信。"
+    },
+    {
+        "name": "lockd.nlm_timeout",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NLM 选项，通常用于设置网络锁定管理器（lockd）的超时时间，单位为秒。lockd 是一种用于管理网络文件系统（NFS）锁定的机制，当客户端在指定时间内未能响应锁定请求时，服务器将超时并释放锁定。这个参数可以用来调整此超时时间，以适应不同的网络环境和应用需求。"
+    },
+    {
+        "name": "lockd.nlm_udpport",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NLM选项，通常用于设置NLM（Network Lock Manager）协议使用的UDP端口号，lockd.nlm_udpport参数可以指定NLM在UDP上的监听端口，影响到分布式锁定的网络通信。"
+    },
+    {
+        "name": "ltpc",
+        "original_desc": null,
+        "explanation_zh": "no，参数 ltpc 没有对应的 kconfig 编译参数选项。它通常用于控制低功耗计时器（Low Power Timer Control）的相关功能，可能与系统的电源管理和时钟控制有关。"
+    },
+    {
+        "name": "max_loop",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_BLK_DEV_LOOP 选项，通常用于设置最大循环设备数。max_loop 参数控制 Linux 系统中可以同时存在的循环设备（loop device）的最大数量。循环设备是一种将文件映射为块设备的机制，允许系统将文件作为硬盘分区来访问。通过设置 max_loop 参数，可以限制系统中可以同时挂载的循环设备数量，从而避免资源过度占用。"
+    },
+    {
+        "name": "maxcpus",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NR_CPUS 选项，通常用于限制系统在启动时可用的最大 CPU 数量。通过设置 maxcpus 参数，可以控制系统在引导过程中激活的 CPU 数量，从而影响系统的性能和功耗。"
+    },
+    {
+        "name": "md=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数 md= 与 Linux 内核的多磁盘支持（Multiple Devices，简称 MD）有关，通常用于指定多磁盘设备的配置信息，如 RAID 阵列的详细设置。"
+    },
+    {
+        "name": "memchunk=nn[KMG]",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。memchunk=nn[KMG] 参数用于设置 Linux 内核的内存分配块大小，单位可以是字节（无单位或B）、千字节（K）、兆字节（M）或吉字节（G）。设置此参数可以影响系统的内存管理和性能，特别是在内存资源有限的环境中。"
+    },
+    {
+        "name": "memhp_default_state",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE 选项，通常用于设置内存热插拔的默认状态。memhp_default_state 参数控制内存热插拔设备的默认在线状态，当设置为 1 时，新添加的内存将默认在线；当设置为 0 时，新添加的内存将默认离线。"
+    },
+    {
+        "name": "memmap=exactmap",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。memmap=exactmap 是一个 Linux 内核引导参数，用于指定内核如何处理内存映射。它要求内核使用一个精确的内存映射，而不是依赖于默认的内存探测机制。这通常用于特定的嵌入式系统或特定硬件平台，需要精确控制内存布局。"
+    },
+    {
+        "name": "memory_hotplug.memmap_on_memory",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MEMORY_HOTPLUG选项，通常用于控制内存热插拔功能中的memmap_on_memory参数，决定是否在物理内存上映射内存位图。"
+    },
+    {
+        "name": "microcode.force_minrev",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。microcode.force_minrev 参数用于强制指定微代码（microcode）的最低版本要求。当系统引导时，如果当前的微代码版本低于指定的最低版本，系统将拒绝引导或采取其他措施以确保微代码更新到指定的最低版本。这种机制可以帮助防止由于微代码版本过低导致的系统不稳定或安全问题。"
+    },
+    {
+        "name": "module.async_probe=<bool>",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ASYNC_PROBE_KERNEL_DRIVERS 选项，通常用于控制 Linux 内核是否异步初始化模块。module.async_probe=<bool> 参数可以用来启用或禁用异步模块探测功能，当设置为 1 时，内核将异步初始化模块，从而可能提高系统的启动速度。"
+    },
+    {
+        "name": "movablecore",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MOVABLECORE 选项，通常用于控制内核是否将核心代码和数据标记为可移动的，以便在内存压缩或热插拔内存时可以更好地管理内存。"
+    },
+    {
+        "name": "mtrr_chunk_size",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MTRR 选项，通常用于设置内存类型范围寄存器（MTRR）的 chunk 大小，影响系统对内存映射和访问的性能。"
+    },
+    {
+        "name": "mtrr_gran_size",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MTRR 选项，通常用于设置内存类型范围寄存器（Memory Type Range Register，MTRR）的粒度大小。MTRR 是一种允许操作系统控制 CPU 访问内存类型的机制，通过设置不同的内存类型，可以优化系统的性能和安全性。mtrr_gran_size 参数可以用来调整 MTRR 的粒度大小，从而影响系统对内存的访问和管理。"
+    },
+    {
+        "name": "mtrr_spare_reg_nr",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_MTRR 选项，通常用于设置内存类型范围寄存器（Memory Type Range Register，MTRR）的备用寄存器数量。MTRR 是一种允许操作系统控制 CPU 访问内存类型的机制，通过设置 MTRR，操作系统可以优化内存访问性能。参数 mtrr_spare_reg_nr 指定了可用于 MTRR 的寄存器数量，通常用于优化系统性能。"
+    },
+    {
+        "name": "netdev=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。netdev 参数通常用于指定网络设备的设置或行为，例如指定默认网卡或配置网络接口的参数。在 Linux 内核启动过程中，可以通过传递 netdev 参数来控制网络设备的初始化和配置。"
+    },
+    {
+        "name": "netpoll.carrier_timeout",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。netpoll.carrier_timeout 参数用于设置网络轮询（netpoll）功能的载波检测超时时间。网络轮询是一种机制，允许内核在网络设备上轮询数据包的到达，而不依赖于中断。载波检测超时时间决定了内核等待网络设备检测到载波信号的时间，如果在此时间内未检测到载波信号，内核将认为网络连接不可用。这个参数主要用于调优网络性能和稳定性，特别是在网络环境不稳定或设备性能较差的情况下。"
+    },
+    {
+        "name": "nf_conntrack.acct",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NF_CONNTRACK_ACCT 选项，通常用于启用或禁用网络连接跟踪的账户功能，控制是否记录网络连接的流量和统计信息。"
+    },
+    {
+        "name": "nfs.cache_getent_timeout",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。nfs.cache_getent_timeout 参数用于设置 NFS 客户端缓存获取目录项（如文件、目录等）的超时时间。它控制了在缓存中查找目录项时的等待时间，如果在此时间内没有找到相应的目录项，NFS 客户端将发起新的请求到服务器。这个参数可以影响 NFS 文件系统的性能和响应速度。"
+    },
+    {
+        "name": "nfs.callback_nr_threads",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_1 选项，通常用于设置NFS回调线程的数量，控制NFS客户端处理回调请求的并发度。"
+    },
+    {
+        "name": "nfs.callback_tcpport",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_1 选项，通常用于设置NFS回调的TCP端口号。"
+    },
+    {
+        "name": "nfs.delay_retrans",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。nfs.delay_retrans 参数用于控制 NFS（网络文件系统）客户端在重传之前的延迟时间，当 NFS 请求因为网络问题或服务器繁忙而失败时，客户端会等待一段时间后重试。这个参数可以调整这个延迟时间，以平衡重传的频率和网络负载。"
+    },
+    {
+        "name": "nfs.enable_ino64",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_1_ENABLE_INO64 选项，通常用于启用或禁用NFS文件系统中的64位inode号支持。启用此选项可以提高NFS文件系统的兼容性和性能，特别是在处理大文件或大量文件时。"
+    },
+    {
+        "name": "nfs.idmap_cache_timeout",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_IDMAP选项，通常用于设置NFS ID映射缓存超时时间，控制NFS客户端缓存用户和组ID映射的时间长度，以避免频繁地向NFS服务器查询ID映射信息。"
+    },
+    {
+        "name": "nfs.max_session_cb_slots",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。nfs.max_session_cb_slots 参数用于控制 NFS（网络文件系统）会话中回调槽的最大数量。它影响 NFS 客户端能够处理的并发回调请求的数量，进而影响到 NFS 的性能和可靠性。通过调整这个参数，可以优化系统对 NFS 的支持，特别是在需要高并发访问 NFS 资源的场景中。"
+    },
+    {
+        "name": "nfs.max_session_slots",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_1 选项，通常用于设置NFS（网络文件系统）客户端的会话槽位最大数。这个参数可以控制NFS客户端可以同时建立的会话数量，从而影响到NFS的性能和并发能力。"
+    },
+    {
+        "name": "nfs.nfs4_disable_idmapping=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_IDMAPING 选项，通常用于控制NFSv4的ID映射功能。nfs.nfs4_disable_idmapping参数用于禁用NFSv4的ID映射功能，当设置为1时，会禁用ID映射，客户端将使用匿名UID和GID访问NFS服务器。"
+    },
+    {
+        "name": "nfs.send_implementation_id",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。nfs.send_implementation_id 参数用于控制 NFS（网络文件系统）客户端发送实现 ID 的行为。实现 ID 是一个标识符，用于指示 NFS 服务器或客户端的实现类型。通过设置此参数，可以控制客户端是否发送实现 ID 以及如何发送。这个参数主要用于调试和兼容性测试目的，帮助开发人员和系统管理员诊断和解决 NFS 相关的问题。"
+    },
+    {
+        "name": "nfs4.layoutstats_timer",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFS_V4_1 选项，通常用于控制NFSv4.1文件系统的布局统计信息更新的定时器。nfs4.layoutstats_timer 参数用于设置布局统计信息更新的时间间隔，单位为秒。"
+    },
+    {
+        "name": "nfsd.inter_copy_offload_enable",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFSD_V4_2 选项，通常用于启用或禁用NFS服务器的拷贝卸载功能。nfsd.inter_copy_offload_enable 参数控制是否允许NFS服务器在内部进行拷贝卸载操作，从而提高文件传输效率。"
+    },
+    {
+        "name": "nfsd.nfs4_disable_idmapping",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NFSD_V4 选项，通常用于控制NFS服务器是否禁用NFSv4的ID映射功能。设置nfsd.nfs4_disable_idmapping=1时，NFS服务器将禁用ID映射，客户端请求将直接使用原始UID和GID，而不进行映射。"
+    },
+    {
+        "name": "nfsd.nfsd4_ssc_umount_timeout=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。nfsd.nfsd4_ssc_umount_timeout 参数用于设置 NFS 服务器（nfsd）中，针对 NFSv4 的状态缓存（SSC）功能的卸载超时时间。这个参数控制了当客户端断开连接或发生其他错误时，服务器等待客户端确认卸载的时间长度。通过调整这个参数，可以影响到NFS服务器的性能和稳定性，特别是在处理客户端连接断开或异常情况下的行为。"
+    },
+    {
+        "name": "no-steal-acc",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎没有直接对应的 kconfig 编译参数选项。no-steal-acc 参数可能与 CPU 缓存或内存管理有关，用于控制 CPU 是否可以从其他核或设备偷取（steal）缓存行（cache line）或访问（access）内存。启用此参数可能会影响系统的性能和缓存一致性。"
+    },
+    {
+        "name": "no4lvl",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_5LEVEL 选项，通常用于禁用 4 级页表（4-level paging）支持，强制使用 5 级页表（5-level paging）模式。"
+    },
+    {
+        "name": "noaliencache",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎没有直接对应于 kconfig 中的特定选项。noaliencache 参数可能与缓存管理或内存管理相关，用于禁用某种类型的缓存或 alien cache 功能，可能与系统性能或兼容性有关。"
+    },
+    {
+        "name": "nofsgsbase",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_FSGSBASE 选项，通常用于禁用 FSGSBASE 指令的支持。FSGSBASE 指令是一组用于访问和修改 GS 基址寄存器的指令，主要用于用户空间和内核空间之间的数据交换。当使用 nofsgsbase 参数启动 Linux 内核时，会禁用 FSGSBASE 指令的支持，可能是出于安全考虑或兼容性问题。"
+    },
+    {
+        "name": "nofxsr",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_FXSR 选项，通常用于禁用浮点单指令多数据（SIMD）指令的优化。nofxsr 参数告诉 Linux 内核不使用 FXSR（Fast Save and Restore）指令来保存和恢复浮点寄存器，这在某些情况下可能会导致问题。"
+    },
+    {
+        "name": "nohugevmalloc",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。它用于禁用大内存分配（huge vmalloc）功能，限制内核为单个虚拟内存分配请求分配的最大内存大小。这样可以防止某些情况下的内存耗尽问题。"
+    },
+    {
+        "name": "nohz_full=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NO_HZ_FULL 选项，通常用于控制完全无周期时钟（full dynticks）模式的 CPU 列表。nohz_full 参数指定哪些 CPU 应该完全禁用周期时钟中断，从而可以提高系统的实时性能和降低功耗。"
+    },
+    {
+        "name": "noinvpcid",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_INTEL_TDX_MODULE 或 CONFIG_INTEL_TDX_CLIENT 选项，通常用于禁用 INVPCID（Invalidate Process-Context Identifier）指令的使用。INVPCID 是一种 CPU 指令，用于使 CPU 无效化指定的进程上下文标识符。当设置 noinvpcid 参数时，Linux 内核将不使用 INVPCID 指令，这可能会影响系统的性能和安全性，特别是在使用 Intel Trust Domain Extensions (TDX) 或其他相关技术的环境中。"
+    },
+    {
+        "name": "nopat",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_PAT 选项，通常用于禁用物理地址扩展（PAE）模式下的页面属性表（PAT），从而影响内存映射和性能。"
+    },
+    {
+        "name": "nosmt",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SCHED_SMT 选项，通常用于禁用 Simultaneous Multithreading（SMT）功能，强制系统以单线程方式运行，每个 CPU 核心只运行一个线程。"
+    },
+    {
+        "name": "noxsave",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_XSAVE 选项，通常用于禁用 xsave 功能。noxsave 参数的作用是禁止 Linux 内核使用 xsave 指令来保存和恢复浮点寄存器和其他状态，这可能在某些特定情况下是必要的，例如在虚拟化环境中或是为了兼容某些特定的硬件。"
+    },
+    {
+        "name": "noxsaveopt",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_XSAVEOPT 选项，通常用于禁用 xsaveopt 功能。xsaveopt 是一种优化的 XSAVE 指令，用于保存和恢复处理器状态。noxsaveopt 参数可以防止 Linux 内核使用 xsaveopt 功能，从而可能解决某些硬件或软件兼容性问题。"
+    },
+    {
+        "name": "noxsaves",
+        "original_desc": null,
+        "explanation_zh": "no，这个参数没有直接对应的kconfig选项。noxsaves参数主要用于禁用XSAVE指令的使用，XSAVE指令用于保存和恢复浮点寄存器、xmm寄存器和其他状态。通过禁用XSAVE，系统可以避免某些与XSAVE相关的bug或兼容性问题，通常用于特定的硬件或虚拟化环境中。"
+    },
+    {
+        "name": "nps_mtm_hs_ctr",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的 kconfig 编译参数选项无直接对应关系。nps_mtm_hs_ctr 参数可能与网络协议栈或特定硬件的性能优化有关，但具体用途需要进一步查阅相关文档或源代码。"
+    },
+    {
+        "name": "numa_cma=<node>:nn[MG][,<node>:nn[MG]]",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CMA 选项，通常用于配置内核的 Contiguous Memory Allocator (CMA) 功能，特别是在 NUMA（非统一内存访问）系统中。numa_cma 参数允许用户指定哪些节点（node）上的内存可以用于 CMA 分配，并且可以指定每个节点上可用于 CMA 的内存量。这种配置可以帮助优化系统的内存管理和性能，特别是在具有多个 NUMA 节点的系统中。"
+    },
+    {
+        "name": "numa_zonelist_order=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NUMA 选项，通常用于控制NUMA（非统一内存访问）系统中内存分配的区域顺序。numa_zonelist_order参数用于指定内存分配时zone列表的顺序，影响系统的内存分配策略和性能。"
+    },
+    {
+        "name": "page_alloc.shuffle",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PAGE_ALLOC_SHUFFLE 选项，通常用于控制内核的页分配(shuffle)功能，主要目的是为了减少缓存中页的局部性，从而提高系统的性能和安全性。"
+    },
+    {
+        "name": "page_reporting.page_reporting_order",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PAGE_REPORTING 选项，通常用于控制 page reporting 功能的报告顺序。 page_reporting.page_reporting_order 参数用于指定 page reporting 报告的顺序，影响内存回收和释放的效率。"
+    },
+    {
+        "name": "pata_legacy.autospeed",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。pata_legacy.autospeed 参数用于控制 PATA（Parallel ATA）遗留模式下的自动速度协商功能。它可以影响系统对 PATA 设备的速度协商行为，通常用于调试或优化与旧硬件的兼容性。"
+    },
+    {
+        "name": "pata_legacy.ht6560a=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的 PATA（Parallel ATA）驱动相关，特别是针对 ht6560a芯片的支持。它可能用于配置或调试与该芯片相关的 IDE 接口问题。"
+    },
+    {
+        "name": "pata_legacy.ht6560b=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的 PATA（Parallel ATA）驱动相关，特别是针对 ht6560b芯片的支持。它可能用于配置或调试与该芯片相关的 IDE 接口问题。"
+    },
+    {
+        "name": "pata_legacy.opti82c46x=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PATA_OPTI选项，通常用于配置 Opti82C46x 芯片的 PATA 支持。这个参数可以用来启用或禁用 Opti82C46x 芯片的 legacy 模式，影响系统对该芯片的兼容性和性能。"
+    },
+    {
+        "name": "pata_legacy.opti82c611a=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PATA_OPTI选项，通常用于配置 Opti 82C611A 芯片的 PATA 支持。该参数允许用户在启动时指定 Opti 82C611A 芯片的 PATA 接口的配置选项，例如是否启用或禁用某些功能。"
+    },
+    {
+        "name": "pata_legacy.pio_mask",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。pata_legacy.pio_mask 参数用于设置 PATA（Parallel ATA）遗留模式下的 PIO（Programmed Input/Output）_mask 值，控制数据传输的方式。PIO 是一种通过 CPU 直接访问硬盘的方式，这个参数可以影响系统对旧硬盘的兼容性和数据传输效率。"
+    },
+    {
+        "name": "pata_legacy.probe_all",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PATA_LEGACY 选项，通常用于控制 PATA（Parallel ATA）遗留接口的探测行为。参数 pata_legacy.probe_all 用于强制探测所有 PATA 接口，即使某些接口没有被正常检测到。这种参数在某些老旧硬件或特定情况下可能有用，以确保系统能够正确识别和使用所有可用的 PATA 设备。"
+    },
+    {
+        "name": "pata_legacy.qdi",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的kconfig选项无直接对应关系。pata_legacy.qdi参数可能与旧式IDE驱动程序（PATA）有关，特别是针对QDI（Quantum Corporation）芯片的支持。它可能用于启用或配置针对特定硬件的遗留IDE支持，允许系统使用较旧的IDE接口设备。"
+    },
+    {
+        "name": "pcie_pme",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PCIE_PME 选项，通常用于控制PCI Express（PCIe）设备的Power Management Event（PME）功能。PME允许PCIe设备在低功耗状态下唤醒系统，pcie_pme参数可以用来启用或禁用此功能。"
+    },
+    {
+        "name": "pcie_port_pm=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PCIEASPM 选项，通常用于控制PCIe端口的功耗管理。pcie_port_pm参数可以用来设置PCIe端口的功耗管理模式，例如关闭或启用PCIe的Active State Power Management（ASPM）功能。"
+    },
+    {
+        "name": "pcie_ports=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。pcie_ports 参数用于指定 PCIe 端口的配置，通常用于调试或特定硬件兼容性问题。它可以控制 PCIe 端口的行为，例如设置端口的速度、宽度或其他特性。"
+    },
+    {
+        "name": "percpu_alloc",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PERCPU_ALLOC选项，通常用于控制内核中percpu变量的分配方式。percpu变量是指每个CPU核心都有一份拷贝的变量，用于减少多核系统中变量访问的竞争。这个参数可以影响内核的性能和稳定性，特别是在多核系统中。"
+    },
+    {
+        "name": "ports=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数ports=似乎与特定的kconfig选项没有直接对应关系。ports=参数通常用于指定Linux内核在引导过程中应该使用的串口或其他端口的设置，例如指定控制台输出的串口。它可以帮助调试和配置系统的串口设置。"
+    },
+    {
+        "name": "powersave=off",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_CPU_FREQ_DEFAULT_GOV_POWERSAVE 选项，通常用于关闭 CPU 频率动态调整的 powersave 模式，强制 CPU 以最高频率运行，以获得最佳性能。"
+    },
+    {
+        "name": "preempt=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PREEMPT 选项，通常用于控制内核的抢占模式。preempt 参数可以设置内核的抢占级别，影响系统的实时性和响应速度。"
+    },
+    {
+        "name": "processor.nocst",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_NO_CSTATE 选项，通常用于控制CPU的C状态（C-state）支持。参数processor.nocst=1可以禁用CPU的C状态支持，可能对某些特定场景下的系统性能或功耗有影响。"
+    },
+    {
+        "name": "psi=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_PSI 选项，通常用于控制 Pressure Stall Information（PSI）的行为。PSI 是 Linux 内核中的一项功能，用于监测和报告系统资源（如 CPU、内存和 I/O）的压力情况。通过设置 psi 参数，可以调整 PSI 的阈值和行为，从而影响系统的性能和响应性。"
+    },
+    {
+        "name": "pty.legacy_count",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_LEGACY_PTY_COUNT 选项，通常用于设置系统中 legacy pty 的数量。pty.legacy_count 参数可以控制系统中允许创建的 legacy pty 设备的数量，主要用于兼容旧的应用程序。"
+    },
+    {
+        "name": "raid=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数raid=没有直接对应于kconfig中的特定选项。raid=参数通常用于在Linux内核启动时指定RAID（Redundant Array of Independent Disks）设备的配置，例如指定RAID设备的类型、设备名称、磁盘成员等信息。通过这个参数，可以在系统启动时自动装配和配置RAID设备。"
+    },
+    {
+        "name": "ramdisk_size=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RD_GZIP_SIZE 和 CONFIG_RD_BZLIB_SIZE 选项，通常用于设置 initramfs 的大小限制，控制内存占用。"
+    },
+    {
+        "name": "ramdisk_start=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。ramdisk_start 参数用于指定内存盘（ramdisk）的起始地址。内存盘是一块存储在内存中的文件系统，用于存储临时数据或在系统启动过程中使用。通过设置 ramdisk_start 参数，可以指定内存盘在内存中的位置，这对某些嵌入式系统或特定应用场景可能是必要的。"
+    },
+    {
+        "name": "rcu_nocb_poll",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_NOCB_POLL 选项，通常用于控制 Read-Copy Update (RCU) 的回调处理机制。在启用此参数时，允许内核以轮询的方式处理 RCU 回调函数，而不是使用默认的中断驱动方式。这种机制可以在某些特定场景下提高系统的实时性和响应速度，但也可能增加 CPU 的负载。"
+    },
+    {
+        "name": "rcu_nocbs",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_NOCBS 选项，通常用于禁用 RCU（Read-Copy Update）中的回调函数（Callback）执行，主要用于调试和测试目的，以避免在某些情况下可能引发的死锁或其他问题。"
+    },
+    {
+        "name": "rcupdate.rcu_exp_cpu_stall_timeout=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_EXPEDITE_BOOT 选项，通常用于设置 RCU（Read-Copy Update）机制在 CPU 空闲时的超时时间。RCU 是一种用于解决多核系统中读写冲突问题的机制，rcupdate.rcu_exp_cpu_stall_timeout 参数可以控制 RCU 在 CPU 空闲时的超时时间，当 CPU 空闲时间超过这个值时，RCU 会强制执行垃圾回收操作，以避免系统长时间处于空闲状态。"
+    },
+    {
+        "name": "rcupdate.rcu_expedited=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_EXPERT 选项，通常用于控制 Read-Copy Update (RCU) 的行为，特别是当设置为 1 时，允许使用 expedited RCU 回调，这可以提高系统在某些情况下的响应速度，但可能会增加 CPU 的负载。"
+    },
+    {
+        "name": "rcupdate.rcu_normal=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rcupdate.rcu_normal 参数与 Read-Copy Update (RCU) 机制相关，用于控制 RCU 的行为，特别是在系统正常运行时的 RCU 更新机制。它可以影响系统的性能和响应能力，尤其是在多处理器系统中。"
+    },
+    {
+        "name": "rcupdate.rcu_normal_after_boot=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rcupdate.rcu_normal_after_boot 参数用于控制 Linux 内核中 RCU（Read-Copy Update）机制的行为，特别是在系统启动后的状态。RCU 是一种用于同步访问共享数据的机制，尤其是在多处理器系统中。通过设置这个参数，可以在系统启动后强制 RCU 进入正常模式，而不是保持在启动时的特殊模式下。这通常用于调试或优化系统性能。"
+    },
+    {
+        "name": "rcupdate.rcu_task_collapse_lim=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rcupdate.rcu_task_collapse_lim 参数用于控制 Linux 内核中 RCU（Read-Copy Update）机制的行为，特别是与任务相关的 RCU 回调处理的折叠（collapse）限制。RCU 是一种用于在多处理器系统中实现读写锁的机制，它允许读操作无需锁定，而写操作则需要复制数据并在安全时替换原数据。这个参数影响到当任务被挂起或退出时，RCU 回调函数如何被处理和合并，以优化系统的性能和减少不必要的开销。"
+    },
+    {
+        "name": "rcupdate.rcu_task_contend_lim=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TASKS 选项，通常用于控制 Read-Copy Update (RCU) 机制中任务争用阈值的设置。RCU 是 Linux 内核中一种用于实现读写锁的机制，用于保护共享数据。rcupdate.rcu_task_contend_lim 参数可以调整任务争用阈值，从而影响 RCU 的性能和行为。"
+    },
+    {
+        "name": "rcupdate.rcu_task_ipi_delay=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rcupdate.rcu_task_ipi_delay 参数用于控制 Read-Copy Update (RCU) 机制中，当任务被 IPI（Inter-Processor Interrupt）唤醒时的延迟时间。RCU 是 Linux 内核中用于实现读写锁的一种机制，主要用于减少多核系统中读写操作的冲突。通过设置这个参数，可以调整 IPI 唤醒任务的延迟时间，从而影响系统的性能和响应时间。"
+    },
+    {
+        "name": "rcupdate.rcu_task_lazy_lim=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TASKS_LAZY_LIMIT 选项，通常用于控制 RCU（Read-Copy Update）机制中任务的懒惰更新阈值。RCU 是一种用于实现读写锁的机制，用于减少锁竞争。这个参数可以调整 RCU 任务的更新频率，影响系统的性能和响应时间。"
+    },
+    {
+        "name": "rcupdate.rcu_tasks_lazy_ms",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TASKS_LAZY选项，通常用于控制RCU（Read-Copy Update）机制中任务的懒惰超时时间，单位为毫秒。RCU是一种用于实现读写锁的同步机制，rcupdate.rcu_tasks_lazy_ms参数可以调整RCU任务的超时时间，从而影响系统的性能和响应速度。"
+    },
+    {
+        "name": "rcupdate.rcu_tasks_rude_lazy_ms=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TASKS 选项，通常用于控制 Read-Copy Update (RCU) 机制中任务的行为。具体来说，rcupdate.rcu_tasks_rude_lazy_ms 参数用于设置 RCU 任务在 lazy 模式下的超时时间（以毫秒为单位），以控制任务的响应速度和系统的整体性能。"
+    },
+    {
+        "name": "rcuscale.gp_async_max",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALEABLE 选项，通常用于控制 Read-Copy Update（RCU）机制中的异步回收最大值。RCU 是 Linux 内核中用于实现读写锁的一种机制，rcuscale.gp_async_max 参数可以控制在 RCU 回收过程中允许的最大异步回收数。通过调整这个参数，可以在系统性能和 RCU 回收延迟之间进行平衡。"
+    },
+    {
+        "name": "rcuscale.gp_exp",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALE_GP_EXP选项，通常用于控制Read-Copy Update（RCU）机制中，调度器对RCU读取侧的扩展指数的增长速率。这个参数可以影响RCU的性能，特别是在多核系统中。"
+    },
+    {
+        "name": "rcuscale.kfree_alloc_num",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KFREE_ALLOC_NUM 选项，通常用于控制 RCU（Read-Copy Update）机制中 kfree 操作的批量处理数量。RCU 是一种用于实现读写锁的同步机制，通过批量处理 kfree 操作可以提高系统的性能和效率。"
+    },
+    {
+        "name": "rcuscale.kfree_loops",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KFREE_LOOP_PARALLEL 选项，通常用于控制 RCU（Read-Copy Update）机制中 kfree 操作的并行度。rcuscale.kfree_loops 参数可以调整 RCU 中 kfree 操作的循环次数，以平衡系统的性能和延迟。"
+    },
+    {
+        "name": "rcuscale.kfree_mult",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KFREE_MULT 选项，通常用于控制 RCU（Read-Copy Update）机制中 kfree 操作的并发度。rcuscale.kfree_mult 参数可以调整 RCU 中 kfree 操作的并发度，影响系统的性能和响应性。"
+    },
+    {
+        "name": "rcuscale.kfree_nthreads",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KFREE_NTHREADS 选项，通常用于控制 RCU（Read-Copy Update）机制中 kfree 操作的并发线程数。RCU 是一种用于解决多核系统中读写冲突的同步机制，通过设置此参数，可以调整 RCU 的性能和并发能力。"
+    },
+    {
+        "name": "rcuscale.minruntime",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALEABLE 选项，通常用于设置 Read-Copy Update (RCU) 机制的最小运行时间，影响系统的并发性和性能。"
+    },
+    {
+        "name": "rcuscale.nreaders",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALE_NREADERS 选项，通常用于调整读者数量以优化 RCU（读拷贝更新）机制的性能。RCU 是 Linux 内核中一种用于实现并发访问和更新数据结构的机制，通过设置 rcuscale.nreaders 参数，可以控制读者数量以平衡读写性能和系统开销。"
+    },
+    {
+        "name": "rcuscale.nwriters=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALE_NREADERS 选项，但其功能与 CONFIG_RCU_NOCB_CPU 选项相关，通常用于调整 Read-Copy Update (RCU) 机制中的写者数量，影响系统的并发性和性能。"
+    },
+    {
+        "name": "rcuscale.scale_type=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALE选项，通常用于控制Read-Copy Update（RCU）机制的缩放类型。RCU是一种用于解决多处理器系统中读写冲突问题的同步机制。通过设置rcuscale.scale_type参数，可以控制RCU的缩放行为，以优化系统的性能和可扩展性。"
+    },
+    {
+        "name": "rcuscale.writer_holdoff",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALEABLE 选项，通常用于控制 Read-Copy Update (RCU) 机制中的写持有（writer holdoff）时间，影响系统的并发性和性能。"
+    },
+    {
+        "name": "rcuscale.writer_holdoff_jiffies",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_SCALEABLE 选项，通常用于控制 Read-Copy Update (RCU) 机制的性能优化。具体来说，rcuscale.writer_holdoff_jiffies 参数用于设置 RCU 写者（writer）在被阻塞后重新尝试的时间间隔（以 jiffies 为单位），以避免过度竞争和提高系统的可扩展性。"
+    },
+    {
+        "name": "rcutree.blimit",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE_RCU_FANOUT_EXACT 选项，通常用于控制 Read-Copy Update (RCU) 机制中的树状结构的 fanout 参数，影响系统的并发性和性能。"
+    },
+    {
+        "name": "rcutree.gp_cleanup_delay",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE 选项，通常用于控制 Read-Copy Update (RCU) 机制中的树状数据结构的垃圾回收延迟时间。rcutree.gp_cleanup_delay 参数指定了 RCU 在进行垃圾回收之前的延迟时间，从而影响系统的性能和响应性。"
+    },
+    {
+        "name": "rcutree.gp_init_delay",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE 选项，通常用于控制 Read-Copy Update (RCU) 机制中的树状结构初始化延迟时间。RCU 是 Linux 内核中一种用于实现并发访问和更新数据结构的机制，rcutree.gp_init_delay 参数可以控制 RCU 树状结构在初始化时的延迟时间，从而影响系统的性能和响应速度。"
+    },
+    {
+        "name": "rcutree.gp_preinit_delay",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE_PREINIT_DELAY 选项，通常用于设置 RCU（Read-Copy Update）树的预初始化延迟时间。RCU 是一种用于解决并发访问问题的机制，rcutree.gp_preinit_delay 参数可以控制 RCU 树在系统启动时的预初始化过程中延迟的时间长度，以便在系统启动过程中减少竞争和冲突的发生，提高系统的稳定性和性能。"
+    },
+    {
+        "name": "rcutree.jiffies_till_first_fqs=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FANOUT 选项，通常用于设置 RCU（Read-Copy Update）树的参数。rcutree.jiffies_till_first_fqs 参数控制在第一个强制垃圾回收（forced garbage collection）之前的时间间隔（以节拍数为单位），从而影响系统的实时性和性能。"
+    },
+    {
+        "name": "rcutree.jiffies_till_next_fqs=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FANOUT 选项，通常用于设置 Read-Copy Update (RCU) 的树状结构中，下一次强制垃圾回收（force-quiescent-state，fqs）的时间间隔（以节拍数为单位）。这个参数可以用来调节 RCU 的性能和延迟，特别是在大规模的多处理器系统中。"
+    },
+    {
+        "name": "rcutree.jiffies_till_sched_qs",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE 选项，通常用于配置 Read-Copy Update (RCU) 的调度延迟时间。rcutree.jiffies_till_sched_qs 参数指定了内核在调度下一次 RCU 任务之前需要等待的 jiffy 数量，jiffy 是 Linux 内核中的一个时间单位。这个参数可以影响系统的实时性和性能，通常用于优化系统的响应速度和吞吐量。"
+    },
+    {
+        "name": "rcutree.kthread_prio",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KTHREAD_PRIO 选项，通常用于设置 Read-Copy Update (RCU) 内核线程的优先级。RCU 是 Linux 内核中一种用于实现读写锁的机制，用于保护共享数据。通过设置 rcutree.kthread_prio 参数，可以调整 RCU 内核线程的调度优先级，从而影响系统的整体性能和响应性。"
+    },
+    {
+        "name": "rcutree.nocb_nobypass_lim_per_jiffy",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_NOCB_CPUS 选项，通常用于控制 Read-Copy Update (RCU) 机制中的 nocb_nobypass_lim_per_jiffy 参数。这个参数用于设置在一个 jiffy（一种时间单位）内，RCU nocb（无回调）机制允许绕过（bypass）的最大次数限制。它影响系统的实时性和性能，特别是在多核处理器环境中。"
+    },
+    {
+        "name": "rcutree.qhimark",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE 选项，通常用于设置 Read-Copy Update (RCU) 的队列高水位标记，控制 RCU 回收延迟的阈值。"
+    },
+    {
+        "name": "rcutree.qlowmark=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_KTHREAD_PRIO 选项，通常用于设置 RCU（Read-Copy Update）树的低水位标记，控制 RCU 回收延迟的阈值。"
+    },
+    {
+        "name": "rcutree.qovld",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与 RCU（Read-Copy Update）机制有关，可能是用于控制 RCU 树的过载（qovld）保护机制。它可能用于调节系统在高负载情况下的行为，特别是在多处理器环境中，确保系统的稳定性和性能。"
+    },
+    {
+        "name": "rcutree.rcu_delay_page_cache_fill_msec=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于特定的 kconfig 编译参数选项。它用于设置 RCU（Read-Copy Update）机制中延迟页面缓存填充的时间（以毫秒为单位），影响系统对内存管理和缓存的性能调优。"
+    },
+    {
+        "name": "rcutree.rcu_divisor=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FANOUT 选项，通常用于控制 Read-Copy Update (RCU) 的 fanout 值，影响系统的并发性和性能。rcutree.rcu_divisor 参数可以动态调整这个值，以平衡系统的吞吐量和延迟。"
+    },
+    {
+        "name": "rcutree.rcu_fanout_exact=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FANOUT_EXACT 选项，通常用于控制 Read-Copy Update (RCU) 机制中的 fanout 参数，确保 RCU 树的 fanout 值精确地等于指定的值。RCU 是 Linux 内核中用于实现读写锁的机制，fanout 参数控制了 RCU 树的宽度，从而影响了系统的性能和可扩展性。通过设置 rcutree.rcu_fanout_exact 参数，可以精确控制 RCU 树的 fanout 值，以优化系统的性能。"
+    },
+    {
+        "name": "rcutree.rcu_fanout_leaf=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FANOUT_LEAF 选项，通常用于配置 Read-Copy Update (RCU) 机制中的树形结构的叶子节点分叉数量。RCU 是 Linux 内核中用于实现读写锁的机制之一，通过调整 rcutree.rcu_fanout_leaf 参数，可以优化 RCU 的性能，特别是在多核系统中。"
+    },
+    {
+        "name": "rcutree.rcu_min_cached_objs=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_FAST_NO_HZ 选项，通常用于设置 RCU（Read-Copy Update）机制中缓存的最小对象数目。RCU 是一种用于实现读写锁的机制，用于减少系统的锁竞争。这个参数可以控制 RCU 缓存的大小，从而影响系统的性能和内存使用。"
+    },
+    {
+        "name": "rcutree.rcu_nocb_gp_stride=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_NOCB_GP_STRIDE 选项，通常用于控制 Read-Copy Update (RCU) 的回收周期（garbage collection）在多 CPU 系统中的执行频率。RCU 是 Linux 内核中一种用于实现读写锁的机制，用于减少锁竞争。这个参数可以调整 RCU 回收周期在不同 CPU 之间的执行间隔（stride），从而影响系统的性能和响应性。"
+    },
+    {
+        "name": "rcutree.rcu_resched_ns",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_RESCHED配置选项，通常用于设置读拷贝更新（RCU）的调度延迟时间（以纳秒为单位），控制RCU在调度延迟期间的行为。"
+    },
+    {
+        "name": "rcutree.use_softirq=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RCU_TREE_USE_SOFTIRQ 选项，通常用于控制 Read-Copy Update (RCU) 机制是否使用软中断（softirq）来处理树状数据结构的更新。设置 rcutree.use_softirq=1 可以启用此功能，0 则禁用。启用此功能可以提高系统的并发性和性能，但可能会增加系统的复杂性和调试难度。"
+    },
+    {
+        "name": "rdt=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_INTEL_RDT 选项，通常用于控制 Intel 资源调度技术（Resource Director Technology，RDT）的功能，包括缓存分配和监控等。"
+    },
+    {
+        "name": "refscale.nreaders",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。refscale.nreaders 参数与 Linux 内核的 ReFCOUNT.scale 算法有关，用于控制并发读操作的数量，影响系统的性能和稳定性。通过设置这个参数，可以调整内核对并发读操作的处理方式，可能对系统的整体性能和响应速度产生影响。"
+    },
+    {
+        "name": "refscale.readdelay",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。refscale.readdelay 参数主要用于控制 Linux 内核中与 ReFS（Resilient File System）相关的读取延迟设置。ReFS 是一种由 Microsoft 开发的文件系统，Linux 内核对其提供了支持。这个参数可以影响到 ReFS 文件系统的性能，特别是在读取数据时的延迟设置。通过调整这个参数，可以优化文件系统的读取性能，特别是在特定的工作负载下。"
+    },
+    {
+        "name": "rhash_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_RHASH_ENTRIES 选项，通常用于设置 Linux 内核中用于加速字符串哈希运算的 rhash 表的大小。rhash_entries 参数可以控制这个表的大小，从而影响内核的性能，尤其是在处理大量字符串比较和查找操作时。"
+    },
+    {
+        "name": "rootflags=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rootflags 参数用于在 Linux 内核启动时传递选项给根文件系统。它允许你在挂载根文件系统时指定额外的挂载选项，例如指定文件系统类型、读写模式等。例如，`rootflags=ro` 可以强制根文件系统以只读方式挂载。"
+    },
+    {
+        "name": "rootfstype=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ROOT_FS 选项，通常用于指定根文件系统的类型，如 ext4、xfs 等。rootfstype 参数可以在内核启动时指定根文件系统的类型，以便内核能够正确地挂载和访问根文件系统。"
+    },
+    {
+        "name": "rootwait",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_ROOT_DELAY 选项，通常用于控制内核在根文件系统（root filesystem）可用之前的等待时间。如果根文件系统需要较长时间才能准备好，这个参数可以让内核等待直到根文件系统可用。"
+    },
+    {
+        "name": "rproc_mem=nn[KMG][@address]",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_REMOTEPROC 选项，通常用于配置远程处理器（Remote Processor）的内存分配。rproc_mem 参数用于指定远程处理器的内存大小和地址，格式为 rproc_mem=nn[KMG][@address]，其中 nn 表示内存大小，KMG 表示单位（K字节、M字节、G字节），@address 表示内存地址。这个参数主要用于嵌入式系统中，用于配置远程处理器的内存资源。"
+    },
+    {
+        "name": "rw",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。rw 参数用于指定根文件系统的挂载方式，表示根文件系统以读写（read-write）方式挂载，而不是只读（read-only）方式。这通常用于系统启动时，允许对根文件系统进行写操作。"
+    },
+    {
+        "name": "shapers=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数 shapers= 不直接对应于特定的 kconfig 编译参数选项。它通常用于配置网络流量整形（traffic shaping）或 QoS（服务质量）设置，允许用户在启动时指定网络设备的流量控制参数。"
+    },
+    {
+        "name": "simscsi=",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。simscsi 参数用于指定 SIMSCSI 设备的相关配置，SIMSCSI 是一种模拟的 SCSI 设备，可以用于测试或开发目的。通过这个参数，可以配置 SIMSCSI 设备的行为和属性，例如设备号、设备类型等。"
+    },
+    {
+        "name": "slab_max_order",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB选项，通常用于控制内核slab分配器的最大order值，影响内核内存分配的效率和性能。"
+    },
+    {
+        "name": "slab_merge",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB_MERGE 选项，通常用于控制内核的slab分配器是否合并相邻的空闲对象，从而优化内存使用效率。"
+    },
+    {
+        "name": "slab_nomerge",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB_MERGE_DEFAULT_OFF 选项，通常用于控制内核的slab分配器是否合并相邻的slab对象。slab_nomerge参数设置为1时，会禁用slab合并，从而可能提高系统的性能，但也可能增加内存碎片化。"
+    },
+    {
+        "name": "slub_max_order",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB 或 CONFIG_SLUB 选项，通常用于控制 SLUB 分配器的最大分配顺序。SLUB（Unqueued Allocator）是 Linux 内核中一种内存分配算法，用于管理小块内存的分配和释放。slub_max_order 参数可以控制 SLUB 分配器能够分配的最大内存块大小，从而影响系统的内存管理效率。"
+    },
+    {
+        "name": "slub_merge",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB_MERGE_DEFAULT选项，通常用于控制SLUB内存分配器是否合并相邻的空闲对象，优化内存使用效率。"
+    },
+    {
+        "name": "slub_min_objects",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB 或 CONFIG_SLUB 选项，通常用于设置 SLUB 分配器的最小对象数。SLUB（Simple Low-Overhead Unaligned Buffer）是 Linux 内核中的一种内存分配算法，用于管理小块内存的分配和释放。slub_min_objects 参数可以控制 SLUB 分配器为每个 CPU 分配的最小对象数，影响系统的内存使用效率和性能。"
+    },
+    {
+        "name": "slub_min_order",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB 或 CONFIG_SLUB 选项，通常用于设置 SLUB 分配器的最小顺序（minimum order），即内存分配的最小粒度。SLUB（Unqueued Allocator）是 Linux 内核中的一种内存分配算法，用于管理内核内存的分配和释放。slub_min_order 参数控制着 SLUB 分配器分配内存的最小单位，从而影响内核内存的利用效率和性能。"
+    },
+    {
+        "name": "slub_nomerge",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SLAB_MERGE_DEFAULT选项，通常用于控制SLUB（Unqueued Allocator）是否合并相邻的空闲对象。设置slub_nomerge参数可以禁用此功能，强制SLUB分配器不合并空闲对象，从而可能提高系统的性能和安全性。"
+    },
+    {
+        "name": "smsc-ircc2.ircc_dma=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_IRDA_SMC_IRCC2 选项，通常用于配置smsc-ircc2.ircc_dma参数，控制SMC IrCC2红外线适配器的DMA传输。"
+    },
+    {
+        "name": "srcutree.big_cpu_lim",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎与特定的 kconfig 编译参数选项没有直接对应关系。srcutree.big_cpu_lim 参数可能与 Linux 内核的 CPU 管理或调度有关，可能用于控制或调整大 CPU 集群的行为或性能，但具体用途和功能需要进一步查阅内核文档或源代码。"
+    },
+    {
+        "name": "srcutree.convert_to_big",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。srcutree.convert_to_big 参数似乎与 Linux 内核的源代码树转换有关，可能用于控制内核在启动过程中如何处理某些数据结构或内存布局的转换，特别是在 32 位和 64 位系统之间的兼容性或性能优化方面。"
+    },
+    {
+        "name": "srcutree.counter_wrap_check",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。srcutree.counter_wrap_check 参数用于检查SRCU（Self-RCU）树中的计数器是否发生了包装（wrap），以防止潜在的竞争条件和数据不一致问题。它通常用于调试和测试目的，帮助开发者确保SRCU的正确性和稳定性。"
+    },
+    {
+        "name": "srcutree.exp_holdoff",
+        "original_desc": null,
+        "explanation_zh": "no，此参数似乎不直接对应于 kconfig 中的特定选项。srcutree.exp_holdoff 参数可能与系统的启动过程或内核的初始化有关，特别是在处理系统资源或设备树时可能起到延迟或等待的作用，确保系统在合适的时机进行特定的初始化或配置。具体的用途可能需要深入研究内核代码或相关文档来确定。"
+    },
+    {
+        "name": "srcutree.small_contention_lim",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。srcutree.small_contention_lim 参数与内核的自旋锁（spinlock）机制有关，特别是与减少小争用（small contention）情况下的自旋锁竞争次数有关。它可以用来调整内核在特定情况下的性能和效率，尤其是在多处理器系统中。通过设置这个参数，可以控制在小争用情况下自旋锁的行为，可能影响系统的整体性能和响应速度。"
+    },
+    {
+        "name": "srcutree.srcu_max_nodelay",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SRCU 选项，通常用于控制 SRCU（Self-RCU）机制的最大无延迟阈值。SRCU 是一种用于替代传统 RCU（Read-Copy Update）机制的技术，用于减少读取操作的延迟。srcutree.srcu_max_nodelay 参数可以控制 SRCU 的最大无延迟阈值，当此阈值被超过时，SRCU 将开始延迟读取操作以确保数据一致性。"
+    },
+    {
+        "name": "srcutree.srcu_max_nodelay_phase",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SRCU 选项，通常用于控制 SRCU（Self-RCU）机制的行为。srcutree.srcu_max_nodelay_phase 参数用于设置 SRCU 的最大无延迟阶段数，影响系统的性能和延迟。"
+    },
+    {
+        "name": "srcutree.srcu_retry_check_delay",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SRCU 选项，通常用于控制 SRCU（Self-RCU）机制的重试检查延迟时间。SRCU 是一种用于替代传统 RCU（Read-Copy Update）机制的锁机制，srcutree.srcu_retry_check_delay 参数用于设置 SRCU 重试检查的延迟时间，以避免过度重试导致的性能问题。"
+    },
+    {
+        "name": "sunrpc.max_resvport",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC 选项，通常用于设置 Sun RPC 的最大保留端口数。Sun RPC（远程过程调用）是 Linux 中用于远程调用过程的机制，保留端口是指为特定服务或进程预留的端口，防止其他进程占用。通过设置 sunrpc.max_resvport 参数，可以控制 Sun RPC 可以使用的最大保留端口数，通常用于优化系统性能或安全。"
+    },
+    {
+        "name": "sunrpc.min_resvport",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC 选项，通常用于设置sunrpc的最小保留端口号。sunrpc.min_resvport参数用于指定NFS（网络文件系统）和其他使用sunrpc协议的服务的最小保留端口号，防止普通用户占用这些端口。"
+    },
+    {
+        "name": "sunrpc.pool_mode",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC_GSS 选项，通常用于控制 SunRPC 的池模式，影响远程过程调用（RPC）的性能和安全性。"
+    },
+    {
+        "name": "sunrpc.svc_rpc_per_connection_limit",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC 选项，通常用于限制每个连接的 RPC 服务数量。sunrpc.svc_rpc_per_connection_limit 参数控制了每个连接可以处理的 RPC 服务请求数量，主要用于防止 RPC 服务被过载。"
+    },
+    {
+        "name": "sunrpc.tcp_slot_table_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC选项，通常用于设置Sun RPC（远程过程调用）过TCP协议的连接槽位表的大小。这个参数可以控制Sun RPC服务器能够同时处理的TCP连接数，影响系统的性能和可扩展性。"
+    },
+    {
+        "name": "sunrpc.udp_slot_table_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_SUNRPC选项，通常用于设置sunrpc udp slot表的大小，控制sunrpc udp连接的并发数量。"
+    },
+    {
+        "name": "tcpmhash_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_TCP_MHASH_ENTRIES 选项，通常用于设置 TCP 的哈希表大小，以优化网络传输性能。"
+    },
+    {
+        "name": "thash_entries",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_HASHTABLE_TEST选项，通常用于设置Linux内核中散列表的大小，thash_entries参数控制散列表的条目数目，影响内核的性能和内存使用。"
+    },
+    {
+        "name": "threadirqs",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_THREADIRQS 选项，通常用于启用或禁用内核中对中断处理的线程化支持。启用此选项可以提高系统的实时性和响应能力，但可能会增加系统的复杂性和开销。"
+    },
+    {
+        "name": "topology=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_NUMA 选项，通常用于控制 NUMA（非统一内存访问）拓扑结构的初始化和管理。topology 参数可以用来指定系统的 NUMA 拓扑结构，包括节点、CPU 和内存的分布情况，从而优化系统的性能和内存分配。"
+    },
+    {
+        "name": "transparent_hugepage=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_TRANSPARENT_HUGEPAGE 选项，通常用于控制透明大页（Transparent Huge Pages，THP）的行为。透明大页是一种内存管理技术，可以自动将小页合并成大页，从而提高内存的利用率和性能。这个参数可以用来启用或禁用透明大页功能，或者设置其行为模式，例如always、madvise、never等。"
+    },
+    {
+        "name": "tsc_early_khz",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_X86_TSC 选项，通常用于设置早期的时间戳计数器（TSC）频率，以kHz为单位，影响系统的时间戳计数器的初始化和时钟事件的处理。"
+    },
+    {
+        "name": "uhash_entries=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_UHASH_ENTRIES 选项，通常用于设置用户空间哈希表的大小，影响系统的性能和内存使用。"
+    },
+    {
+        "name": "usb-storage.delay_use",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。usb-storage.delay_use 参数用于控制 USB 存储设备的延迟使用时间，主要影响系统在检测和挂载 USB 存储设备时的行为。通过设置这个参数，可以调整系统对 USB 设备的识别和使用的延迟时间，这在某些情况下可能有助于解决设备识别或挂载问题。"
+    },
+    {
+        "name": "usbhid.jspoll",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_USB_HID 选项，通常用于设置 USB 人机接口（HID）设备的轮询间隔时间。具体来说，jspoll 参数控制着 USB HID 设备的轮询频率，影响系统对这些设备的响应速度和资源占用。"
+    },
+    {
+        "name": "usbhid.kbpoll",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_USB_HID选项，通常用于控制USB HID设备的轮询行为。具体来说，usbhid.kbpoll参数用于设置USB HID设备的键盘轮询间隔，当设置为0时，表示禁用键盘轮询。"
+    },
+    {
+        "name": "userpte=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_USERPETE 选项，通常用于控制用户空间对页表的访问权限。userpte 参数可以用来指定是否允许用户空间程序访问页表，通常用于调试和测试目的。"
+    },
+    {
+        "name": "vdso32=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_COMPAT_VDSO 选项，通常用于控制 32 位 VDSO（虚拟动态共享对象）的启用或禁用。VDSO 提供了一种高效的方式，让用户空间程序可以访问内核提供的服务。vdso32 参数可以用来指定 32 位 VDSO 的使用方式，例如禁用它或指定一个特定的 VDSO 文件。"
+    },
+    {
+        "name": "vdso=",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_VDSO 选项，通常用于控制vdso（虚拟动态共享对象）的启用或禁用。vdso是一种内核提供的共享库，允许用户空间程序直接调用内核函数，提高性能。通过此参数，可以指定vdso的行为，例如禁用vdso或指定vdso的版本。"
+    },
+    {
+        "name": "vmalloc=nn[KMG]",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_VMALLOC_OPTIONS 选项，通常用于设置虚拟内存分配（vmalloc）区域的大小。vmalloc=nn[KMG] 参数允许用户在启动时指定虚拟内存分配区域的大小，以字节（B）、千字节（K）、百万字节（M）或十亿字节（G）为单位。这样可以控制内核为各种目的（如模块加载、内核缓存等）分配的虚拟内存空间大小。"
+    },
+    {
+        "name": "workqueue.cpu_intensive_thresh_us",
+        "original_desc": null,
+        "explanation_zh": "no，此参数不直接对应于 kconfig 中的特定选项。workqueue.cpu_intensive_thresh_us 参数用于设置工作队列中 cpu 密集型任务的阈值（以微秒为单位），当任务的执行时间超过这个阈值时，会被认为是 cpu 密集型任务，从而可能影响系统的调度和性能。这个参数可以帮助系统更好地管理 cpu 资源，避免 cpu 密集型任务占用过多的 cpu 时间。"
+    },
+    {
+        "name": "workqueue.power_efficient",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_WORKQUEUE_POWER EFFICIENT 选项，通常用于控制工作队列（workqueue）的能效特性。当启用此选项时，工作队列将会尝试使用更节能的方式执行任务，例如将任务推迟到系统空闲时执行，或者使用低功耗的 CPU 核心执行任务。这种机制可以帮助降低系统的能耗和热量产生，特别是在移动设备或低功耗设备中。"
+    },
+    {
+        "name": "workqueue.unbound_cpus",
+        "original_desc": null,
+        "explanation_zh": "yes，此参数对应于 kconfig 中的 CONFIG_WORKQUEUE_UNBOUND_CPUS 选项，通常用于控制工作队列（workqueue）在多核系统中的 CPU 绑定行为。workqueue.unbound_cpus 参数指定哪些 CPU 可以执行工作队列任务，而 CONFIG_WORKQUEUE_UNBOUND_CPUS 选项则控制是否允许工作队列在所有 CPU 上运行。通过设置这个参数，可以优化系统的性能和负载均衡。"
+    }
+]

@@ -1,0 +1,58 @@
+{
+    "/sys/devices/system/cpu/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": {
+            "interface": "sysfs",
+            "path": "/sys/devices/system/cpu/uevent",
+            "runtime_read": {
+                "examples": [
+                    "cat /sys/devices/system/cpu/uevent",
+                    "grep -o 'cpu[0-9]*' /sys/devices/system/cpu/uevent"
+                ]
+            },
+            "runtime_write": {
+                "form": "echo VALUE > PATH",
+                "examples": [
+                    "echo 'cpu0' > /sys/devices/system/cpu/uevent",
+                    "echo 'cpu1' > /sys/devices/system/cpu/uevent"
+                ],
+                "write_requires_newline": true,
+                "atomicity": "best_effort"
+            },
+            "requires_root": true,
+            "apply_time": "immediate",
+            "persistence": {
+                "is_persistent_by_default": false,
+                "notes": "sysfs writes are usually ephemeral; persistence typically requires udev rules, systemd-tmpfiles, tuned, or boot-time scripts.",
+                "examples": [
+                    "# systemd service (ExecStart) to echo the value at boot",
+                    "# tuned profile to enforce uevent"
+                ]
+            }
+        },
+        "value_semantics": {
+            "units": null,
+            "special_values": {},
+            "power_of_two": null,
+            "alignment": null,
+            "bitmask": null,
+            "stateful_int": false,
+            "enum_values": null,
+            "list_separator": null,
+            "list_item_type": null
+        },
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": "uevent is used for hotplug events and does not directly impact performance.",
+        "risk": "Low",
+        "tags": [
+            "uevent"
+        ],
+        "generated_tags": [
+            "cpu_hotplug"
+        ],
+        "notes": "uevent is used for hotplug events and its value is not typically modified by users.",
+        "confidence": 0.8
+    }
+}

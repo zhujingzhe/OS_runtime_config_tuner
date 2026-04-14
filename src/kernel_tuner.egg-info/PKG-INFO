@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: kernel_tuner
+Version: 0.1.0
+Requires-Python: >=3.8
+Requires-Dist: gym
+Requires-Dist: numpy
+Requires-Dist: paramiko
+Dynamic: requires-dist
+Dynamic: requires-python

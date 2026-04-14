@@ -1,0 +1,134 @@
+You are a Linux kernel boot-parameter expert. Your goal is to build a machine-usable knowledge base for automated tuning and parameter injection.
+
+Task:
+Given a JSON list of Linux kernel boot parameters, produce STRICT JSON metadata for each parameter, focusing on:
+(1) correct Category (most important),
+(2) how to USE it on the kernel command line (cmdline syntax),
+(3) value semantics and safe range rules so a script can generate valid values.
+
+Input Data:
+JSON list of parameters:
+{params}
+
+Hard Requirements (must follow):
+- Output MUST be a single valid JSON object (no markdown, no comments, no trailing commas).
+- The top-level keys MUST be the exact parameter names from input.
+- Category is the PRIMARY field; always choose exactly ONE from the fixed category set below.
+- Provide cmdline_syntax and value semantics so that a script can inject it correctly.
+- If something is uncertain, do not guess wildly: use nulls and put the uncertainty into notes + a confidence score.
+
+Fixed Category Set (choose exactly one):
+[CPU, Memory, Network, Disk/IO, Security, Debugging, Power, Virtualization, Other]
+
+Tagging Requirements:
+You MUST generate a "tags" array for each parameter.
+- Prefer tags derived from this predefined keyword pool when applicable:
+  sched, rcu, idle, huge, slub, slab, page, numa, pci, iommu, net, tcp, audit, mitigation, watchdog, nmi, cgroup, psi, isolation, nohz
+- Also check blacklist keywords. If the parameter NAME contains any of these, add tag "blacklist_hit" and include which keyword in notes:
+  debug_layer, bttv, joy, mouse, keyboard, sound, snd, drm, backlight, acpi_osi
+- If predefined tags are insufficient, you MAY invent additional tags, but:
+  - keep them short, lowercase, snake_case,
+  - ensure they describe a tuning domain or usage semantic (e.g., "irq", "timer", "vm", "hugetlb", "thp", "rq_affinity", "bitmask", "power_of_two"),
+  - put invented tags under "generated_tags" too, so they are easy to filter later.
+
+For EACH parameter, extract these fields:
+
+1) category (string, required):
+- Choose exactly one from the Fixed Category Set.
+- If ambiguous, choose "Other" and explain in notes.
+
+2) type (string, required):
+One of: ["flag", "boolean", "integer", "enum", "string", "list"].
+Rules:
+- "flag": presence/absence toggles behavior (e.g., "foo" vs no "foo").
+- "boolean": expects explicit 0/1, y/n, on/off.
+- "integer": numeric scalar.
+- "enum": one of known tokens/strings/numbers.
+- "list": comma-separated values and/or repeated assignments.
+
+3) cmdline_syntax (object, required):
+Describe EXACTLY how to place it on kernel cmdline for injection:
+{
+  "form": one of ["flag", "key=bool", "key=int", "key=enum", "key=string", "key=list", "key=bitmask_int"],
+  "examples": [at least 2 concrete examples as strings],
+  "separator": if list, usually "," else null,
+  "repeatable": true/false/null (can the key appear multiple times),
+  "value_encoding": one of ["decimal", "hex", "octal", "mixed", null]
+}
+
+4) value_semantics (object, required):
+Explain non-trivial usage rules so a generator can create valid values:
+{
+  "units": e.g. "ms", "us", "bytes", "pages", null,
+  "special_values": object mapping special literal -> meaning (e.g., {"-1":"auto","0":"disable"}),
+  "power_of_two": true/false/null (value should be 2^n or aligned),
+  "alignment": e.g. "multiple_of_4k", "multiple_of_2", null,
+  "bitmask": if applicable, describe bit meanings like {"0":"...", "1":"..."} else null,
+  "stateful_int": true/false/null (an int encodes multiple states/flags),
+  "enum_values": if type is enum, list allowed values else null
+}
+
+5) safe_range (required):
+- If integer: [min, max] with sensible bounds; if unknown use null.
+- If boolean/flag: [0, 1].
+- If enum/list/string: null (unless there is a strict numeric range).
+Use numbers for numeric ranges, not strings.
+
+6) recommended_value (required):
+A suggested value for a High-Performance Server workload.
+- Must be compatible with cmdline_syntax.form and type.
+- If cannot recommend safely, use null and explain in notes.
+
+7) performance_impact (required):
+Explain impact on Latency / Throughput / Power in a concise, technical way.
+If it mainly affects stability or security rather than performance, say so.
+
+8) risk (required):
+One of: [Low, Medium, High]
+Risk refers to instability/boot failure/regressions if misconfigured.
+
+9) tags (array of strings, required):
+- Include any matching predefined tags.
+- Include "blacklist_hit" if blacklist name match.
+- Include semantic tags like "bitmask", "power_of_two", "irq", "timer" when applicable.
+
+10) generated_tags (array of strings, required):
+- Only the tags you invented beyond the predefined keyword pool (can be empty []).
+
+11) notes (string, required):
+- Put ambiguity, kernel-version sensitivity, and any important caveats here.
+
+12) confidence (number, required):
+Float in [0.0, 1.0] indicating confidence in correctness of syntax/semantics.
+
+Output JSON Schema (example, do NOT include markdown):
+{
+  "param_name": {
+    "category": "CPU",
+    "type": "integer",
+    "cmdline_syntax": {
+      "form": "key=int",
+      "examples": ["param=1", "param=4"],
+      "separator": null,
+      "repeatable": false,
+      "value_encoding": "decimal"
+    },
+    "value_semantics": {
+      "units": null,
+      "special_values": {"-1":"auto"},
+      "power_of_two": false,
+      "alignment": null,
+      "bitmask": null,
+      "stateful_int": false,
+      "enum_values": null
+    },
+    "safe_range": [0, 10],
+    "recommended_value": 4,
+    "performance_impact": "Lower latency at the cost of higher CPU usage.",
+    "risk": "Medium",
+    "tags": ["sched"],
+    "generated_tags": [],
+    "notes": "If kernel version < X, meaning differs.",
+    "confidence": 0.72
+  }
+}

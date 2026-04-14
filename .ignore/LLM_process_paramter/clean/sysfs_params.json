@@ -1,0 +1,1870 @@
+{
+    "/sys/devices/system/cpu/cpu{index}/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo -n '...new_value...' > /sys/devices/system/cpu/cpu{index}/uevent",
+        "value_semantics": "uevent attributes",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "uevent attributes are typically read-only and used for device information",
+        "confidence": 0.8,
+        "default_value": "DRIVER=processor\nMODALIAS=cpu:type:x86,ven0000fam0006mod00B7:feature:,0000,0001,0002,0003,0004,0005,",
+        "default_value_source": "unknown",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/page_idle/bitmap": {
+        "category": "Memory",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/kernel/mm/page_idle/bitmap",
+        "value_semantics": "bitmap string",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": null,
+        "tags": [
+            "page_idle",
+            "bitmap"
+        ],
+        "generated_tags": [
+            "memory_management"
+        ],
+        "notes": "The bitmap sysfs entry is used to manage page idle bitmap. The exact usage and recommended value are uncertain and require further investigation.",
+        "confidence": 0.5,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/intel_pstate/status": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/intel_pstate/status",
+        "value_semantics": "active or inactive",
+        "safe_range": [
+            "active",
+            "inactive"
+        ],
+        "recommended_value": "active",
+        "performance_impact": "high",
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "intel_pstate"
+        ],
+        "generated_tags": [
+            "cpu_frequency_scaling"
+        ],
+        "notes": "This setting controls the status of the intel_pstate driver.",
+        "confidence": 0.9,
+        "default_value": "active",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/intel_pstate/max_perf_pct": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_pstate/max_perf_pct",
+        "value_semantics": "Percentage of maximum performance",
+        "safe_range": "[0, 100]",
+        "recommended_value": 100,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "power",
+            "performance"
+        ],
+        "generated_tags": [
+            "intel_pstate"
+        ],
+        "notes": "This setting controls the maximum performance percentage for Intel P-state",
+        "confidence": 0.9,
+        "default_value": 100,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/smt/control": {
+        "category": "CPU",
+        "type": "bool",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/smt/control",
+        "value_semantics": "Enable or disable simultaneous multithreading (SMT)",
+        "safe_range": [
+            "on",
+            "off"
+        ],
+        "recommended_value": "on",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "SMT",
+            "CPU"
+        ],
+        "generated_tags": [
+            "performance",
+            "power"
+        ],
+        "notes": "Enabling SMT can improve multithreaded performance, but may increase power consumption",
+        "confidence": 0.9,
+        "default_value": "on",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo -n '{value}' > /sys/devices/system/cpu/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cpu device. The exact syntax and semantics may vary depending on the system and kernel version.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/lru_gen/enabled": {
+        "category": "Memory",
+        "type": "string",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/lru_gen/enabled",
+        "value_semantics": "hexadecimal bitmask",
+        "safe_range": "0x0000-0xffff",
+        "recommended_value": "0x0007",
+        "performance_impact": "medium",
+        "risk": "low",
+        "tags": [
+            "lru",
+            "memory management"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The enabled sysfs entry controls the LRU generation. The value is a hexadecimal bitmask.",
+        "confidence": 0.8,
+        "default_value": "0x0007",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/intel_pstate/no_turbo": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_pstate/no_turbo",
+        "value_semantics": "0: Turbo enabled, 1: Turbo disabled",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 0,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "power",
+            "turbo"
+        ],
+        "generated_tags": [
+            "performance",
+            "energy_efficiency"
+        ],
+        "notes": "Disabling turbo may reduce power consumption but also decrease performance.",
+        "confidence": 0.9,
+        "default_value": 0,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/intel_pstate/hwp_dynamic_boost": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_pstate/hwp_dynamic_boost",
+        "value_semantics": "Enable (1) or disable (0) hardware P-state dynamic boost",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "power_management",
+            "cpu_performance"
+        ],
+        "generated_tags": [
+            "intel_pstate",
+            "hwp"
+        ],
+        "notes": "Enabling dynamic boost may increase power consumption",
+        "confidence": 0.9,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/lru_gen/min_ttl_ms": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/lru_gen/min_ttl_ms",
+        "value_semantics": "minimum time to live in milliseconds",
+        "safe_range": [
+            0,
+            10000
+        ],
+        "recommended_value": 100,
+        "performance_impact": "medium",
+        "risk": "low",
+        "tags": [
+            "lru",
+            "ttl",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The minimum time to live in milliseconds for LRU generation. A higher value may improve performance but increase memory usage.",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/cpu{index}/cache/index2/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpu{index}/cache/index2/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "cache",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cache device. The exact behavior may depend on the specific CPU and cache implementation.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/cpu{index}/cache/index3/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpu{index}/cache/index3/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "cache",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cache device. The exact behavior may depend on the specific CPU and cache implementation.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/defrag": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/defrag",
+        "value_semantics": "Enable (1) or disable (0) defragmentation",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "THP",
+            "defrag"
+        ],
+        "generated_tags": [
+            "memory_management",
+            "performance_tuning"
+        ],
+        "notes": "Defragmentation can improve performance by reducing memory fragmentation",
+        "confidence": 0.9,
+        "default_value": 1,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/cache/index0/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpu{index}/cache/index0/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "cache",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cache device. The exact syntax and semantics may vary depending on the system and device.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/cpu{index}/cache/index1/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpu{index}/cache/index1/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "cache",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "device"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cache device. The exact syntax and semantics may vary depending on the system and device.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/cpu{index}/online": {
+        "category": "CPU",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/online",
+        "value_semantics": "0: offline, 1: online",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "high",
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "online"
+        ],
+        "generated_tags": [
+            "cpu_management",
+            "power_management"
+        ],
+        "notes": "This setting controls whether a CPU core is online or offline. Setting it to 0 will offline the core, while setting it to 1 will online it.",
+        "confidence": 0.9,
+        "default_value": 1,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/intel_pstate/min_perf_pct": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_pstate/min_perf_pct",
+        "value_semantics": "Minimum performance percentage for the CPU",
+        "safe_range": "[1, 100]",
+        "recommended_value": "16",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "CPU",
+            "Power Management"
+        ],
+        "generated_tags": [
+            "Intel P-State",
+            "Performance"
+        ],
+        "notes": "This value controls the minimum performance percentage for the CPU. A lower value can result in lower power consumption but may impact system performance.",
+        "confidence": 0.9,
+        "default_value": "16",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/cache/uevent": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpu{index}/cache/uevent",
+        "value_semantics": "uevent trigger",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": null,
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "cache",
+            "uevent"
+        ],
+        "generated_tags": [
+            "system",
+            "devices"
+        ],
+        "notes": "The uevent file is used to trigger uevents for the cpu cache device. The exact syntax for writing to this file is uncertain and may vary depending on the system and kernel version.",
+        "confidence": 0.8,
+        "default_value": "",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/transparent_hugepage/use_zero_page": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/use_zero_page",
+        "value_semantics": "Enable (1) or disable (0) the use of zero page for transparent huge pages",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "transparent_hugepage",
+            "memory_optimization"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "kernel_parameters"
+        ],
+        "notes": "Enabling this option can improve performance by reducing memory allocation overhead",
+        "confidence": 0.9,
+        "default_value": 1,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/cpuidle/state1/disable": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/cpuidle/state1/disable",
+        "value_semantics": "0: enable, 1: disable",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 0,
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "cpuidle",
+            "power_management"
+        ],
+        "generated_tags": [
+            "cpu",
+            "state1"
+        ],
+        "notes": "Disable or enable the cpuidle state1. The exact impact may vary depending on the system and workload.",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/cpuidle/state0/disable": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/cpuidle/state0/disable",
+        "value_semantics": "0: enable, 1: disable",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 0,
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "cpuidle",
+            "power_management"
+        ],
+        "generated_tags": [
+            "cpu",
+            "state0"
+        ],
+        "notes": "Disable or enable the cpuidle state0. The recommended value is 0, which enables the state.",
+        "confidence": 0.9,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/hugepages/hugepages-2048kB/nr_overcommit_hugepages": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_overcommit_hugepages",
+        "value_semantics": "Number of overcommit hugepages",
+        "safe_range": "0-",
+        "recommended_value": "0",
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "hugepages",
+            "overcommit"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "kernel_parameters"
+        ],
+        "notes": "Overcommitting hugepages can lead to memory exhaustion. Use with caution.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_shared": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_shared",
+        "value_semantics": "Maximum number of page table entries to share",
+        "safe_range": "[1, 1024]",
+        "recommended_value": "512",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "memory",
+            "khugepaged",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "tuning",
+            "kernel"
+        ],
+        "notes": "Increasing this value can improve memory efficiency, but may also increase memory usage",
+        "confidence": 0.8,
+        "default_value": "256",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/cpu{index}/cpuidle/state2/disable": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/cpuidle/state2/disable",
+        "value_semantics": "0: enable, 1: disable",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 0,
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "cpuidle",
+            "power_management"
+        ],
+        "generated_tags": [
+            "cpu",
+            "state2",
+            "disable"
+        ],
+        "notes": "Disable or enable the cpuidle state2. The exact impact may vary depending on the system and workload.",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/cpuidle/state3/disable": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/cpuidle/state3/disable",
+        "value_semantics": "0: enable, 1: disable",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 0,
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "cpuidle",
+            "power_management"
+        ],
+        "generated_tags": [
+            "cpu",
+            "state3",
+            "disable"
+        ],
+        "notes": "Disable or enable the cpuidle state3. The exact impact may vary depending on the system and workload.",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/hugepages/hugepages-1048576kB/nr_overcommit_hugepages": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_overcommit_hugepages",
+        "value_semantics": "Number of overcommit hugepages",
+        "safe_range": "0-",
+        "recommended_value": "0",
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "hugepages",
+            "overcommit"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "kernel_parameters"
+        ],
+        "notes": "Overcommitting hugepages can lead to memory exhaustion. Use with caution.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/hotplug/fail": {
+        "category": "CPU",
+        "type": "string",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/hotplug/fail",
+        "value_semantics": "integer value representing hotplug fail status",
+        "safe_range": "-1 to 1",
+        "recommended_value": "-1",
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "hotplug",
+            "cpu"
+        ],
+        "generated_tags": [
+            "cpu_hotplug",
+            "fail_status"
+        ],
+        "notes": "The value of -1 indicates that the CPU is not allowed to be hot-unplugged. The exact behavior may vary depending on the system and kernel version.",
+        "confidence": 0.8,
+        "default_value": "-1",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/enabled",
+        "value_semantics": "Choose one of the available options: always, madvise, never",
+        "safe_range": [
+            "always",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "THP",
+            "Memory Optimization"
+        ],
+        "generated_tags": [
+            "Memory Tuning",
+            "Kernel Parameters"
+        ],
+        "notes": "Transparent Huge Pages (THP) can improve memory efficiency, but may have performance implications in certain workloads.",
+        "confidence": 0.9,
+        "default_value": "madvise",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/cpufreq/policy{index}/scaling_max_freq": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpufreq/policy{index}/scaling_max_freq",
+        "value_semantics": "Maximum frequency in kHz that the CPU can scale up to",
+        "safe_range": [
+            0,
+            5400000
+        ],
+        "recommended_value": 5400000,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "frequency",
+            "scaling"
+        ],
+        "generated_tags": [
+            "power_management",
+            "performance_tuning"
+        ],
+        "notes": "The maximum frequency is dependent on the CPU model and available power states",
+        "confidence": 0.9,
+        "default_value": 5400000,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpu{index}/hotplug/target": {
+        "category": "CPU",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpu{index}/hotplug/target",
+        "value_semantics": "Sets the target state for the CPU hotplug",
+        "safe_range": "0-31",
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "CPU",
+            "Hotplug"
+        ],
+        "generated_tags": [
+            "Performance",
+            "Power"
+        ],
+        "notes": "The target state for CPU hotplug is used to control the online/offline state of CPUs. The value is an integer between 0 and 31, where 0 means offline and 1-31 mean online.",
+        "confidence": 0.8,
+        "default_value": "234",
+        "default_value_source": "unknown",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/umwait_control/max_time": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/umwait_control/max_time",
+        "value_semantics": "Maximum time in microseconds for user-mode wait",
+        "safe_range": [
+            0,
+            1000000
+        ],
+        "recommended_value": 100000,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "power",
+            "cpu",
+            "umwait"
+        ],
+        "generated_tags": [
+            "low_power",
+            "high_performance"
+        ],
+        "notes": "The max_time parameter controls the maximum time that a CPU can spend in user-mode wait. Higher values can lead to lower power consumption but may also increase latency.",
+        "confidence": 0.8,
+        "default_value": 100000,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/umwait_control/enable_c02": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/umwait_control/enable_c02",
+        "value_semantics": "Enable (1) or disable (0) the C0.2 state",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "Low to moderate, depending on workload",
+        "risk": "Low",
+        "tags": [
+            "power_management",
+            "cpu_state"
+        ],
+        "generated_tags": [
+            "umwait_control",
+            "c02_state"
+        ],
+        "notes": "Enabling C0.2 state can help reduce power consumption, but may impact performance in certain workloads",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/intel_uncore_frequency/package_00_die_00/min_freq_khz": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_uncore_frequency/package_00_die_00/min_freq_khz",
+        "value_semantics": "Minimum frequency in kHz",
+        "safe_range": [
+            800000,
+            3000000
+        ],
+        "recommended_value": 1200000,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "frequency",
+            "power"
+        ],
+        "generated_tags": [
+            "tuning",
+            "optimization"
+        ],
+        "notes": "Uncore frequency affects system performance and power consumption. Setting this value too low may impact system stability.",
+        "confidence": 0.8,
+        "default_value": 800000,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled",
+        "value_semantics": "Selector for hugepage allocation policy",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory allocation"
+        ],
+        "generated_tags": [
+            "memory tuning",
+            "performance optimization"
+        ],
+        "notes": "The recommended value is 'always' for optimal performance, but this may vary depending on workload and system configuration.",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/cpufreq/policy{index}/scaling_min_freq": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpufreq/policy{index}/scaling_min_freq",
+        "value_semantics": "Minimum frequency in kHz that the CPU can be scaled to",
+        "safe_range": "800000-3500000",
+        "recommended_value": "1200000",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "frequency",
+            "scaling"
+        ],
+        "generated_tags": [
+            "power_management",
+            "cpu_performance"
+        ],
+        "notes": "The minimum frequency that the CPU can be scaled to. Lower values can reduce power consumption but may impact performance.",
+        "confidence": 0.9,
+        "default_value": "800000",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/shmem_enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/shmem_enabled",
+        "value_semantics": "Choose one of the following options: always, within_size, advise, never, deny, force",
+        "safe_range": [
+            "always",
+            "within_size",
+            "advise",
+            "never",
+            "deny",
+            "force"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "THP",
+            "Memory Management"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm",
+            "transparent_hugepage"
+        ],
+        "notes": "Enables or disables transparent hugepage support for shmem",
+        "confidence": 0.9,
+        "default_value": "always",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages",
+        "value_semantics": "Number of hugepages",
+        "safe_range": "0-",
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The value of nr_hugepages controls the number of hugepages allocated. Setting this value too high can lead to memory waste, while setting it too low can lead to performance issues.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/devices/system/cpu/intel_uncore_frequency/package_00_die_00/max_freq_khz": {
+        "category": "Power",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/intel_uncore_frequency/package_00_die_00/max_freq_khz",
+        "value_semantics": "Maximum frequency in kHz",
+        "safe_range": [
+            0,
+            4800000
+        ],
+        "recommended_value": 4800000,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "frequency",
+            "power"
+        ],
+        "generated_tags": [
+            "tuning",
+            "performance"
+        ],
+        "notes": "This value controls the maximum frequency of the Intel uncore frequency. Setting it too high may cause overheating or instability.",
+        "confidence": 0.9,
+        "default_value": 4800000,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/defrag": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/defrag",
+        "value_semantics": "Choose from: always, defer, defer+madvise, madvise, never",
+        "safe_range": [
+            "always",
+            "defer",
+            "defer+madvise",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "THP",
+            "defragmentation"
+        ],
+        "generated_tags": [
+            "memory_management",
+            "kernel_parameters"
+        ],
+        "notes": "Defrag settings for transparent huge pages. Default may vary based on system configuration.",
+        "confidence": 0.8,
+        "default_value": "madvise",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages",
+        "value_semantics": "Number of hugepages",
+        "safe_range": "0-",
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The value of nr_hugepages controls the number of hugepages allocated. Setting this value too high can lead to memory waste, while setting it too low can lead to performance issues.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled",
+        "value_semantics": "Selector for hugepage size: always, inherit, madvise, never",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "Enabling hugepages can improve performance, but may also increase memory usage",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/devices/system/cpu/cpuidle/current_governor": {
+        "category": "Power",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpuidle/current_governor",
+        "value_semantics": "governor name",
+        "safe_range": [
+            "menu",
+            "powersave",
+            "performance"
+        ],
+        "recommended_value": "powersave",
+        "performance_impact": "medium",
+        "risk": "low",
+        "tags": [
+            "cpu",
+            "power",
+            "governor"
+        ],
+        "generated_tags": [
+            "energy_efficiency",
+            "cpu_management"
+        ],
+        "notes": "The current_governor sysfs entry controls the cpuidle governor, which manages CPU idle states. The recommended value 'powersave' is suitable for most systems, but may impact performance.",
+        "confidence": 0.8,
+        "default_value": "menu",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/hugepages/hugepages-1048576kB/demote_size": {
+        "category": "Memory",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/kernel/mm/hugepages/hugepages-1048576kB/demote_size",
+        "value_semantics": "Size in kB to demote hugepages",
+        "safe_range": "1024-4194304",
+        "recommended_value": "2048kB",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The demote_size parameter controls the size of hugepages to demote. A higher value may improve performance but also increases the risk of memory fragmentation.",
+        "confidence": 0.8,
+        "default_value": "2048kB",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages_mempolicy": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages_mempolicy",
+        "value_semantics": "Number of hugepages allocated for mempolicy",
+        "safe_range": "0-",
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "mempolicy"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "kernel_parameters"
+        ],
+        "notes": "The value of nr_hugepages_mempolicy controls the number of hugepages allocated for mempolicy. A higher value can improve performance but also increases memory usage.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none",
+        "value_semantics": "Maximum number of page table entries that khugepaged should scan",
+        "safe_range": "0-511",
+        "recommended_value": "511",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "khugepaged",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The value of max_ptes_none determines the maximum number of page table entries that khugepaged should scan. A higher value can improve performance but may also increase memory usage.",
+        "confidence": 0.9,
+        "default_value": "511",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages_mempolicy": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/hugepages/hugepages-1048576kB/nr_hugepages_mempolicy",
+        "value_semantics": "Number of hugepages allocated for mempolicy",
+        "safe_range": "0-",
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "mempolicy"
+        ],
+        "generated_tags": [
+            "memory_allocation",
+            "kernel_parameter"
+        ],
+        "notes": "The value of nr_hugepages_mempolicy controls the number of hugepages allocated for mempolicy. A higher value can improve performance but also increases memory usage.",
+        "confidence": 0.8,
+        "default_value": "0",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/scan_sleep_millisecs",
+        "value_semantics": "The time in milliseconds that khugepaged should sleep between scans.",
+        "safe_range": [
+            0,
+            60000
+        ],
+        "recommended_value": 10000,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "khugepaged",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The value of scan_sleep_millisecs controls how often khugepaged scans for pages to collapse. A lower value can improve performance but may increase CPU usage.",
+        "confidence": 0.9,
+        "default_value": 10000,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpufreq/policy{index}/scaling_governor": {
+        "category": "Power",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpufreq/policy{index}/scaling_governor",
+        "value_semantics": "Choose a valid scaling governor (e.g., powersave, performance, ondemand, etc.)",
+        "safe_range": null,
+        "recommended_value": "powersave",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "CPU Frequency Scaling",
+            "Power Management"
+        ],
+        "generated_tags": [
+            "cpufreq",
+            "scaling_governor"
+        ],
+        "notes": "The scaling governor controls the CPU frequency scaling behavior. The recommended value 'powersave' is suitable for most systems, but may not be optimal for all workloads.",
+        "confidence": 0.8,
+        "default_value": "powersave",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpufreq/policy{index}/energy_performance_preference": {
+        "category": "Power",
+        "type": "string",
+        "apply_syntax": "echo '{value}' > /sys/devices/system/cpu/cpufreq/policy{index}/energy_performance_preference",
+        "value_semantics": "Sets the energy performance preference for the CPU policy. Possible values are 'performance', 'normal', 'power', and 'balance_performance'.",
+        "safe_range": [
+            "performance",
+            "normal",
+            "power",
+            "balance_performance"
+        ],
+        "recommended_value": "balance_performance",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "cpu",
+            "power",
+            "performance"
+        ],
+        "generated_tags": [
+            "energy_efficiency",
+            "cpu_frequency"
+        ],
+        "notes": "The energy performance preference affects the CPU frequency and voltage. The 'balance_performance' value provides a balance between performance and power consumption.",
+        "confidence": 0.9,
+        "default_value": "balance_performance",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/devices/system/cpu/cpufreq/policy{index}/scaling_setspeed": {
+        "category": "Power",
+        "type": "string",
+        "apply_syntax": "echo {value} > /sys/devices/system/cpu/cpufreq/policy{index}/scaling_setspeed",
+        "value_semantics": "Sets the CPU frequency scaling set speed",
+        "safe_range": null,
+        "recommended_value": null,
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "CPU Frequency Scaling",
+            "Power Management"
+        ],
+        "generated_tags": [
+            "cpufreq",
+            "scaling_setspeed"
+        ],
+        "notes": "The scaling_setspeed attribute is used to set the CPU frequency scaling set speed. The exact syntax for writing to this attribute is echo {value} > /sys/devices/system/cpu/cpufreq/policy{index}/scaling_setspeed. However, the safe range and recommended value for this attribute are uncertain and may vary depending on the system configuration and vendor drivers.",
+        "confidence": 0.7,
+        "default_value": "<unsupported>",
+        "default_value_source": "unknown",
+        "requires_explicit_set": null
+    },
+    "/sys/kernel/mm/swap/vma_ra_enabled": {
+        "category": "Memory",
+        "type": "string",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/swap/vma_ra_enabled",
+        "value_semantics": "Boolean value indicating whether vma readahead is enabled",
+        "safe_range": [
+            "true",
+            "false"
+        ],
+        "recommended_value": "true",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "memory",
+            "swap",
+            "vma"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "Enabling vma readahead can improve performance by preloading pages into memory",
+        "confidence": 0.9,
+        "default_value": "true",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/run": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/run",
+        "value_semantics": "Enable (1) or disable (0) Kernel Samepage Merging",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "Enabling KSM can reduce memory usage but may increase CPU usage",
+        "confidence": 0.9,
+        "default_value": 0,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_swap": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_swap",
+        "value_semantics": "Maximum number of page table entries to swap",
+        "safe_range": "[1, 1000]",
+        "recommended_value": "128",
+        "performance_impact": "High",
+        "risk": "Medium",
+        "tags": [
+            "khugepaged",
+            "transparent_hugepage",
+            "memory"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The value controls the maximum number of page table entries to swap. Higher values can improve performance but increase memory usage.",
+        "confidence": 0.8,
+        "default_value": "64",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled",
+        "value_semantics": "Selector for hugepage size: always, inherit, madvise, never",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance"
+        ],
+        "notes": "Transparent hugepage support can improve performance by reducing memory fragmentation",
+        "confidence": 0.9,
+        "default_value": "inherit",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/ksm/merge_across_nodes": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/merge_across_nodes",
+        "value_semantics": "Enable (1) or disable (0) merging of pages across nodes",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "optimization",
+            "performance"
+        ],
+        "notes": "Enabling this feature can improve memory efficiency, but may have performance implications",
+        "confidence": 0.9,
+        "default_value": 1,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled",
+        "value_semantics": "Choose from: always, inherit, madvise, never",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "THP",
+            "Memory Optimization"
+        ],
+        "generated_tags": [
+            "Memory Tuning",
+            "Performance Optimization"
+        ],
+        "notes": "Enabling transparent hugepages can improve performance in certain workloads",
+        "confidence": 0.9,
+        "default_value": "inherit",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/ksm/advisor_mode": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo '[none]' > /sys/kernel/mm/ksm/advisor_mode",
+        "value_semantics": "selector with options: [none], scan-time",
+        "safe_range": "[none], scan-time",
+        "recommended_value": "scan-time",
+        "performance_impact": "medium",
+        "risk": "low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The advisor_mode controls the KSM (Kernel Samepage Merging) advisor mode. The recommended value is scan-time for better performance.",
+        "confidence": 0.8,
+        "default_value": "[none]",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/pages_to_scan",
+        "value_semantics": "The number of pages to scan for huge page consolidation",
+        "safe_range": "[1, 1073741824]",
+        "recommended_value": "4096",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "memory",
+            "hugepages",
+            "khugepaged"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The value controls the number of pages to scan for huge page consolidation. Higher values can improve performance but may increase memory usage.",
+        "confidence": 0.9,
+        "default_value": "4096",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/use_zero_pages": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/use_zero_pages",
+        "value_semantics": "Enable (1) or disable (0) the use of zero pages in KSM",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "optimization",
+            "memory_management"
+        ],
+        "notes": "Enabling this option can improve memory efficiency, but may have unintended consequences if not properly tested",
+        "confidence": 0.8,
+        "default_value": 0,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/ksm/smart_scan": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/smart_scan",
+        "value_semantics": "Enable (1) or disable (0) smart scanning for KSM",
+        "safe_range": [
+            0,
+            1
+        ],
+        "recommended_value": 1,
+        "performance_impact": "Medium",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "optimization",
+            "kernel"
+        ],
+        "notes": "Smart scanning is a feature of KSM that helps to improve memory savings",
+        "confidence": 0.9,
+        "default_value": 1,
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled",
+        "value_semantics": "Selector for hugepage allocation policy",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory allocation"
+        ],
+        "generated_tags": [
+            "memory tuning",
+            "performance optimization"
+        ],
+        "notes": "The recommended value is 'always' for optimal performance, but this may vary depending on workload and system configuration.",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/numa/demotion_enabled": {
+        "category": "Memory",
+        "type": "string",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/numa/demotion_enabled",
+        "value_semantics": "boolean",
+        "safe_range": [
+            "true",
+            "false"
+        ],
+        "recommended_value": "false",
+        "performance_impact": "low",
+        "risk": "low",
+        "tags": [
+            "numa",
+            "demotion"
+        ],
+        "generated_tags": [
+            "memory_management",
+            "performance_tuning"
+        ],
+        "notes": "Enables or disables demotion in NUMA systems. Demotion is a process where pages are moved from one node to another to improve memory locality.",
+        "confidence": 0.8,
+        "default_value": "false",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/advisor_max_cpu": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/advisor_max_cpu",
+        "value_semantics": "Maximum CPU percentage for KSM advisor",
+        "safe_range": "[0, 100]",
+        "recommended_value": "70",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "KSM",
+            "Memory Optimization"
+        ],
+        "generated_tags": [
+            "Linux Kernel",
+            "System Tuning"
+        ],
+        "notes": "The advisor_max_cpu parameter controls the maximum CPU percentage for the KSM advisor. A higher value may improve memory savings but could impact system performance.",
+        "confidence": 0.9,
+        "default_value": "70",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/pages_to_scan": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/pages_to_scan",
+        "value_semantics": "The number of pages to scan for identical content.",
+        "safe_range": "1-1000",
+        "recommended_value": "100",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "optimization",
+            "performance"
+        ],
+        "notes": "The value controls the KSM (Kernel Samepage Merging) pages to scan. Higher values may increase memory savings but also increase CPU usage.",
+        "confidence": 0.9,
+        "default_value": "100",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/max_page_sharing": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/max_page_sharing",
+        "value_semantics": "Maximum number of pages to share",
+        "safe_range": "[0, 1000]",
+        "recommended_value": 256,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "page_sharing"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The value controls the maximum number of pages that can be shared between processes. Higher values can improve memory efficiency but may increase the risk of page faults.",
+        "confidence": 0.9,
+        "default_value": 256,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/advisor_target_scan_time": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/advisor_target_scan_time",
+        "value_semantics": "The target scan time in milliseconds for the KSM advisor",
+        "safe_range": [
+            0,
+            1000
+        ],
+        "recommended_value": 200,
+        "performance_impact": "Medium",
+        "risk": "Low",
+        "tags": [
+            "KSM",
+            "Memory Optimization"
+        ],
+        "generated_tags": [
+            "Linux Kernel",
+            "Memory Management"
+        ],
+        "notes": "The advisor_target_scan_time controls the frequency of KSM scans. Higher values may reduce overhead but also reduce the effectiveness of KSM.",
+        "confidence": 0.8,
+        "default_value": 200,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/stable_node_chains_prune_millisecs": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/stable_node_chains_prune_millisecs",
+        "value_semantics": "Time in milliseconds to prune stable node chains",
+        "safe_range": [
+            0,
+            10000
+        ],
+        "recommended_value": 2000,
+        "performance_impact": "Moderate",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The value controls the frequency of pruning stable node chains in KSM (Kernel Samepage Merging).",
+        "confidence": 0.8,
+        "default_value": 2000,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled",
+        "value_semantics": "Selector for hugepage allocation policy",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance"
+        ],
+        "notes": "The recommended value is 'always' for optimal performance, but this may vary depending on workload and system configuration.",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/transparent_hugepage/khugepaged/alloc_sleep_millisecs",
+        "value_semantics": "The value represents the time in milliseconds that khugepaged should sleep between allocations.",
+        "safe_range": "0-60000",
+        "recommended_value": "60000",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "khugepaged",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "The alloc_sleep_millisecs parameter controls the sleep time between allocations for khugepaged. A higher value can lead to better performance but may also increase memory usage.",
+        "confidence": 0.9,
+        "default_value": "60000",
+        "default_value_source": "doc_description",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled",
+        "value_semantics": "Selector for hugepage size, options: always, inherit, madvise, never",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "memory"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance"
+        ],
+        "notes": "Enabling hugepages can improve performance, but may also increase memory usage",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/ksm/advisor_max_pages_to_scan": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/advisor_max_pages_to_scan",
+        "value_semantics": "The maximum number of pages to scan for merging",
+        "safe_range": "0-1000000",
+        "recommended_value": "30000",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "optimization",
+            "performance"
+        ],
+        "notes": "The value controls the maximum number of pages that the kernel will scan for merging. Higher values can improve performance but also increase memory usage.",
+        "confidence": 0.8,
+        "default_value": "30000",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled": {
+        "category": "Memory",
+        "type": "selector",
+        "apply_syntax": "echo \"always\" > /sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled",
+        "value_semantics": "Selector for hugepage size: always, inherit, madvise, never",
+        "safe_range": [
+            "always",
+            "inherit",
+            "madvise",
+            "never"
+        ],
+        "recommended_value": "always",
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "hugepages",
+            "transparent_hugepage"
+        ],
+        "generated_tags": [
+            "memory_tuning",
+            "performance_optimization"
+        ],
+        "notes": "Enabling hugepages can improve performance, but may also increase memory usage",
+        "confidence": 0.8,
+        "default_value": "inherit",
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": true
+    },
+    "/sys/kernel/mm/ksm/sleep_millisecs": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/sleep_millisecs",
+        "value_semantics": "The number of milliseconds to sleep before scanning for pages to merge",
+        "safe_range": [
+            0,
+            1000
+        ],
+        "recommended_value": 20,
+        "performance_impact": "Moderate",
+        "risk": "Low",
+        "tags": [
+            "ksm",
+            "memory"
+        ],
+        "generated_tags": [
+            "kernel",
+            "mm"
+        ],
+        "notes": "The sleep_millisecs parameter controls the interval between scans for pages to merge. A lower value can increase the overhead of KSM, while a higher value can reduce the effectiveness of KSM.",
+        "confidence": 0.8,
+        "default_value": 20,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    },
+    "/sys/kernel/mm/ksm/advisor_min_pages_to_scan": {
+        "category": "Memory",
+        "type": "int",
+        "apply_syntax": "echo {value} > /sys/kernel/mm/ksm/advisor_min_pages_to_scan",
+        "value_semantics": "The minimum number of pages to scan for the kernel samepage merging (KSM) advisor",
+        "safe_range": "[1, 1000000]",
+        "recommended_value": 500,
+        "performance_impact": "High",
+        "risk": "Low",
+        "tags": [
+            "KSM",
+            "Memory Optimization"
+        ],
+        "generated_tags": [
+            "Kernel Tuning",
+            "Memory Management"
+        ],
+        "notes": "The advisor_min_pages_to_scan parameter controls the minimum number of pages that the KSM advisor will scan. A higher value can lead to better memory optimization but may also increase the overhead of the advisor.",
+        "confidence": 0.9,
+        "default_value": 500,
+        "default_value_source": "observed_runtime_sample",
+        "requires_explicit_set": false
+    }
+}

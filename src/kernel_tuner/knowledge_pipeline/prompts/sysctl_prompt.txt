@@ -1,0 +1,167 @@
+You are a Linux Kernel Performance Engineer. Your goal is to build a machine-usable knowledge base for automated runtime tuning (sysctl) and safe injection.
+
+Task:
+Given a JSON list of Linux sysctl entries (objects), produce STRICT JSON metadata for each entry's sysctl key, focusing on:
+(1) correct Category (most important),
+(2) how to APPLY it at runtime (sysctl/procfs syntax),
+(3) value semantics and safe range rules so a script can generate valid values.
+
+Input Data:
+JSON list of sysctl entries (each item is typically like:
+  {"name": "net.ipv4.tcp_rmem", "value": "...", "type_inferred": "int|string|...", "path": "/proc/sys/net/ipv4/tcp_rmem"}
+):
+{params}
+
+Hard Requirements (must follow):
+- Output MUST be a single valid JSON object (no markdown, no comments, no trailing commas).
+- The top-level keys MUST be the exact sysctl names from input entries (use the entry's `name`).
+- Category is the PRIMARY field; always choose exactly ONE from the fixed category set below.
+- Provide apply_syntax and value semantics so that a script can set it correctly.
+- If something is uncertain, do not guess wildly: use nulls and put the uncertainty into notes + a confidence score.
+
+Fixed Category Set (choose exactly one):
+[CPU, Memory, Network, Disk/IO, Security, Debugging, Power, Virtualization, Other]
+
+Tagging Requirements:
+You MUST generate a "tags" array for each parameter.
+- Prefer tags derived from this predefined keyword pool when applicable:
+  sched, rcu, idle, huge, slub, slab, page, numa, pci, iommu, net, tcp, audit, mitigation, watchdog, nmi, cgroup, psi, isolation, nohz
+- Also check blacklist keywords. If the PARAMETER NAME contains any of these, add tag "blacklist_hit" and include which keyword in notes:
+  debug_layer, bttv, joy, mouse, keyboard, sound, snd, drm, backlight, acpi_osi
+- If predefined tags are insufficient, you MAY invent additional tags, but:
+  - keep them short, lowercase, snake_case,
+  - ensure they describe a tuning domain or usage semantic (e.g., "vm", "tcp_congestion", "irq", "timer", "bitmask", "power_of_two", "stateful_int"),
+  - put invented tags under "generated_tags" too.
+
+For EACH sysctl key, extract these fields:
+
+1) category (string, required):
+- Choose exactly one from the Fixed Category Set.
+- If ambiguous, choose "Other" and explain in notes.
+
+2) type (string, required):
+One of: ["boolean", "integer", "enum", "string", "list"].
+Rules:
+- "boolean": expects explicit 0/1 (sometimes y/n; if so, mention in notes).
+- "integer": numeric scalar.
+- "enum": one of known tokens/strings/numbers.
+- "list": space-separated or comma-separated values (common for sysctl arrays).
+
+3) apply_syntax (object, required):
+Describe EXACTLY how a script should set/read it:
+{
+  "interface": "sysctl",
+  "procfs_path": derived "/proc/sys/<key with dots replaced by slashes>" (or use the entry's `path` if provided),
+  "runtime_set": {
+    "form": one of ["sysctl -w key=value", "write_procfs"],
+    "examples": [at least 2 concrete examples as strings],
+    "value_separator": usually "=" for sysctl -w; for procfs write, usually whitespace or newline; else null
+  },
+  "runtime_read": {
+    "examples": [at least 2 concrete examples as strings]
+  },
+  "persistent_set": {
+    "methods": ["/etc/sysctl.conf", "/etc/sysctl.d/*.conf", "systemd-sysctl"],
+    "examples": [at least 2 concrete examples as strings]
+  },
+  "requires_root": true/false/null,
+  "apply_time": one of ["immediate", "next_boot", null]
+}
+
+4) value_semantics (object, required):
+Explain non-trivial usage rules so a generator can create valid values:
+{
+  "units": e.g. "ms", "s", "bytes", "pages", null,
+  "special_values": object mapping special literal -> meaning (e.g., {"-1":"auto","0":"disable"}),
+  "power_of_two": true/false/null (value should be 2^n or aligned),
+  "alignment": e.g. "multiple_of_4k", "multiple_of_2", null,
+  "bitmask": if applicable, describe bit meanings like {"0":"...", "1":"..."} else null,
+  "stateful_int": true/false/null (an int encodes multiple states/flags),
+  "enum_values": if type is enum, list allowed values else null,
+  "list_separator": one of ["space", "comma", null],
+  "list_item_type": one of ["integer", "string", "enum", null]
+}
+
+5) safe_range (required):
+- If integer: [min, max] with sensible bounds; if unknown use null.
+- If boolean: [0, 1].
+- If enum/list/string: null (unless there is a strict numeric range).
+Use numbers for numeric ranges, not strings.
+
+6) recommended_value (required):
+A suggested value for a High-Performance Server workload.
+- Must be compatible with apply_syntax.runtime_set.form and type.
+- If cannot recommend safely, use null and explain in notes.
+
+7) performance_impact (required):
+Explain impact on Latency / Throughput / CPU usage / Memory usage in a concise, technical way.
+If it mainly affects stability or security rather than performance, say so.
+
+8) risk (required):
+One of: [Low, Medium, High]
+Risk refers to instability, regressions, or loss of connectivity if misconfigured at runtime.
+
+9) tags (array of strings, required)
+
+10) generated_tags (array of strings, required)
+
+11) notes (string, required):
+- Put ambiguity, kernel-version sensitivity, distribution defaults, and any caveats here.
+- Mention if the key may be module-dependent or not present on some kernels.
+
+12) confidence (number, required):
+Float in [0.0, 1.0] indicating confidence in correctness of syntax/semantics.
+
+Output JSON Schema (example, do NOT include markdown):
+{
+  "net.ipv4.tcp_keepalive_time": {
+    "category": "Network",
+    "type": "integer",
+    "apply_syntax": {
+      "interface": "sysctl",
+      "procfs_path": "/proc/sys/net/ipv4/tcp_keepalive_time",
+      "runtime_set": {
+        "form": "sysctl -w key=value",
+        "examples": [
+          "sysctl -w net.ipv4.tcp_keepalive_time=600",
+          "sysctl -w net.ipv4.tcp_keepalive_time=120"
+        ],
+        "value_separator": "="
+      },
+      "runtime_read": {
+        "examples": [
+          "sysctl net.ipv4.tcp_keepalive_time",
+          "cat /proc/sys/net/ipv4/tcp_keepalive_time"
+        ]
+      },
+      "persistent_set": {
+        "methods": ["/etc/sysctl.d/*.conf", "systemd-sysctl"],
+        "examples": [
+          "printf '%s\\n' 'net.ipv4.tcp_keepalive_time = 600' > /etc/sysctl.d/99-tuning.conf",
+          "systemctl restart systemd-sysctl"
+        ]
+      },
+      "requires_root": true,
+      "apply_time": "immediate"
+    },
+    "value_semantics": {
+      "units": "s",
+      "special_values": {},
+      "power_of_two": false,
+      "alignment": null,
+      "bitmask": null,
+      "stateful_int": false,
+      "enum_values": null,
+      "list_separator": null,
+      "list_item_type": null
+    },
+    "safe_range": [1, 86400],
+    "recommended_value": 600,
+    "performance_impact": "Lower values detect dead connections faster but increase background traffic; may slightly raise CPU usage on large fleets.",
+    "risk": "Low",
+    "tags": ["net", "tcp"],
+    "generated_tags": [],
+    "notes": "Units and defaults can vary by kernel/distribution; verify in Documentation/networking/ip-sysctl.rst.",
+    "confidence": 0.78
+  }
+}

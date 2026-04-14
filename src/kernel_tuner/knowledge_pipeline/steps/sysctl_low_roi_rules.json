@@ -1,0 +1,30 @@
+{
+    "version": 1,
+    "default_reason": "sysctl_low_roi_or_default_sufficient",
+    "matchers": {
+        "exact": [
+            "fs.nr_open",
+            "kernel.pid_max",
+            "kernel.threads-max",
+            "kernel.randomize_va_space",
+            "kernel.kptr_restrict",
+            "kernel.dmesg_restrict",
+            "kernel.perf_event_paranoid",
+            "kernel.yama.ptrace_scope",
+            "fs.protected_fifos",
+            "fs.protected_hardlinks",
+            "fs.protected_regular",
+            "fs.protected_symlinks",
+            "fs.suid_dumpable"
+        ],
+        "prefix": [
+            "fs.inotify.",
+            "user.max_"
+        ],
+        "contains": [],
+        "regex": []
+    },
+    "reason_overrides": {
+        "fs.nr_open": "sysctl_low_roi_or_default_sufficient"
+    }
+}

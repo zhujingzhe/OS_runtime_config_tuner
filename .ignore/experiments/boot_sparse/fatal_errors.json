@@ -1,0 +1,48 @@
+[
+  {
+    "record_type": "fatal_error",
+    "run_id": "20260309T164845",
+    "trial": 25,
+    "timestamp": "2026-03-09T19:12:44.104110",
+    "params": {
+      "kvm-intel.emulate_invalid_guest_state": 0,
+      "rcupdate.rcu_task_contend_lim": 545,
+      "spec_store_bypass_disable": "off",
+      "rcutree.rcu_fanout_leaf": 256,
+      "spectre_v2": "eibrs,retpoline",
+      "kvm.eager_page_split": "N",
+      "pata_legacy.ht6560a": 2,
+      "pata_legacy.ht6560b": 3,
+      "uhash_entries": 16384,
+      "mtrr_spare_reg_nr": 4,
+      "grcan.rxsize": 9968,
+      "cpuhp.parallel": 0,
+      "kvm-amd.nested": 0,
+      "writecombine": "on",
+      "hpet": "verbose",
+      "preempt": "full"
+    },
+    "param_names": [
+      "kvm-intel.emulate_invalid_guest_state",
+      "rcupdate.rcu_task_contend_lim",
+      "spec_store_bypass_disable",
+      "rcutree.rcu_fanout_leaf",
+      "spectre_v2",
+      "kvm.eager_page_split",
+      "pata_legacy.ht6560a",
+      "pata_legacy.ht6560b",
+      "uhash_entries",
+      "mtrr_spare_reg_nr",
+      "grcan.rxsize",
+      "cpuhp.parallel",
+      "kvm-amd.nested",
+      "writecombine",
+      "hpet",
+      "preempt"
+    ],
+    "cmdline_delta": "kvm-intel.emulate_invalid_guest_state=0 rcupdate.rcu_task_contend_lim=545 spec_store_bypass_disable=off rcutree.rcu_fanout_leaf=256 spectre_v2=eibrs,retpoline kvm.eager_page_split=N pata_legacy.ht6560a=2 pata_legacy.ht6560b=3 uhash_entries=16384 mtrr_spare_reg_nr=4 grcan.rxsize=9968 cpuhp.parallel=0 kvm-amd.nested=0 writecombine=on hpet=verbose preempt=full",
+    "cmdline_delta_bytes": 359,
+    "error": "[Errno None] Unable to connect to port 22 on 192.168.30.192",
+    "action": "sampling_stopped"
+  }
+]

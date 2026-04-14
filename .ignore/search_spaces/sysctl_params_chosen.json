@@ -1,0 +1,7594 @@
+[
+  {
+    "name": "net.core.bpf_jit_enable",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "eBPF",
+        "JIT_Compiler",
+        "Packet_Filtering",
+        "Observability"
+      ],
+      "related_apps": [
+        "Systemd",
+        "Cilium",
+        "BCC",
+        "Tcpdump",
+        "Firewalld"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "CPU_Usage"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.busy_poll",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Latency",
+        "NAPI",
+        "CPU_Usage",
+        "Socket_Polling",
+        "Power_Efficiency"
+      ],
+      "related_apps": [
+        "Online_Gaming",
+        "VoIP",
+        "Redis",
+        "Memcached"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 500,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.busy_read",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Busy_Polling",
+        "Low_Latency",
+        "Socket_Read",
+        "CPU_Overhead"
+      ],
+      "related_apps": [
+        "Realtime_Applications",
+        "Redis",
+        "Online_Gaming",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 500,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.default_qdisc",
+    "current_value": "fq_codel",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Queueing_Discipline",
+        "Buffer_Bloat",
+        "Traffic_Control",
+        "Latency_Management"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Video_Streaming",
+        "Web_Browsing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "String",
+      "options": [
+        "pfifo_fast",
+        "fq_codel",
+        "fq",
+        "cake",
+        "sfq",
+        "codel"
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": "algorithm name"
+    }
+  },
+  {
+    "name": "net.core.dev_weight",
+    "current_value": "64",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SoftIRQ",
+        "Packet_Processing",
+        "CPU_Budget"
+      ],
+      "related_apps": [
+        "High_Throughput_Downloads",
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 16,
+        "max": 512,
+        "step": 16
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.dev_weight_rx_bias",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SoftIRQ",
+        "Packet_Processing",
+        "RPS"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "File_Transfer",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.dev_weight_tx_bias",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SoftIRQ",
+        "TX_Batching",
+        "Packet_Scheduling",
+        "Flow_Control"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "VPN",
+        "File_Transfer",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.flow_limit_table_len",
+    "current_value": "4096",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "RPS",
+        "Flow_Control",
+        "Hash_Table",
+        "Packet_Scheduling"
+      ],
+      "related_apps": [
+        "Torrent_Clients",
+        "Network_Daemons",
+        "High_PPS_Workloads"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1024,
+        "max": 32768,
+        "step": 0
+      },
+      "distribution": "Power_of_2",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.gro_normal_batch",
+    "current_value": "8",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "GRO",
+        "NAPI",
+        "Batching",
+        "Network_Stack"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.high_order_alloc_disable",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Allocation",
+        "SKB",
+        "Fragmentation",
+        "Page_Order"
+      ],
+      "related_apps": [
+        "High_Throughput_Network_Apps",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.max_skb_frags",
+    "current_value": "17",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "GRO",
+        "GSO",
+        "Scatter_Gather",
+        "Packet_Aggregation"
+      ],
+      "related_apps": [
+        "File_Transfer",
+        "Video_Streaming",
+        "VPN_Client"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "CPU_Usage"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 17,
+        "max": 45,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.mem_pcpu_rsv",
+    "current_value": "256",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Reservation",
+        "Per_CPU",
+        "Network_Buffer",
+        "Latency"
+      ],
+      "related_apps": [
+        "High_Traffic_Services",
+        "Network_Daemons"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 128,
+        "max": 2048,
+        "step": 128
+      },
+      "distribution": "Power_of_2"
+    }
+  },
+  {
+    "name": "net.core.netdev_budget",
+    "current_value": "300",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SoftIRQ",
+        "Packet_Processing",
+        "CPU_Starvation"
+      ],
+      "related_apps": [
+        "High_Bandwidth_Downloads",
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 64,
+        "max": 1000,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.netdev_budget_usecs",
+    "current_value": "2000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SoftIRQ",
+        "Network_Polling",
+        "Latency_vs_Throughput",
+        "CPU_Yield"
+      ],
+      "related_apps": [
+        "High_Bandwidth_Downloads",
+        "VoIP",
+        "Online_Gaming",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 500,
+        "max": 10000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.optmem_max",
+    "current_value": "131072",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Socket_Buffer",
+        "Ancillary_Data",
+        "BPF",
+        "Netlink",
+        "Control_Messages"
+      ],
+      "related_apps": [
+        "Wireshark",
+        "Systemd",
+        "NetworkManager",
+        "eBPF_Tools"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 20480,
+        "max": 4194304,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.core.rmem_max",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Socket_Buffer",
+        "Receive_Window",
+        "Throughput",
+        "BDP"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Streaming",
+        "File_Transfer",
+        "Steam"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 65536,
+        "max": 16777216,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.rps_sock_flow_entries",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RFS",
+        "Packet_Steering",
+        "CPU_Locality",
+        "Flow_Control"
+      ],
+      "related_apps": [
+        "High_Throughput_Downloads",
+        "Video_Streaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 32768,
+        "step": 1024
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.skb_defer_max",
+    "current_value": "64",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "NAPI",
+        "SKB_Batching",
+        "CPU_Cache_Locality",
+        "Network_Throughput"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Streaming",
+        "File_Transfer",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "CPU_Usage",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 256,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.somaxconn",
+    "current_value": "4096",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Socket_Backlog",
+        "TCP_Listen_Queue",
+        "Connection_Acceptance"
+      ],
+      "related_apps": [
+        "Nginx",
+        "Redis",
+        "Docker",
+        "Web_Server"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 128,
+        "max": 65535,
+        "step": 1
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.core.txrehash",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Flow_Hashing",
+        "Packet_Scheduling",
+        "TX_Path",
+        "XPS"
+      ],
+      "related_apps": [
+        "Load_Balancers",
+        "VPN_Gateways",
+        "High_Throughput_Apps"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.wmem_default",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Socket_Buffer",
+        "Flow_Control",
+        "Throughput",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Conferencing",
+        "File_Transfer_Tools",
+        "Streaming_Clients"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 65536,
+        "max": 2097152,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.core.wmem_max",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Socket_Buffer",
+        "TCP_Send_Buffer",
+        "Throughput",
+        "Flow_Control"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Video_Streaming",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 65536,
+        "max": 8388608,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.core.xfrm_aevent_etime",
+    "current_value": "10",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPsec",
+        "XFRM",
+        "VPN",
+        "Event_Coalescing"
+      ],
+      "related_apps": [
+        "StrongSwan",
+        "Libreswan",
+        "VPN_Client",
+        "IKE_Daemon"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.core.xfrm_aevent_rseqth",
+    "current_value": "2",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPsec",
+        "XFRM",
+        "VPN",
+        "Event_Threshold"
+      ],
+      "related_apps": [
+        "StrongSwan",
+        "Libreswan",
+        "VPN_Client"
+      ],
+      "performance_impact": [
+        "Power",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.cipso_cache_bucket_size",
+    "current_value": "10",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "CIPSO",
+        "Security_Labeling",
+        "Cache_Management",
+        "Hash_Buckets"
+      ],
+      "related_apps": [
+        "SELinux",
+        "Smack",
+        "MLS_Systems"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5,
+        "max": 128,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.cipso_cache_enable",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "CIPSO",
+        "IPv4",
+        "Security_Labeling",
+        "Cache"
+      ],
+      "related_apps": [
+        "SELinux",
+        "Smack",
+        "MLS_Systems"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "net.ipv4.fib_multipath_hash_fields",
+    "current_value": "7",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ECMP",
+        "Routing",
+        "Hashing",
+        "L3_L4_Balancing"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "Container_Runtime",
+        "Network_Manager"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        7,
+        55
+      ],
+      "distribution": "Uniform",
+      "syntax_hint": "Bitmask: 7 (L3: SrcIP+DstIP+Proto), 55 (L3+L4: Adds SrcPort+DstPort)"
+    }
+  },
+  {
+    "name": "net.ipv4.fib_multipath_hash_policy",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ECMP",
+        "Routing",
+        "Load_Balancing",
+        "Hashing"
+      ],
+      "related_apps": [
+        "Kubernetes",
+        "Network_Gateways",
+        "Container_Networking"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.fib_sync_mem",
+    "current_value": "524288",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "FIB",
+        "Buffer",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "NetworkManager",
+        "VPN_Clients",
+        "Routing_Daemons"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 65536,
+        "max": 4194304,
+        "step": 4096
+      },
+      "distribution": "Power_of_2"
+    }
+  },
+  {
+    "name": "net.ipv4.inet_peer_maxttl",
+    "current_value": "600",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Inet_Peer",
+        "Garbage_Collection",
+        "IP_Cache",
+        "TTL"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "P2P_Clients",
+        "VPN_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 60,
+        "max": 3600,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.inet_peer_minttl",
+    "current_value": "120",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Inet_Peer",
+        "Garbage_Collection",
+        "TTL",
+        "Cache_Management"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "P2P_Clients",
+        "VPN"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 600,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.inet_peer_threshold",
+    "current_value": "65664",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Inet_Peer",
+        "Garbage_Collection",
+        "Network_Cache",
+        "DoS_Protection"
+      ],
+      "related_apps": [
+        "P2P_Clients",
+        "Web_Browsers",
+        "Network_Scanners"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 32768,
+        "max": 262144,
+        "step": 1024
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.ip_early_demux",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IP_Stack",
+        "Routing_Optimization",
+        "CPU_Efficiency",
+        "Socket_Lookup"
+      ],
+      "related_apps": [
+        "High_Throughput_Apps",
+        "Video_Streaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.ip_forward_use_pmtu",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IP_Forwarding",
+        "MTU",
+        "Fragmentation",
+        "Routing"
+      ],
+      "related_apps": [
+        "Docker",
+        "KVM",
+        "VPN_Gateways"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.ip_local_port_range",
+    "current_value": "32768 60999",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Ephemeral_Ports",
+        "Concurrency",
+        "Sockets"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "P2P_Clients",
+        "Load_Testing_Tools",
+        "Docker"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Multi_Int",
+      "range": {
+        "min": 1024,
+        "max": 65535,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": [
+        "min_port_number",
+        "max_port_number"
+      ],
+      "syntax_hint": "Two space-separated integers where int1 < int2"
+    }
+  },
+  {
+    "name": "net.ipv4.ipfrag_high_thresh",
+    "current_value": "4194304",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IP_Fragmentation",
+        "Buffer_Management",
+        "DoS_Protection",
+        "UDP"
+      ],
+      "related_apps": [
+        "NFS",
+        "DNS",
+        "VPN",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1048576,
+        "max": 67108864,
+        "step": 1024
+      },
+      "distribution": "Power_of_2"
+    }
+  },
+  {
+    "name": "net.ipv4.ipfrag_low_thresh",
+    "current_value": "3145728",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "IP_Fragmentation",
+        "Buffer_Management",
+        "UDP",
+        "DoS_Mitigation"
+      ],
+      "related_apps": [
+        "NFS",
+        "VPN",
+        "DNS",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 262144,
+        "max": 8388608,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_abort_on_overflow",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Listen_Backlog",
+        "Connection_Reset",
+        "Flow_Control",
+        "Overload_Handling"
+      ],
+      "related_apps": [
+        "Nginx",
+        "Redis",
+        "Local_Dev_Servers",
+        "High_Concurrency_Services"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_adv_win_scale",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Window",
+        "Flow_Control",
+        "Buffer_Overhead",
+        "Throughput"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Streaming_Services"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": -2,
+        "max": 4,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_app_win",
+    "current_value": "31",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Window",
+        "Flow_Control",
+        "Buffer_Reservation"
+      ],
+      "related_apps": [
+        "File_Transfer",
+        "Streaming",
+        "Bulk_Data"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 31,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_autocorking",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Coalescing",
+        "Latency",
+        "Throughput",
+        "Packet_Overhead"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "SSH",
+        "Streaming",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_backlog_ack_defer",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "ACK",
+        "Backlog",
+        "CPU_Efficiency"
+      ],
+      "related_apps": [
+        "High_Throughput_Apps",
+        "Web_Browsers",
+        "File_Transfers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_base_mss",
+    "current_value": "1024",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "MTU",
+        "PMTUD",
+        "MSS",
+        "Network_Probing"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "Web_Browsers",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 512,
+        "max": 1460,
+        "step": 32
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_comp_sack_delay_ns",
+    "current_value": "1000000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "SACK",
+        "Latency",
+        "CPU_Efficiency"
+      ],
+      "related_apps": [
+        "Web_Browsing",
+        "Video_Streaming",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 5000000,
+        "step": 50000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_comp_sack_nr",
+    "current_value": "44",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "SACK",
+        "Compression",
+        "Network_Efficiency"
+      ],
+      "related_apps": [
+        "File_Transfer",
+        "Web_Browsing",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 255,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_comp_sack_slack_ns",
+    "current_value": "100000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "SACK",
+        "Latency",
+        "CPU_Efficiency",
+        "Network_Stack"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "Online_Gaming",
+        "VoIP",
+        "High_Throughput_Downloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 2000000,
+        "step": 5000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_dsack",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "SACK",
+        "Packet_Loss",
+        "Reordering",
+        "Reliability"
+      ],
+      "related_apps": [
+        "Web_Browsing",
+        "Video_Streaming",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_early_demux",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Receive_Path",
+        "Socket_Lookup",
+        "CPU_Efficiency",
+        "Packet_Processing"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Streaming_Services",
+        "High_Traffic_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_early_retrans",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Recovery",
+        "Tail_Loss_Probe",
+        "Latency",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "VoIP",
+        "SSH",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_ecn",
+    "current_value": "2",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Congestion_Control",
+        "ECN",
+        "Network_Latency"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_fack",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Congestion_Control",
+        "Packet_Loss",
+        "SACK",
+        "Recovery"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Streaming_Services"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_fastopen",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Latency",
+        "Handshake",
+        "TFO",
+        "RFC7413"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Nginx",
+        "Curl",
+        "Microservices"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_fastopen_blackhole_timeout_sec",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Fast_Open",
+        "TFO",
+        "Blackhole_Detection",
+        "Connection_Latency"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Curl",
+        "HTTP_Clients"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 3600,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_fin_timeout",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_State_Machine",
+        "Socket_Reclamation",
+        "FIN_WAIT_2",
+        "Connection_Teardown"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "BitTorrent_Clients",
+        "Nginx",
+        "NodeJS"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 15,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_frto",
+    "current_value": "2",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Recovery",
+        "F-RTO",
+        "Spurious_Retransmission",
+        "Wireless_Optimization",
+        "RFC5682"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Conferencing",
+        "SSH",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_keepalive_intvl",
+    "current_value": "75",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Keepalive",
+        "Connection_Lifecycle",
+        "Timeouts"
+      ],
+      "related_apps": [
+        "SSH",
+        "Databases",
+        "WebSockets",
+        "MQTT"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_keepalive_time",
+    "current_value": "7200",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Keepalive",
+        "Connection_Management",
+        "Timeouts"
+      ],
+      "related_apps": [
+        "SSH",
+        "Database_Clients",
+        "Web_Sockets",
+        "MQTT"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 60,
+        "max": 7200,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_limit_output_bytes",
+    "current_value": "1048576",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Small_Queues",
+        "Bufferbloat",
+        "Flow_Control",
+        "Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Realtime_Streaming",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 4096,
+        "max": 4194304,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_low_latency",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Latency",
+        "Legacy",
+        "Prequeue",
+        "CPU_Overhead"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Realtime_Applications"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_max_orphans",
+    "current_value": "131072",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Sockets",
+        "DoS_Protection",
+        "Memory_Limits",
+        "Connection_Tracking"
+      ],
+      "related_apps": [
+        "BitTorrent",
+        "Web_Server",
+        "Load_Balancer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 16384,
+        "max": 262144,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_max_reordering",
+    "current_value": "300",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Packet_Reordering",
+        "Wireless",
+        "Congestion_Control"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 3,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_max_tw_buckets",
+    "current_value": "131072",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "TIME_WAIT",
+        "Socket_Lifecycle",
+        "DoS_Protection"
+      ],
+      "related_apps": [
+        "Nginx",
+        "Docker",
+        "Web_Server",
+        "Load_Testing_Tools"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 32768,
+        "max": 524288,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_mem",
+    "current_value": "379260 505681 758520",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Buffer",
+        "Memory_Management",
+        "Network_Stack",
+        "TCP_Pages"
+      ],
+      "related_apps": [
+        "High_Throughput_Apps",
+        "Web_Browsers",
+        "Torrent_Clients",
+        "Microservices"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Multi_Int",
+      "options": [],
+      "range": {
+        "min": 131072,
+        "max": 1048576,
+        "step": 1024
+      },
+      "distribution": "Uniform",
+      "structure": [
+        "min_pages",
+        "pressure_pages",
+        "max_pages"
+      ],
+      "syntax_hint": "Three space-separated integers (min pressure max) representing 4KB pages. Ensure min < pressure < max."
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_min_rtt_wlen",
+    "current_value": "300",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Congestion_Control",
+        "RTT",
+        "BBR"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "File_Transfer",
+        "Web_Browsing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 60,
+        "max": 3600,
+        "step": 30
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_min_snd_mss",
+    "current_value": "48",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "MSS",
+        "MTU",
+        "Segmentation",
+        "Network_Overhead"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "Web_Browsers",
+        "File_Transfer",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 48,
+        "max": 536,
+        "step": 8
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_min_tso_segs",
+    "current_value": "2",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "TSO",
+        "Offloading",
+        "Segmentation"
+      ],
+      "related_apps": [
+        "File_Transfer",
+        "Video_Streaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_moderate_rcvbuf",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Tuning",
+        "Auto_Tuning",
+        "Receive_Buffer",
+        "Flow_Control"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Streaming_Services",
+        "Downloads"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_mtu_probe_floor",
+    "current_value": "48",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "MTU",
+        "PMTUD",
+        "Network_Resilience"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "Web_Browsers",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 48,
+        "max": 576,
+        "step": 8
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_mtu_probing",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "MTU",
+        "PLPMTUD",
+        "Blackhole_Detection",
+        "Network_Reliability"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "SSH",
+        "Web_Browsers",
+        "Video_Conferencing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_no_metrics_save",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Metrics",
+        "Route_Cache",
+        "Connection_Init",
+        "RTT_Caching"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "SSH",
+        "Streaming_Client"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_no_ssthresh_metrics_save",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Congestion_Control",
+        "Slow_Start",
+        "Metrics_Cache"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Streaming_Clients"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_notsent_lowat",
+    "current_value": "4294967295",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Write_Queue",
+        "Buffer_Bloat",
+        "Latency",
+        "Socket_Buffer"
+      ],
+      "related_apps": [
+        "Nginx",
+        "Web_Browsers",
+        "Interactive_SSH",
+        "Video_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 16384,
+        "max": 4194304,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_orphan_retries",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_FSM",
+        "Socket_Cleanup",
+        "Resource_Management",
+        "DoS_Protection"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "P2P_Clients",
+        "Local_Web_Servers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 16,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_pacing_ca_ratio",
+    "current_value": "120",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Pacing",
+        "Congestion_Control",
+        "Traffic_Shaping",
+        "BBR"
+      ],
+      "related_apps": [
+        "Video_Streaming",
+        "Large_File_Transfers",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Jitter",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 100,
+        "max": 200,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_pacing_ss_ratio",
+    "current_value": "200",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Pacing",
+        "Slow_Start",
+        "Congestion_Control",
+        "BBR"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Streaming",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 100,
+        "max": 300,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_pingpong_thresh",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Heuristics",
+        "Delayed_ACK",
+        "Interactive_Mode"
+      ],
+      "related_apps": [
+        "SSH",
+        "Database_Transactions",
+        "Realtime_Messaging"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 3,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_plb_cong_thresh",
+    "current_value": "128",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "PLB",
+        "Congestion_Control",
+        "Load_Balancing",
+        "ECN"
+      ],
+      "related_apps": [
+        "RPC_Services",
+        "Distributed_Systems",
+        "Data_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 256,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_plb_enabled",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Load_Balancing",
+        "Congestion_Control",
+        "ECN"
+      ],
+      "related_apps": [
+        "High_Throughput_Transfers",
+        "Cloud_Connectivity"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_plb_idle_rehash_rounds",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "PLB",
+        "Load_Balancing",
+        "Rehash"
+      ],
+      "related_apps": [
+        "Cloud_Services",
+        "VPN",
+        "Long_Lived_Connections"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 32,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_plb_rehash_rounds",
+    "current_value": "12",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "PLB",
+        "Load_Balancing",
+        "ECMP",
+        "Congestion_Control"
+      ],
+      "related_apps": [
+        "Long_Lived_Connections",
+        "Cloud_Connectivity",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 32,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_plb_suspend_rto_sec",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "PLB",
+        "Load_Balancing",
+        "RTO",
+        "Congestion_Control"
+      ],
+      "related_apps": [
+        "Distributed_Systems",
+        "Cloud_Native_Apps",
+        "RPC_Services"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_probe_interval",
+    "current_value": "600",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Timers",
+        "Connection_Health",
+        "Network_Resilience",
+        "Keepalive"
+      ],
+      "related_apps": [
+        "SSH",
+        "VPN",
+        "Database_Clients",
+        "MQTT"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 15,
+        "max": 1200,
+        "step": 15
+      },
+      "distribution": "Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_recovery",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "RACK",
+        "Loss_Recovery",
+        "Wireless"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "Video_Conferencing",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_reordering",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Packet_Reordering",
+        "Wireless",
+        "Congestion_Control"
+      ],
+      "related_apps": [
+        "Web_Browsing",
+        "Video_Streaming",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 3,
+        "max": 30,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_retrans_collapse",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Retransmission",
+        "Packet_Collapse",
+        "Network_Efficiency"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_retries1",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Retransmission",
+        "Routing",
+        "Network_Resilience"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "SSH",
+        "VPN",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_retries2",
+    "current_value": "15",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Retransmission",
+        "Timeout",
+        "Connection_Lifecycle",
+        "Network_Resilience"
+      ],
+      "related_apps": [
+        "SSH",
+        "Web_Browsers",
+        "Database_Clients",
+        "VPN"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 3,
+        "max": 20,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_rmem",
+    "current_value": "4096 131072 6291456",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Buffer",
+        "Receive_Window",
+        "Network_Memory",
+        "Throughput"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Video_Streaming",
+        "Steam"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Multi_Int",
+      "options": null,
+      "range": {
+        "min": 4096,
+        "max": 33554432,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform",
+      "structure": [
+        "min_bytes",
+        "default_bytes",
+        "max_bytes"
+      ],
+      "syntax_hint": "Three space-separated integers where min <= default <= max"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_sack",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "SACK",
+        "Packet_Loss",
+        "Reliability"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfers",
+        "Video_Streaming",
+        "VPN"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_slow_start_after_idle",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Congestion",
+        "Slow_Start",
+        "CWND",
+        "Latency"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "HTTP_Servers",
+        "SSH",
+        "Database_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_syn_linear_timeouts",
+    "current_value": "4",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Handshake",
+        "Retransmission",
+        "SYNACK",
+        "Linear_Backoff"
+      ],
+      "related_apps": [
+        "Web_Server",
+        "P2P_Clients",
+        "Local_Dev_Environment"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_syn_retries",
+    "current_value": "6",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Handshake",
+        "Connection_Timeout",
+        "Network_Reliability"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "SSH_Client",
+        "HTTP_Clients"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 2,
+        "max": 7,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_synack_retries",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Handshake",
+        "Connection_Timeout",
+        "SYN_Flood",
+        "Reliability"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "SSH",
+        "VPN_Client",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 7,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_thin_linear_timeouts",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Latency",
+        "Retransmission",
+        "Thin_Streams",
+        "Interactive_Traffic"
+      ],
+      "related_apps": [
+        "SSH",
+        "Online_Gaming",
+        "VoIP",
+        "Interactive_Terminals"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_timestamps",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "RFC1323",
+        "Header_Overhead",
+        "RTT_Measurement",
+        "PAWS"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "VoIP",
+        "Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_tso_win_divisor",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "TSO",
+        "Congestion_Window",
+        "Burst_Control",
+        "Segmentation_Offload"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Video_Streaming",
+        "File_Transfer",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Jitter",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 16,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_tw_reuse",
+    "current_value": "2",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Connection_Management",
+        "TIME_WAIT",
+        "Ephemeral_Ports",
+        "Socket_Reuse"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Docker",
+        "Local_Development_Servers",
+        "Load_Testing_Tools"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_window_scaling",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "RFC1323",
+        "Window_Scaling",
+        "Throughput",
+        "High_BDP"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer",
+        "Video_Streaming",
+        "Downloads"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.tcp_wmem",
+    "current_value": "4096 16384 4194304",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_Buffer",
+        "Throughput",
+        "Memory_Management",
+        "Flow_Control"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "File_Transfer_Agents",
+        "Video_Streaming",
+        "Steam"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Multi_Int",
+      "options": null,
+      "range": {
+        "min": 4096,
+        "max": 16777216,
+        "step": 4096
+      },
+      "distribution": "Power_of_2",
+      "structure": [
+        "min_bytes",
+        "default_bytes",
+        "max_bytes"
+      ],
+      "syntax_hint": "Three space-separated integers (min default max)"
+    }
+  },
+  {
+    "name": "net.ipv4.udp_early_demux",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "UDP",
+        "Packet_Processing",
+        "Demultiplexing",
+        "CPU_Efficiency"
+      ],
+      "related_apps": [
+        "Video_Conferencing",
+        "Online_Gaming",
+        "Web_Browsers_QUIC",
+        "Streaming"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "net.ipv4.udp_mem",
+    "current_value": "758520 1011362 1517040",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "UDP",
+        "Buffer_Management",
+        "Network_Memory",
+        "QUIC"
+      ],
+      "related_apps": [
+        "Video_Conferencing",
+        "BitTorrent",
+        "Gaming",
+        "WebRTC"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Multi_Int",
+      "options": [],
+      "range": {
+        "min": 131072,
+        "max": 3145728,
+        "step": 4096
+      },
+      "distribution": "Log_Uniform",
+      "structure": [
+        "min_pages",
+        "pressure_pages",
+        "max_pages"
+      ],
+      "syntax_hint": "Three space-separated integers (pages) where min < pressure < max"
+    }
+  },
+  {
+    "name": "net.ipv4.udp_rmem_min",
+    "current_value": "4096",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "UDP",
+        "Socket_Memory",
+        "Receive_Buffer",
+        "Networking"
+      ],
+      "related_apps": [
+        "Video_Conferencing",
+        "Online_Gaming",
+        "QUIC_Browsers",
+        "DNS"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 4096,
+        "max": 65536,
+        "step": 4096
+      },
+      "distribution": "Power_of_2"
+    }
+  },
+  {
+    "name": "net.ipv4.udp_wmem_min",
+    "current_value": "4096",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "UDP",
+        "Socket_Buffer",
+        "Memory_Management",
+        "Networking"
+      ],
+      "related_apps": [
+        "VoIP",
+        "WebRTC",
+        "Online_Gaming",
+        "QUIC",
+        "DNS"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 4096,
+        "max": 65536,
+        "step": 4096
+      },
+      "distribution": "Power_of_2"
+    }
+  },
+  {
+    "name": "net.ipv4.xfrm4_gc_thresh",
+    "current_value": "32768",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPsec",
+        "XFRM",
+        "VPN",
+        "Garbage_Collection",
+        "Memory_Threshold"
+      ],
+      "related_apps": [
+        "StrongSwan",
+        "Libreswan",
+        "VPN_Client",
+        "WireGuard"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 4096,
+        "max": 262144,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.conf.all.igmpv3_unsolicited_report_interval",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IGMP",
+        "Multicast",
+        "IPv4",
+        "Protocol_Timer"
+      ],
+      "related_apps": [
+        "Avahi",
+        "Chromecast",
+        "IPTV",
+        "VLC",
+        "Zoom"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 100,
+        "max": 5000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.conf.default.igmpv2_unsolicited_report_interval",
+    "current_value": "10000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IGMP",
+        "Multicast",
+        "Timers",
+        "IPv4"
+      ],
+      "related_apps": [
+        "Avahi",
+        "IPTV",
+        "Video_Conferencing",
+        "Service_Discovery"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1000,
+        "max": 20000,
+        "step": 1000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.conf.lo.disable_policy",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPsec",
+        "Loopback",
+        "XFRM",
+        "Localhost"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "IPC_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.conf.lo.disable_xfrm",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPsec",
+        "XFRM",
+        "Loopback",
+        "Overhead_Reduction"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "VPN_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.conf.wlo1.igmpv3_unsolicited_report_interval",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IGMP",
+        "Multicast",
+        "Wireless",
+        "IPv4"
+      ],
+      "related_apps": [
+        "IPTV",
+        "Chromecast",
+        "Service_Discovery",
+        "mDNS"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 100,
+        "max": 5000,
+        "step": 100
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.anycast_delay",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Anycast",
+        "IPv4"
+      ],
+      "related_apps": [
+        "Router_Software",
+        "Load_Balancers"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.base_reachable_time",
+    "current_value": "30",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "L2_Cache",
+        "Network_Overhead"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Microservices"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.base_reachable_time_ms",
+    "current_value": "30000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Cache_Timeout",
+        "L2_Networking"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5000,
+        "max": 60000,
+        "step": 1000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.delay_first_probe_time",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "IPv4",
+        "NUD_STALE",
+        "Network_Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "SSH",
+        "VPN_Client"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 30,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.gc_interval",
+    "current_value": "30",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Garbage_Collection",
+        "IPv4"
+      ],
+      "related_apps": [
+        "P2P_Clients",
+        "Network_Scanners",
+        "Container_Runtimes"
+      ],
+      "performance_impact": [
+        "Power",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5,
+        "max": 120,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.gc_stale_time",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Garbage_Collection",
+        "IPv4"
+      ],
+      "related_apps": [
+        "Network_Daemons",
+        "Container_Runtimes",
+        "VoIP_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 30,
+        "max": 300,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.gc_thresh2",
+    "current_value": "512",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Garbage_Collection",
+        "L2_Networking"
+      ],
+      "related_apps": [
+        "Docker",
+        "Kubernetes",
+        "VirtualBox",
+        "High_Traffic_LAN"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 256,
+        "max": 8192,
+        "step": 256
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.gc_thresh3",
+    "current_value": "1024",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Garbage_Collection",
+        "IPv4"
+      ],
+      "related_apps": [
+        "Docker",
+        "Kubernetes",
+        "P2P_Clients",
+        "High_Concurrency_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 512,
+        "max": 16384,
+        "step": 128
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.interval_probe_time_ms",
+    "current_value": "5000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Network_Latency",
+        "L3_Cache"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Realtime_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 500,
+        "max": 10000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.mcast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Multicast",
+        "IPv4",
+        "Network_Reliability"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "VoIP",
+        "SSH",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.proxy_delay",
+    "current_value": "80",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Proxy_ARP",
+        "Neighbor_Table",
+        "Latency"
+      ],
+      "related_apps": [
+        "Container_Runtimes",
+        "Software_Routers",
+        "Bridges"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.proxy_qlen",
+    "current_value": "64",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Proxy_ARP",
+        "Queue_Length"
+      ],
+      "related_apps": [
+        "Docker",
+        "KVM",
+        "Virtualization_Bridge",
+        "Container_Runtimes"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 32,
+        "max": 512,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.retrans_time",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Latency",
+        "Network_Stack"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Web_Browsers",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 50,
+        "max": 500,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.retrans_time_ms",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Retransmission",
+        "Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Real_Time_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 250,
+        "max": 2000,
+        "step": 50
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.ucast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Network_Reliability",
+        "IPv4"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "SSH",
+        "VoIP",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.unres_qlen",
+    "current_value": "101",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Packet_Queue",
+        "Connection_Setup"
+      ],
+      "related_apps": [
+        "Web_Browser",
+        "P2P_Clients",
+        "Microservices"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 10,
+        "max": 500,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.default.unres_qlen_bytes",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Buffer_Management",
+        "Queue_Length"
+      ],
+      "related_apps": [
+        "Network_Scanners",
+        "P2P_Clients",
+        "Container_Runtimes"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 12288,
+        "max": 4194304,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.base_reachable_time",
+    "current_value": "30",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "L2_Cache",
+        "Network_Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Realtime_Streaming",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Jitter",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.base_reachable_time_ms",
+    "current_value": "30000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "L2_Cache",
+        "Network_Overhead"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 2000,
+        "max": 60000,
+        "step": 1000
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.delay_first_probe_time",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Network_Latency",
+        "IPv4"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "SSH",
+        "Real_Time_Communication"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 30,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.interval_probe_time_ms",
+    "current_value": "5000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Latency",
+        "Power_Efficiency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "SSH",
+        "Realtime_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 500,
+        "max": 10000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.mcast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Multicast",
+        "Network_Reliability"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Real_Time_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.proxy_delay",
+    "current_value": "80",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Proxy_ARP",
+        "Neighbor_Table",
+        "Latency"
+      ],
+      "related_apps": [
+        "Router_Software",
+        "Container_Bridges",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.proxy_qlen",
+    "current_value": "64",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Proxy_ARP",
+        "Queue_Length"
+      ],
+      "related_apps": [
+        "Docker",
+        "KVM",
+        "VPN_Gateways",
+        "Software_Bridges"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 32,
+        "max": 512,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.retrans_time",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Latency",
+        "Network_Convergence"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Realtime_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 50,
+        "max": 2000,
+        "step": 10
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.retrans_time_ms",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Network_Latency",
+        "Retransmission",
+        "Interface_Specific"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Realtime_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 200,
+        "max": 2000,
+        "step": 50
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.ucast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Network_Reliability",
+        "IPv4"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.unres_qlen",
+    "current_value": "101",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Queue_Length",
+        "Packet_Drops"
+      ],
+      "related_apps": [
+        "Network_Scanners",
+        "P2P_Clients",
+        "VoIP"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 10,
+        "max": 500,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.enp58s0.unres_qlen_bytes",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Queue_Management",
+        "Buffer_Size"
+      ],
+      "related_apps": [
+        "P2P_Clients",
+        "Microservices",
+        "Network_Scanners"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 65536,
+        "max": 16777216,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.base_reachable_time",
+    "current_value": "30",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Loopback",
+        "Localhost"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "IPC_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.base_reachable_time_ms",
+    "current_value": "30000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Loopback",
+        "Cache_Timeout"
+      ],
+      "related_apps": [
+        "Localhost_Services",
+        "Databases",
+        "IPC"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1000,
+        "max": 120000,
+        "step": 1000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.gc_stale_time",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Loopback",
+        "Garbage_Collection",
+        "Localhost"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "IPC_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 30,
+        "max": 300,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.interval_probe_time_ms",
+    "current_value": "5000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Loopback",
+        "Network_Stack"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "IPC_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 500,
+        "max": 10000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.proxy_delay",
+    "current_value": "80",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Proxy_ARP",
+        "Loopback",
+        "Neighbor_Table"
+      ],
+      "related_apps": [
+        "Localhost_Services",
+        "Internal_Messaging"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.proxy_qlen",
+    "current_value": "64",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Loopback",
+        "Proxy_ARP",
+        "Queue_Length"
+      ],
+      "related_apps": [
+        "Network_Simulators",
+        "Container_Runtimes",
+        "Local_Development"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 32,
+        "max": 4096,
+        "step": 1
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.retrans_time",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Loopback",
+        "Neighbor_Discovery",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Redis",
+        "IPC_Workloads"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 10,
+        "max": 1000,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.retrans_time_ms",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Loopback",
+        "Retransmission",
+        "Localhost"
+      ],
+      "related_apps": [
+        "Local_Services",
+        "Databases",
+        "IPC_Sockets"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 100,
+        "max": 5000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.ucast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Loopback",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "Localhost_Services",
+        "Databases",
+        "IPC_Sockets"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.unres_qlen",
+    "current_value": "101",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Loopback",
+        "Queue_Length",
+        "Localhost"
+      ],
+      "related_apps": [
+        "Local_Databases",
+        "Microservices",
+        "Docker_Dev"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.lo.unres_qlen_bytes",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Loopback",
+        "Queue_Management",
+        "Localhost",
+        "Neighbor_Table"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "Redis",
+        "Local_Microservices",
+        "Docker"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 4096,
+        "max": 4194304,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.anycast_delay",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Wireless",
+        "Jitter"
+      ],
+      "related_apps": [
+        "Network_Stack"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.base_reachable_time",
+    "current_value": "30",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Power_Efficiency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Streaming",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Power",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 120,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.base_reachable_time_ms",
+    "current_value": "30000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Latency",
+        "Power_Efficiency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Video_Conferencing",
+        "Real_Time_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 5000,
+        "max": 120000,
+        "step": 1000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.delay_first_probe_time",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Latency",
+        "NUD_State"
+      ],
+      "related_apps": [
+        "VoIP",
+        "SSH",
+        "Online_Gaming",
+        "Real_Time_Streaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 30,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.gc_stale_time",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Garbage_Collection"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Real_Time_Communication"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 30,
+        "max": 300,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.interval_probe_time_ms",
+    "current_value": "5000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Roaming",
+        "Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Video_Conferencing",
+        "Online_Gaming",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 200,
+        "max": 10000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.mcast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Network_Reliability"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Video_Conferencing",
+        "Online_Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.proxy_delay",
+    "current_value": "80",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Proxy_ARP",
+        "Neighbor_Table",
+        "Wireless",
+        "Latency"
+      ],
+      "related_apps": [
+        "Docker",
+        "KVM",
+        "Virtualization_Bridge",
+        "VPN_Client"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.retrans_time",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Latency",
+        "Network_Convergence"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Video_Conferencing",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 50,
+        "max": 2000,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.retrans_time_ms",
+    "current_value": "1000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Latency",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Video_Conferencing",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 250,
+        "max": 2000,
+        "step": 50
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.ucast_solicit",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Discovery",
+        "Wireless",
+        "Network_Latency"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Online_Gaming",
+        "Web_Browsers",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.unres_qlen",
+    "current_value": "101",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Queue_Length",
+        "Wireless"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Web_Browsers",
+        "Streaming_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 500,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.neigh.wlo1.unres_qlen_bytes",
+    "current_value": "212992",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "ARP",
+        "Neighbor_Table",
+        "Wireless",
+        "Queue_Management",
+        "Buffer_Bloat"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "VoIP",
+        "Online_Gaming",
+        "VPN_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 4096,
+        "max": 1048576,
+        "step": 1024
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.route.gc_elasticity",
+    "current_value": "8",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "Garbage_Collection",
+        "Hash_Table",
+        "Cache_Management"
+      ],
+      "related_apps": [
+        "VPN_Services",
+        "Container_Networking",
+        "P2P_Clients"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 32,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.route.gc_interval",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "Garbage_Collection",
+        "IPv4",
+        "Cache_Cleanup"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "Network_Manager",
+        "Container_Networking"
+      ],
+      "performance_impact": [
+        "Power",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.route.gc_min_interval",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "Garbage_Collection",
+        "IPv4",
+        "FIB"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "Docker",
+        "Network_Manager"
+      ],
+      "performance_impact": [
+        "Latency",
+        "CPU_Usage"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 5000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.route.gc_min_interval_ms",
+    "current_value": "500",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "Garbage_Collection",
+        "IPv4",
+        "CPU_Efficiency"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "P2P_Software",
+        "Container_Runtime"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 100,
+        "max": 5000,
+        "step": 100
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.route.gc_timeout",
+    "current_value": "300",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing",
+        "Garbage_Collection",
+        "IPv4",
+        "Cache_Cleanup"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "Web_Browser",
+        "P2P_Software"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 60,
+        "max": 600,
+        "step": 10
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.route.max_size",
+    "current_value": "2147483647",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Routing_Table",
+        "IPv4",
+        "Cache_Size",
+        "DoS_Mitigation"
+      ],
+      "related_apps": [
+        "VPN_Client",
+        "Docker",
+        "Kubernetes_Node"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 65536,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "net.ipv4.route.min_adv_mss",
+    "current_value": "256",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP_MSS",
+        "Routing",
+        "MTU",
+        "Path_MTU_Discovery"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "Web_Browsers",
+        "SSH"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 256,
+        "max": 1460,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "net.ipv4.route.mtu_expires",
+    "current_value": "600",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "PMTU",
+        "Routing",
+        "MTU_Discovery",
+        "TCP_IP"
+      ],
+      "related_apps": [
+        "VPN_Clients",
+        "Video_Conferencing",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 60,
+        "max": 3600,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.mptcp.add_addr_timeout",
+    "current_value": "120",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "MPTCP",
+        "Multipath_TCP",
+        "Timeout",
+        "Handover",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "VoIP",
+        "Video_Streaming",
+        "VPN",
+        "Mobile_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 300,
+        "step": 5
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.mptcp.scheduler",
+    "current_value": "default",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "MPTCP",
+        "Multipath",
+        "Scheduler",
+        "Redundancy",
+        "Network_Flow"
+      ],
+      "related_apps": [
+        "Mobile_Clients",
+        "Video_Streaming",
+        "VPN",
+        "High_Availability"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "String",
+      "options": [
+        "default",
+        "roundrobin",
+        "redundant"
+      ],
+      "syntax_hint": "scheduler_name"
+    }
+  },
+  {
+    "name": "net.mptcp.stale_loss_cnt",
+    "current_value": "4",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "MPTCP",
+        "Multipath",
+        "Failover",
+        "Subflow_Management",
+        "Retransmission"
+      ],
+      "related_apps": [
+        "mptcpd",
+        "Mobile_Clients",
+        "Streaming_Services",
+        "High_Availability_Apps"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "net.unix.max_dgram_qlen",
+    "current_value": "512",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Networking",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "IPC",
+        "Unix_Domain_Sockets",
+        "Datagram_Queue",
+        "Buffer_Management"
+      ],
+      "related_apps": [
+        "Systemd",
+        "Journald",
+        "Syslog",
+        "Docker"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 64,
+        "max": 16384,
+        "step": 1
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.compact_unevictable_allowed",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Compaction",
+        "Unevictable_LRU",
+        "Defragmentation",
+        "Page_Migration"
+      ],
+      "related_apps": [
+        "Database",
+        "Virtualization",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.compaction_proactiveness",
+    "current_value": "20",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Compaction",
+        "HugePages",
+        "Fragmentation",
+        "THP",
+        "Kcompactd"
+      ],
+      "related_apps": [
+        "KVM",
+        "QEMU",
+        "PostgreSQL",
+        "JVM",
+        "Gaming"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.dirty_background_ratio",
+    "current_value": "10",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Writeback",
+        "Disk_IO",
+        "Dirty_Pages",
+        "Cache_Management"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "Video_Editors",
+        "Compilers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 50,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.dirty_bytes",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Writeback",
+        "Disk_IO",
+        "Page_Cache",
+        "Dirty_Pages"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "Video_Editors",
+        "File_Transfer"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 67108864,
+        "max": 1073741824,
+        "step": 1048576
+      },
+      "distribution": "Log_Uniform"
+    }
+  },
+  {
+    "name": "vm.dirty_expire_centisecs",
+    "current_value": "3000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Writeback",
+        "Disk_IO",
+        "Cache_Management",
+        "Power_Efficiency"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "IDE",
+        "Laptop_Battery_Optimizers"
+      ],
+      "performance_impact": [
+        "Power",
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 500,
+        "max": 6000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.dirty_ratio",
+    "current_value": "20",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Writeback",
+        "Disk_IO",
+        "Page_Cache",
+        "Dirty_Pages"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "Video_Editors",
+        "Compilers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 5,
+        "max": 60,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.dirty_writeback_centisecs",
+    "current_value": "500",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Disk_IO",
+        "Writeback",
+        "Power_Efficiency",
+        "Dirty_Pages",
+        "Flusher_Threads"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "Laptop_Battery_Tools",
+        "File_Server"
+      ],
+      "performance_impact": [
+        "Power",
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 100,
+        "max": 6000,
+        "step": 100
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.dirtytime_expire_seconds",
+    "current_value": "43200",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Writeback",
+        "Inode_Metadata",
+        "Power_Efficiency",
+        "Lazytime",
+        "Disk_IO"
+      ],
+      "related_apps": [
+        "Laptop_Mode_Tools",
+        "File_Server",
+        "Database"
+      ],
+      "performance_impact": [
+        "Power",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 60,
+        "max": 86400,
+        "step": 60
+      },
+      "distribution": "Log_Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.extfrag_threshold",
+    "current_value": "500",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Compaction",
+        "Fragmentation_Index",
+        "Kcompactd",
+        "High_Order_Allocation"
+      ],
+      "related_apps": [
+        "KVM",
+        "QEMU",
+        "Database_Servers",
+        "Video_Processing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.laptop_mode",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Power_Management",
+        "Disk_Writeback",
+        "IO_Batching",
+        "Battery_Life"
+      ],
+      "related_apps": [
+        "TLP",
+        "Laptop_Mode_Tools",
+        "Background_Daemons"
+      ],
+      "performance_impact": [
+        "Power",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 25,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.lowmem_reserve_ratio",
+    "current_value": "256 256 32 0 0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Zones",
+        "DMA_Reserve",
+        "OOM_Protection",
+        "Page_Allocator"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "KVM",
+        "Compilers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "256 256 32 0 0",
+        "512 512 64 0 0",
+        "128 128 32 0 0"
+      ],
+      "syntax_hint": "Space-separated integers representing protection ratios for [DMA, DMA32, Normal, HighMem, Movable]"
+    }
+  },
+  {
+    "name": "vm.max_map_count",
+    "current_value": "65530",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "VMA",
+        "mmap",
+        "Memory_Addressing",
+        "Virtual_Memory_Areas"
+      ],
+      "related_apps": [
+        "Elasticsearch",
+        "Steam",
+        "Docker",
+        "Java_JVM",
+        "MongoDB"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 65530,
+        "max": 524288,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.min_free_kbytes",
+    "current_value": "67584",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Reclaim",
+        "Watermarks",
+        "Atomic_Allocations",
+        "Latency"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "Redis",
+        "Real_Time_Audio",
+        "Desktop_Environment"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 16384,
+        "max": 524288,
+        "step": 1024
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.min_slab_ratio",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Slab_Allocator",
+        "Memory_Reclaim",
+        "NUMA",
+        "VFS_Cache"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "Fileservers",
+        "Build_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 50,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.min_unmapped_ratio",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Slab_Reclaim",
+        "Memory_Pressure",
+        "Zone_Reclaim"
+      ],
+      "related_apps": [
+        "Database",
+        "File_Server",
+        "Cache_Heavy_Workloads"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 30,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "structure": [],
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.numa_stat",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Statistics",
+        "Memory_Accounting",
+        "Overhead"
+      ],
+      "related_apps": [
+        "Monitoring_Tools",
+        "Databases",
+        "HPC_Workloads"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "name": "vm.numa_zonelist_order",
+    "current_value": "Node",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Memory_Allocation",
+        "Locality",
+        "Zone_Order"
+      ],
+      "related_apps": [
+        "Database",
+        "Virtualization",
+        "Scientific_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "Node",
+        "Zone",
+        "Default"
+      ],
+      "range": null,
+      "distribution": null,
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.overcommit_ratio",
+    "current_value": "50",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Allocation",
+        "Overcommit",
+        "OOM_Control",
+        "Virtual_Memory"
+      ],
+      "related_apps": [
+        "Redis",
+        "PostgreSQL",
+        "JVM",
+        "Elasticsearch"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Stability"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.page-cluster",
+    "current_value": "3",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Swap",
+        "Readahead",
+        "Paging",
+        "IO_Optimization"
+      ],
+      "related_apps": [
+        "Web_Browsers",
+        "Compilers",
+        "Memory_Intensive_Apps"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 5,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.page_lock_unfairness",
+    "current_value": "5",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Locking",
+        "Page_Cache",
+        "Contention",
+        "Fairness"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "MySQL",
+        "Compilers",
+        "High_IO_Workloads"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.percpu_pagelist_high_fraction",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Allocator",
+        "PCP",
+        "Lock_Contention",
+        "Page_Allocation"
+      ],
+      "related_apps": [
+        "Compilers",
+        "Database",
+        "High_Throughput_Services"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.stat_interval",
+    "current_value": "1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Power_Management",
+        "VM_Statistics",
+        "CPU_Wakeups",
+        "Overhead"
+      ],
+      "related_apps": [
+        "PowerTOP",
+        "Monitoring_Tools",
+        "Battery_Optimizers"
+      ],
+      "performance_impact": [
+        "Power",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 1,
+        "max": 60,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.swappiness",
+    "current_value": "60",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Swappiness",
+        "Memory_Management",
+        "Page_Cache",
+        "Swap"
+      ],
+      "related_apps": [
+        "Desktop_Environment",
+        "Web_Browser",
+        "Database",
+        "JVM"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.vfs_cache_pressure",
+    "current_value": "100",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "VFS",
+        "Inode_Cache",
+        "Dentry_Cache",
+        "Memory_Reclaim",
+        "Filesystem_Metadata"
+      ],
+      "related_apps": [
+        "Git",
+        "Compilers",
+        "Databases",
+        "File_Indexers",
+        "Web_Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 10,
+        "max": 500,
+        "step": 5
+      },
+      "distribution": "Uniform",
+      "structure": null,
+      "syntax_hint": null
+    }
+  },
+  {
+    "name": "vm.watermark_boost_factor",
+    "current_value": "15000",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Compaction",
+        "Fragmentation",
+        "Kswapd",
+        "Latency"
+      ],
+      "related_apps": [
+        "Gaming",
+        "Virtualization",
+        "Databases"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 0,
+        "max": 30000,
+        "step": 1000
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.watermark_scale_factor",
+    "current_value": "10",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "kswapd",
+        "Direct_Reclaim",
+        "Memory_Watermark",
+        "Latency",
+        "Basis_Points"
+      ],
+      "related_apps": [
+        "Gaming",
+        "Compilers",
+        "Video_Editors",
+        "Browsers"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "range": {
+        "min": 10,
+        "max": 500,
+        "step": 10
+      },
+      "distribution": "Uniform"
+    }
+  },
+  {
+    "name": "vm.zone_reclaim_mode",
+    "current_value": "0",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtual_Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Memory_Locality",
+        "Page_Reclaim",
+        "Latency"
+      ],
+      "related_apps": [
+        "PostgreSQL",
+        "Virtualization",
+        "File_Server"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ]
+    }
+  }
+]

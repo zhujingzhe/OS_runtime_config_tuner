@@ -1,0 +1,591 @@
+{
+    "acpi": {
+        "type": "categorical",
+        "choices": [
+            "force",
+            "on",
+            "off",
+            "strict",
+            "noirq",
+            "rsdt",
+            "copy_dsdt"
+        ]
+    },
+    "acpi_apic_instance": {
+        "type": "int"
+    },
+    "acpi_backlight": {
+        "type": "categorical",
+        "choices": [
+            "vendor",
+            "video",
+            "native",
+            "none"
+        ]
+    },
+    "acpi.debug_level": {
+        "type": "int"
+    },
+    "acpi_enforce_resources": {
+        "type": "categorical",
+        "choices": [
+            "strict",
+            "lax",
+            "no"
+        ]
+    },
+    "acpi_sci": {
+        "type": "categorical",
+        "choices": [
+            "level",
+            "edge",
+            "high",
+            "low"
+        ]
+    },
+    "agp": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "try_unsupported"
+        ]
+    },
+    "apic": {
+        "type": "categorical",
+        "choices": [
+            "quiet",
+            "verbose",
+            "debug"
+        ]
+    },
+    "apic_extnmi": {
+        "type": "categorical",
+        "choices": [
+            "bsp",
+            "all",
+            "none"
+        ]
+    },
+    "show_lapic": {
+        "type": "categorical",
+        "choices": [
+            "1",
+            "2",
+            "...",
+            "all"
+        ]
+    },
+    "atkbd.set": {
+        "type": "int"
+    },
+    "atkbd.softraw": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "audit": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "audit_backlog_limit": {
+        "type": "int",
+        "min": 0
+    },
+    "bau": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "boot_delay": {
+        "type": "int"
+    },
+    "ca_keys": {
+        "type": "categorical",
+        "choices": [
+            "id:<keyid>",
+            "builtin"
+        ]
+    },
+    "cca": {
+        "type": "int",
+        "min": 0,
+        "max": 7
+    },
+    "cgroup_no_v1": {
+        "type": "categorical",
+        "choices": [
+            "controller",
+            "all",
+            "named"
+        ]
+    },
+    "cgroup.memory": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "clock": {
+        "type": "categorical",
+        "choices": [
+            "pit",
+            "tsc",
+            "cyclone",
+            "pmtmr"
+        ]
+    },
+    "clocksource.arm_arch_timer.evtstrm": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "cmo_free_hint": {
+        "type": "categorical",
+        "choices": [
+            "yes",
+            "no"
+        ]
+    },
+    "console": {
+        "type": "categorical",
+        "choices": [
+            "io",
+            "mmio",
+            "mmio16",
+            "mmio32"
+        ]
+    },
+    "cpufreq_driver": {
+        "type": "categorical",
+        "choices": [
+            "none",
+            "STRING"
+        ]
+    },
+    "cs89x0_media": {
+        "type": "categorical",
+        "choices": [
+            "rj45",
+            "aui",
+            "bnc"
+        ]
+    },
+    "debug_locks_verbose": {
+        "type": "int"
+    },
+    "dfltcc": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off",
+            "def_only",
+            "inf_only",
+            "always"
+        ]
+    },
+    "disable_cpu_apicid": {
+        "type": "int"
+    },
+    "reg_file_data_sampling": {
+        "type": "int"
+    },
+    "dt_cpu_ftrs": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "known"
+        ]
+    },
+    "earlycon": {
+        "type": "categorical",
+        "choices": [
+            "io",
+            "mmio",
+            "mmio32",
+            "mmio32be"
+        ]
+    },
+    "edac_report": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off",
+            "force"
+        ]
+    },
+    "fb_tunnels": {
+        "type": "categorical",
+        "choices": [
+            "initns",
+            "none"
+        ]
+    },
+    "fw_devlink": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "permissive",
+            "on",
+            "rpm"
+        ]
+    },
+    "hpet": {
+        "type": "categorical",
+        "choices": [
+            "enable",
+            "disable",
+            "force",
+            "verbose"
+        ]
+    },
+    "hugepages": {
+        "type": "int"
+    },
+    "hugetlb_free_vmemmap": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "ide-generic.probe-mask": {
+        "type": "int"
+    },
+    "idxd.sva": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "idxd.tc_override": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "ieee754": {
+        "type": "categorical",
+        "choices": [
+            "strict",
+            "legacy",
+            "2008",
+            "relaxed"
+        ]
+    },
+    "ima_appraise": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "enforce",
+            "fix",
+            "log"
+        ]
+    },
+    "ima_hash": {
+        "type": "categorical",
+        "choices": [
+            "md5",
+            "sha1",
+            "rmd160",
+            "sha256",
+            "sha384",
+            "sha512",
+            "..."
+        ]
+    },
+    "ima_template": {
+        "type": "categorical",
+        "choices": [
+            "ima",
+            "ima-ng",
+            "ima-sig"
+        ]
+    },
+    "ima_template_fmt": {
+        "type": "categorical",
+        "choices": [
+            "field1",
+            "...",
+            "fieldN"
+        ]
+    },
+    "initramfs_async": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "intel_idle.max_cstate": {
+        "type": "int",
+        "min": 0,
+        "max": 9
+    },
+    "iommu.forcedac": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "iommu.strict": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "iommu.passthrough": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "irqchip.gicv2_force_probe": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "lockdown": {
+        "type": "categorical",
+        "choices": [
+            "integrity",
+            "confidentiality"
+        ]
+    },
+    "memtest": {
+        "type": "int"
+    },
+    "mitigations": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "auto",
+            "auto,nosmt"
+        ]
+    },
+    "nps_mtm_hs_ctr": {
+        "type": "int"
+    },
+    "page_reporting.page_reporting_order": {
+        "type": "int"
+    },
+    "parport_init_mode": {
+        "type": "categorical",
+        "choices": [
+            "spp",
+            "ps2",
+            "epp",
+            "ecp",
+            "ecpepp"
+        ]
+    },
+    "pata_legacy.all": {
+        "type": "int"
+    },
+    "pata_legacy.autospeed": {
+        "type": "int"
+    },
+    "pata_legacy.ht6560a": {
+        "type": "int"
+    },
+    "pata_legacy.ht6560b": {
+        "type": "int"
+    },
+    "pata_legacy.iordy_mask": {
+        "type": "int"
+    },
+    "pata_legacy.opti82c46x": {
+        "type": "int"
+    },
+    "pata_legacy.opti82c611a": {
+        "type": "int"
+    },
+    "pata_legacy.pio_mask": {
+        "type": "int"
+    },
+    "pata_legacy.probe_all": {
+        "type": "int"
+    },
+    "pata_legacy.probe_mask": {
+        "type": "int"
+    },
+    "pata_legacy.qdi": {
+        "type": "int"
+    },
+    "pata_legacy.winbond": {
+        "type": "int"
+    },
+    "pata_platform.pio_mask": {
+        "type": "int"
+    },
+    "pdcchassis": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "plip": {
+        "type": "categorical",
+        "choices": [
+            "parport<nr>",
+            "timid",
+            "0"
+        ]
+    },
+    "pnpbios": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off",
+            "curr",
+            "res",
+            "no-curr",
+            "no-res"
+        ]
+    },
+    "printk.always_kmsg_dump": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "printk.console_no_auto_verbose": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "printk.time": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "proc_mem.force_override": {
+        "type": "categorical",
+        "choices": [
+            "always",
+            "ptrace",
+            "never"
+        ]
+    },
+    "prot_virt": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "psi": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "randomize_kstack_offset": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "resume": {
+        "type": "categorical",
+        "choices": [
+            "/dev/<dev>",
+            "PARTUUID=<uuid>",
+            "<int>:<int>",
+            "<hex>"
+        ]
+    },
+    "sched_thermal_decay_shift": {
+        "type": "int"
+    },
+    "skew_tick": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "selinux": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "apparmor": {
+        "type": "categorical",
+        "choices": [
+            "0",
+            "1"
+        ]
+    },
+    "smsc-ircc2.ircc_transceiver": {
+        "type": "int"
+    },
+    "strict_sas_size": {
+        "type": "categorical",
+        "choices": [
+            "on",
+            "off"
+        ]
+    },
+    "svm": {
+        "type": "categorical",
+        "choices": [
+            "y",
+            "n",
+            "1",
+            "0"
+        ]
+    },
+    "swiotlb": {
+        "type": "categorical",
+        "choices": [
+            "<int>",
+            "force",
+            "noforce"
+        ]
+    },
+    "topology": {
+        "type": "categorical",
+        "choices": [
+            "off",
+            "on"
+        ]
+    },
+    "transparent_hugepage": {
+        "type": "categorical",
+        "choices": [
+            "always",
+            "madvise",
+            "never"
+        ]
+    },
+    "user_debug": {
+        "type": "int"
+    }
+}

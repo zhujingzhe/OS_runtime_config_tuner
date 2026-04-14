@@ -1,0 +1,14 @@
+{
+    "mitigations": {
+        "type": "categorical",
+        "category": "Security",
+        "description_summary": "Control optional mitigations for CPU vulnerabilities with curated, arch-independent options.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "off",
+            "auto",
+            "auto,nosmt"
+        ]
+    }
+}

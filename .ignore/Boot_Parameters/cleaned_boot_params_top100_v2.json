@@ -1,0 +1,881 @@
+{
+    "acpi": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Advanced Configuration and Power Interface settings.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "force",
+            "on",
+            "off",
+            "strict",
+            "noirq",
+            "rsdt",
+            "copy_dsdt"
+        ]
+    },
+    "acpi_apic_instance": {
+        "type": "int",
+        "category": "Hardware",
+        "description_summary": "Select APIC table instance to use.",
+        "min": 0,
+        "max": 2,
+        "choices": []
+    },
+    "acpi_backlight": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Select ACPI backlight control method.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "vendor",
+            "video",
+            "native",
+            "none"
+        ]
+    },
+    "acpi_force_32bit_fadt_addr": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Force FADT to use 32-bit addresses.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpica_no_return_repair": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Disable AML predefined validation mechanism.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi.debug_layer": {
+        "type": "int",
+        "category": "Debugging",
+        "description_summary": "Set ACPI debug layer.",
+        "min": 0,
+        "max": 4294967295,
+        "choices": []
+    },
+    "acpi.debug_level": {
+        "type": "int",
+        "category": "Debugging",
+        "description_summary": "Set ACPI debug level.",
+        "min": 0,
+        "max": 4294967295,
+        "choices": []
+    },
+    "acpi_enforce_resources": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Check for resource conflicts between native drivers and ACPI.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "strict",
+            "lax",
+            "no"
+        ]
+    },
+    "acpi_force_table_verification": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable table checksum verification during early stage.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_irq_balance": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "ACPI will balance active IRQs in APIC mode.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_irq_nobalance": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "ACPI will not move active IRQs in PIC mode.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_irq_isa": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Mark listed IRQs used by ISA if irq_balance is enabled.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_irq_pci": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Clear listed IRQs for use by PCI if irq_balance is enabled.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_mask_gpe": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Prevent uncontrolled GPE floodings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_no_auto_serialize": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Disable auto-serialization of AML methods.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_no_memhotplug": {
+        "type": "bool",
+        "category": "Memory",
+        "description_summary": "Disable memory hotplug.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_no_static_ssdt": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Disable installation of static SSDTs at early boot time.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_no_watchdog": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Ignore the ACPI-based watchdog interface.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_rsdp": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Pass the RSDP address to the kernel.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_os_name": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Tell ACPI BIOS the name of the OS.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_rev_override": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Override the _REV object to return ACPI specification revision 5 instead of 2.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_osi": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Modify list of supported OS interface strings for ACPI.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_pm_good": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Force kernel to assume pmtimer latches its value and returns good values.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_sci": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Set ACPI System Control Interrupt trigger mode.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "level",
+            "edge",
+            "high",
+            "low"
+        ]
+    },
+    "acpi_skip_timer_override": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Ignore IRQ0/pin2 Interrupt Override for broken nForce2 BIOS.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "acpi_sleep": {
+        "type": "categorical",
+        "category": "Power",
+        "description_summary": "Configure ACPI sleep options.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "s3_bios",
+            "s3_mode",
+            "s3_beep",
+            "s4_nohwsig",
+            "old_ordering",
+            "nonvs",
+            "sci_force_enable",
+            "nobl"
+        ]
+    },
+    "acpi_use_timer_override": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Use timer override for certain Nvidia NF5 boards.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "add_efi_memmap": {
+        "type": "bool",
+        "category": "Memory",
+        "description_summary": "Include EFI memory map in kernel's map of available physical RAM.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "agp": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Configure AGP support.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "off",
+            "try_unsupported"
+        ]
+    },
+    "ALSA": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable ALSA sound support.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "alignment": {
+        "type": "int",
+        "category": "Other",
+        "description_summary": "Specify userspace alignment fault handler behavior.",
+        "min": 0,
+        "max": 7,
+        "choices": []
+    },
+    "align_va_addr": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Align virtual addresses for performance improvement on AMD F15h machines.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "32",
+            "64",
+            "on",
+            "off"
+        ]
+    },
+    "alloc_snapshot": {
+        "type": "bool",
+        "category": "Debugging",
+        "description_summary": "Allocate ftrace snapshot buffer on boot up.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "allow_mismatched_32bit_el0": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Allow execution of 32-bit applications on systems with mixed CPU support.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "amd_iommu": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Pass parameters to the AMD IOMMU driver.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "fullflush",
+            "off",
+            "force_isolation",
+            "force_enable"
+        ]
+    },
+    "amd_iommu_dump": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable AMD IOMMU driver option to dump the ACPI table.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "amd_iommu_intr": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Specify AMD IOMMU interrupt remapping mode.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "legacy",
+            "vapic"
+        ]
+    },
+    "amijoy.map": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Map of devices attached to Amiga joystick ports.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "analog.map": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Specify type or capabilities of an analog joystick connected to gameports.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "apc": {
+        "type": "categorical",
+        "category": "Power",
+        "description_summary": "Configure power management functions for SPARCstation.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "noidle"
+        ]
+    },
+    "apic": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Advanced Programmable Interrupt Controller verbosity and driver selection.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "quiet",
+            "verbose",
+            "debug",
+            "driver_name"
+        ]
+    },
+    "apic_extnmi": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "External NMI delivery setting for APIC.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "bsp",
+            "all",
+            "none"
+        ]
+    },
+    "autoconf": {
+        "type": "string",
+        "category": "Network",
+        "description_summary": "IPv6 autoconfiguration settings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "show_lapic": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Limit the number of local APICs being dumped.",
+        "min": 1,
+        "max": null,
+        "choices": [
+            "all"
+        ]
+    },
+    "apm": {
+        "type": "string",
+        "category": "Power",
+        "description_summary": "Advanced Power Management settings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "arcrimi": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Configuration for ARCnet RIM I cards.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "arm64.nobti": {
+        "type": "bool",
+        "category": "Security",
+        "description_summary": "Disable Branch Target Identification support.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "arm64.nopauth": {
+        "type": "bool",
+        "category": "Security",
+        "description_summary": "Disable Pointer Authentication support.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "arm64.nomte": {
+        "type": "bool",
+        "category": "Security",
+        "description_summary": "Disable Memory Tagging Extension support.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "ataflop": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "ATA floppy driver settings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atarimouse": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Configuration for Atari Mouse.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atkbd.extra": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable extra LEDs and keys on certain keyboards.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atkbd.reset": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Reset keyboard during initialization.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atkbd.set": {
+        "type": "int",
+        "category": "Hardware",
+        "description_summary": "Select keyboard code set.",
+        "min": 2,
+        "max": 3,
+        "choices": []
+    },
+    "atkbd.scroll": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable scroll wheel on certain keyboards.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atkbd.softraw": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Choose between synthetic and real raw mode.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "atkbd.softrepeat": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Use software keyboard repeat.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "audit": {
+        "type": "categorical",
+        "category": "Security",
+        "description_summary": "Enable or disable the audit subsystem.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "0",
+            "1",
+            "off",
+            "on"
+        ]
+    },
+    "audit_backlog_limit": {
+        "type": "int",
+        "category": "Security",
+        "description_summary": "Set the audit queue size limit.",
+        "min": 0,
+        "max": 1048576,
+        "choices": []
+    },
+    "bau": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable or disable the BAU on SGI UV.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "baycom_epp": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "BayCom EPP AX.25 Modem configuration with format <io>,<mode>.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "baycom_par": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "BayCom Parallel Port AX.25 Modem configuration with format <io>,<mode>.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "baycom_ser_fdx": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "BayCom Serial Port AX.25 Modem (Full Duplex Mode) configuration with format <io>,<irq>,<mode>[,<baud>].",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "baycom_ser_hdx": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "BayCom Serial Port AX.25 Modem (Half Duplex Mode) configuration with format <io>,<irq>,<mode>.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "blkdevparts": {
+        "type": "string",
+        "category": "Filesystem",
+        "description_summary": "Manual partition parsing of block devices for embedded systems.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "boot_delay": {
+        "type": "int",
+        "category": "Debugging",
+        "description_summary": "Milliseconds to delay each printk during boot, with a maximum effective delay of 10000 ms.",
+        "min": 0,
+        "max": 10000,
+        "choices": []
+    },
+    "bert_disable": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Disable BERT OS support on buggy BIOSes.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bgrt_disable": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Disable BGRT to avoid flickering OEM logo.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bttv.card": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Configuration for bttv (bt848 + bt878 based grabber cards).",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bttv.radio": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Kernel arguments for bttv radio configuration.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bttv.pll": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Configuration for bttv PLL settings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bttv.tuner": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Configuration for bttv tuner settings.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "bulk_remove": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Disable the use of the pSeries firmware feature for flushing multiple HPTE entries.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "off"
+        ]
+    },
+    "c101": {
+        "type": "string",
+        "category": "Network",
+        "description_summary": "Configuration for Moxa C101 synchronous serial card.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cachesize": {
+        "type": "int",
+        "category": "Hardware",
+        "description_summary": "Override level 2 CPU cache size detection.",
+        "min": 0,
+        "max": 1048576,
+        "choices": []
+    },
+    "carrier_timeout": {
+        "type": "int",
+        "category": "Network",
+        "description_summary": "Time in seconds to wait for a network carrier, default is 120 seconds.",
+        "min": 0,
+        "max": 3600,
+        "choices": []
+    },
+    "ca_keys": {
+        "type": "string",
+        "category": "Security",
+        "description_summary": "Identify specific key(s) on the system trusted keyring for certificate trust validation.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cca": {
+        "type": "int",
+        "category": "Hardware",
+        "description_summary": "Override the kernel pages' cache coherency algorithm with values from 0 to 7.",
+        "min": 0,
+        "max": 7,
+        "choices": []
+    },
+    "ccw_timeout_log": {
+        "type": "bool",
+        "category": "Debugging",
+        "description_summary": "Enable logging for CCW timeout on S390 architecture.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cgroup_disable": {
+        "type": "string",
+        "category": "Other",
+        "description_summary": "Disable a particular cgroup controller or optional feature.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cgroup_no_v1": {
+        "type": "categorical",
+        "category": "Virtualization",
+        "description_summary": "Disable cgroup controllers and named hierarchies in v1.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "controller",
+            "all",
+            "named"
+        ]
+    },
+    "cgroup.memory": {
+        "type": "string",
+        "category": "Memory",
+        "description_summary": "Pass options to the cgroup memory controller.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cio_ignore": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Ignore specific common I/O devices on S390.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "clk_ignore_unused": {
+        "type": "bool",
+        "category": "Debugging",
+        "description_summary": "Prevent automatic gating of unused clocks.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "clock": {
+        "type": "categorical",
+        "category": "Hardware",
+        "description_summary": "Override gettimeofday clocksource.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "pit",
+            "tsc",
+            "cyclone",
+            "pmtmr"
+        ]
+    },
+    "clocksource": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Override the default clocksource.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "clocksource.arm_arch_timer.evtstrm": {
+        "type": "bool",
+        "category": "Hardware",
+        "description_summary": "Enable/disable ARM architected timer eventstream.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "clocksource.verify_n_cpus": {
+        "type": "int",
+        "category": "Hardware",
+        "description_summary": "Limit number of CPUs checked for unstable clocksources.",
+        "min": -1,
+        "max": 1024,
+        "choices": []
+    },
+    "clocksource-wdtest.holdoff": {
+        "type": "int",
+        "category": "Debugging",
+        "description_summary": "Set holdoff time for clocksource watchdog test.",
+        "min": 0,
+        "max": 3600,
+        "choices": []
+    },
+    "clearcpuid": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Disable specific CPUID features.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cma": {
+        "type": "string",
+        "category": "Memory",
+        "description_summary": "Set size and placement of contiguous memory allocations.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cma_pernuma": {
+        "type": "string",
+        "category": "Memory",
+        "description_summary": "Set size of per-numa memory area for contiguous allocations.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "cmo_free_hint": {
+        "type": "categorical",
+        "category": "Memory",
+        "description_summary": "Specify if pages are marked inactive when freed.",
+        "min": null,
+        "max": null,
+        "choices": [
+            "yes",
+            "no"
+        ]
+    },
+    "coherent_pool": {
+        "type": "string",
+        "category": "Memory",
+        "description_summary": "Set size of memory pool for coherent DMA allocations.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "com20020": {
+        "type": "string",
+        "category": "Network",
+        "description_summary": "Configure ARCnet COM20020 chipset.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "com90io": {
+        "type": "string",
+        "category": "Network",
+        "description_summary": "Configure ARCnet COM90xx chipset (IO-mapped buffers).",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "com90xx": {
+        "type": "string",
+        "category": "Network",
+        "description_summary": "Configure ARCnet COM90xx chipset (memory-mapped buffers).",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "condev": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Specify console device on S390.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "conmode": {
+        "type": "string",
+        "category": "Other",
+        "description_summary": "Specify console mode.",
+        "min": null,
+        "max": null,
+        "choices": []
+    },
+    "console": {
+        "type": "string",
+        "category": "Hardware",
+        "description_summary": "Specify output console device and options.",
+        "min": null,
+        "max": null,
+        "choices": []
+    }
+}

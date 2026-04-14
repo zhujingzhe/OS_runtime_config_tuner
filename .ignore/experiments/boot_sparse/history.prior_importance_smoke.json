@@ -1,0 +1,248 @@
+[
+  {
+    "record_type": "trial",
+    "run_id": "20260310T213611",
+    "timestamp": "2026-03-10T21:36:11.555558",
+    "trial": 1,
+    "status": "sampled",
+    "params": {
+      "kvm-intel.emulate_invalid_guest_state": 0,
+      "nfs.max_session_cb_slots": 32,
+      "nf_conntrack.acct": true,
+      "rcupdate.rcu_normal": null,
+      "grcan.enable1": true,
+      "grcan.enable0": true,
+      "intel_iommu": "sm_on",
+      "ipcmni_extend": null
+    },
+    "cmdline_delta": "kvm-intel.emulate_invalid_guest_state=0 nfs.max_session_cb_slots=32 nf_conntrack.acct=True rcupdate.rcu_normal grcan.enable1=True grcan.enable0=True intel_iommu=sm_on ipcmni_extend",
+    "cmdline_delta_bytes": 180,
+    "cmdline_budget": 256,
+    "metrics": null,
+    "metrics_confidence": null,
+    "overall_confidence": 0.0,
+    "selected_metrics": null,
+    "recommend_file": "/home/zjz/runtime_config/data/LLM_process_paramter/llama-3.3-70b/recommend/boot_recommendation_space.json",
+    "recommend_param_mix": 0.35,
+    "recommend_value_mix": 0.7,
+    "importance_file": "/home/zjz/runtime_config/data/experiments/boot_sparse/importance_report.json",
+    "importance_param_mix": 0.25,
+    "importance_value_mix": 0.3,
+    "sampling_trace": {
+      "kvm-intel.emulate_invalid_guest_state": {
+        "name": "kvm-intel.emulate_invalid_guest_state",
+        "sampled_value": 0,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral"
+        ],
+        "value_source": "search_space_random",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "nfs.max_session_cb_slots": {
+        "name": "nfs.max_session_cb_slots",
+        "sampled_value": 32,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer",
+          "importance_positive"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": true
+      },
+      "nf_conntrack.acct": {
+        "name": "nf_conntrack.acct",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "rcupdate.rcu_normal": {
+        "name": "rcupdate.rcu_normal",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "grcan.enable1": {
+        "name": "grcan.enable1",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer",
+          "importance_bad_penalty"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": true
+      },
+      "grcan.enable0": {
+        "name": "grcan.enable0",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_and_importance_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "intel_iommu": {
+        "name": "intel_iommu",
+        "sampled_value": "sm_on",
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral"
+        ],
+        "value_source": "search_space_random",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "ipcmni_extend": {
+        "name": "ipcmni_extend",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      }
+    },
+    "error": null
+  },
+  {
+    "record_type": "trial",
+    "run_id": "20260310T213611",
+    "timestamp": "2026-03-10T21:36:11.567980",
+    "trial": 2,
+    "status": "sampled",
+    "params": {
+      "rcupdate.rcu_exp_cpu_stall_timeout": 100,
+      "workqueue.power_efficient": true,
+      "xen.event_loop_timeout": 305,
+      "transparent_hugepage": "never",
+      "acpi_enforce_resources": "lax",
+      "grcan.enable0": true,
+      "gart_fix_e820": "off",
+      "topology": "off"
+    },
+    "cmdline_delta": "rcupdate.rcu_exp_cpu_stall_timeout=100 workqueue.power_efficient=True xen.event_loop_timeout=305 transparent_hugepage=never acpi_enforce_resources=lax grcan.enable0=True gart_fix_e820=off topology=off",
+    "cmdline_delta_bytes": 200,
+    "cmdline_budget": 256,
+    "metrics": null,
+    "metrics_confidence": null,
+    "overall_confidence": 0.0,
+    "selected_metrics": null,
+    "recommend_file": "/home/zjz/runtime_config/data/LLM_process_paramter/llama-3.3-70b/recommend/boot_recommendation_space.json",
+    "recommend_param_mix": 0.35,
+    "recommend_value_mix": 0.7,
+    "importance_file": "/home/zjz/runtime_config/data/experiments/boot_sparse/importance_report.json",
+    "importance_param_mix": 0.25,
+    "importance_value_mix": 0.3,
+    "sampling_trace": {
+      "rcupdate.rcu_exp_cpu_stall_timeout": {
+        "name": "rcupdate.rcu_exp_cpu_stall_timeout",
+        "sampled_value": 100,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "workqueue.power_efficient": {
+        "name": "workqueue.power_efficient",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "xen.event_loop_timeout": {
+        "name": "xen.event_loop_timeout",
+        "sampled_value": 305,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral"
+        ],
+        "value_source": "search_space_random",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "transparent_hugepage": {
+        "name": "transparent_hugepage",
+        "sampled_value": "never",
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "search_space_random",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "acpi_enforce_resources": {
+        "name": "acpi_enforce_resources",
+        "sampled_value": "lax",
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "grcan.enable0": {
+        "name": "grcan.enable0",
+        "sampled_value": true,
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "recommend_and_importance_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      },
+      "gart_fix_e820": {
+        "name": "gart_fix_e820",
+        "sampled_value": "off",
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_neutral",
+          "importance_positive",
+          "importance_bad_penalty"
+        ],
+        "value_source": "recommend_prior",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": true
+      },
+      "topology": {
+        "name": "topology",
+        "sampled_value": "off",
+        "selection_sources": [
+          "history_balance",
+          "llm_recommend_prefer"
+        ],
+        "value_source": "search_space_random",
+        "recommend_param_prior_applied": true,
+        "importance_param_prior_applied": false
+      }
+    },
+    "error": null
+  }
+]

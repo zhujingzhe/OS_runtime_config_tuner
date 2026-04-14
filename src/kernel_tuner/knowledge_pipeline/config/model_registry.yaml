@@ -1,0 +1,8 @@
+models:
+  # 本地/服务器部署模型 (vLLM)
+  llama-3.3-70b:
+    type: "local_server"
+    base_url: "http://180.163.192.105:8000/v1"
+    api_key: "EMPTY"
+    
+  # 在线 API 模型 (示例)

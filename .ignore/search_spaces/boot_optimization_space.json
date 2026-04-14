@@ -1,0 +1,6959 @@
+[
+  {
+    "name": "align_va_addr=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "VMA",
+        "AMD_F15h",
+        "32-bit",
+        "64-bit"
+      ],
+      "related_apps": [
+        "CPU-intensive_benchmarks",
+        "Microbenchmarks"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "32",
+        "64",
+        "on",
+        "off"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "amd_iommu=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "IOMMU",
+        "Device_Isolation",
+        "DMA-API"
+      ],
+      "related_apps": [
+        "Virtualization",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "fullflush",
+        "off",
+        "force_isolation",
+        "force_enable",
+        "pgtbl_v1",
+        "pgtbl_v2",
+        "irtcachedis"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "pgtbl_v1"
+    }
+  },
+  {
+    "name": "amd_pstate=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "amd_pstate",
+        "CPPC",
+        "performance_scaling"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Gaming",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "disable",
+        "passive",
+        "active",
+        "guided"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "disable"
+    }
+  },
+  {
+    "name": "arm64.nobti",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Branch_Target_Identification",
+        "Security",
+        "ARM64"
+      ],
+      "related_apps": [
+        "Security_Sensitive_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "arm64.nomops",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Copy",
+        "Memory_Set",
+        "ARM64"
+      ],
+      "related_apps": [
+        "Embedded_Systems",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "clock=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "gettimeofday",
+        "clocksource",
+        "PIT",
+        "tsc",
+        "pmtmr"
+      ],
+      "related_apps": [
+        "Time_Sensitive_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "pit",
+        "tsc",
+        "cyclone",
+        "pmtmr"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "pit"
+    }
+  },
+  {
+    "name": "clocksource=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "clocksource",
+        "jiffies",
+        "hpet",
+        "tsc",
+        "acpi_pm"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "jiffies",
+        "acpi_pm",
+        "imx_timer1",
+        "OSTS",
+        "netx_timer",
+        "mpu_timer2",
+        "pxa_timer",
+        "timer3",
+        "32k_counter",
+        "timer0_1",
+        "pit",
+        "hpet",
+        "tsc",
+        "scx200_hrt",
+        "cyclone",
+        "MIPS",
+        "cr16",
+        "tod",
+        "SuperH",
+        "tick"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "jiffies"
+    }
+  },
+  {
+    "name": "arm64.nomte",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Tagging",
+        "ARM64",
+        "Security"
+      ],
+      "related_apps": [
+        "Security_Sensitive_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "arm64.nosme",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Scalable_Matrix_Extension",
+        "ARM",
+        "Processor_Features"
+      ],
+      "related_apps": [
+        "Machine_Learning",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "arm64.nosve",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Scalable_Vector_Extensions",
+        "ARM",
+        "Processor_Features"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Multimedia_Processing"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "audit_backlog_limit=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Audit",
+        "Queue_Size",
+        "Security_Audit"
+      ],
+      "related_apps": [
+        "Security_Audit_Tools",
+        "Compliance_Scanners"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer >= 0",
+      "default_value": "64"
+    }
+  },
+  {
+    "name": "accept_memory=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Management",
+        "Boot_Performance",
+        "Runtime_Overhead"
+      ],
+      "related_apps": [
+        "Debugging_Tools",
+        "High_Performance_Workloads"
+      ],
+      "performance_impact": [
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "eager",
+        "lazy"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "lazy"
+    }
+  },
+  {
+    "name": "cma=nn[MG]@[start[MG][-end[MG]]]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Contiguous_Memory",
+        "DMA",
+        "Kernel_Memory_Management"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": null,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "format: <size>[MG]@[start[MG][-end[MG]]], where size is the amount of memory in megabytes, and start/end are optional physical address ranges.",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "cma_pernuma=nn[MG]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "CMA",
+        "Memory_Allocation"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Servers",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "units: MB, format: nn[MG] where nn is a non-negative integer",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "cmo_free_hint=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "CMO",
+        "Memory_Pressure",
+        "Hypervisor"
+      ],
+      "related_apps": [
+        "Virtualization_Environments",
+        "Cloud_Infrastructure"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "yes",
+        "no"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "yes"
+    }
+  },
+  {
+    "name": "coherent_pool=nn[KMG]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "DMA",
+        "Memory_Pool",
+        "Atomic_Allocations"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1048576,
+        "step": 256
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "bytes",
+      "default_value": "256K"
+    }
+  },
+  {
+    "name": "dfltcc=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "s390",
+        "zlib",
+        "compression",
+        "decompression"
+      ],
+      "related_apps": [
+        "Data_Compression_Tools",
+        "File_Archivers"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off",
+        "def_only",
+        "inf_only",
+        "always"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "dhash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Storage_FS",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "dentry_cache",
+        "hash_buckets",
+        "filesystem"
+      ],
+      "related_apps": [
+        "File_Server",
+        "Database_Server",
+        "Web_Server"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 1,
+        "max": 1048576,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "number of hash buckets for dentry cache",
+      "default_value": "default value is determined by the kernel"
+    }
+  },
+  {
+    "name": "default_hugepagesz=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HugeTLB",
+        "Memory_Management",
+        "shmget",
+        "mmap"
+      ],
+      "related_apps": [
+        "Databases",
+        "High_Performance_Computing",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 4096,
+        "max": 1048576
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "format: size[KMG], where size is a power of 2 in bytes (e.g., 4096, 8192, 16384, ...)",
+      "default_value": "architecture's default huge page size"
+    }
+  },
+  {
+    "name": "cpuhp.parallel=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SMP",
+        "CPU_Bringup",
+        "Parallel_Processing"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Virtualization_Environments"
+      ],
+      "performance_impact": [
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "enabled if CONFIG_HOTPLUG_PARALLEL=y"
+    }
+  },
+  {
+    "name": "cpuidle.off=1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cpuidle",
+        "power_management",
+        "CPU_idle_states"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "cpuidle.off=0"
+    }
+  },
+  {
+    "name": "cpuidle.governor=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "CPU_IDLE",
+        "Governor",
+        "Power_Management"
+      ],
+      "related_apps": [
+        "Web_Servers",
+        "Database_Servers",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "menu",
+        "ladder",
+        "stop",
+        "default"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "default"
+    }
+  },
+  {
+    "name": "cpufreq.off=1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cpufreq",
+        "CPU_Scaling",
+        "Power_Management"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "cpufreq.off=0"
+    }
+  },
+  {
+    "name": "cpufreq.default_governor=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cpufreq",
+        "governor",
+        "CPU_Scaling"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Gaming",
+        "Server_Applications"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "ondemand",
+        "performance",
+        "powersave",
+        "conservative",
+        "schedutil"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "ondemand"
+    }
+  },
+  {
+    "name": "disable_mtrr_trim",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "MTRR",
+        "Memory_Management",
+        "Cache"
+      ],
+      "related_apps": [
+        "General_Purpose_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "fb_tunnels=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "initns",
+        "namespace",
+        "networking"
+      ],
+      "related_apps": [
+        "Container_Orchestration",
+        "Network_Namespaces"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "initns",
+        "none"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "none"
+    }
+  },
+  {
+    "name": "gather_data_sampling=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "GDS",
+        "AVX",
+        "Intel",
+        "Microcode",
+        "Vulnerability"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Data_Analysis",
+        "Scientific_Computing"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "force",
+        "off"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "highres=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "High_Resolution_Timer",
+        "Kernel_Timing",
+        "Scheduler"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "Multimedia_Processing",
+        "Gaming"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "cgroup_disable=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cgroup",
+        "memory_controller",
+        "pressure_stall_information"
+      ],
+      "related_apps": [
+        "Container_Orchestration",
+        "Resource_Management"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "String",
+      "options": [
+        "memory",
+        "pressure"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": "format: {name of the controller(s) or feature(s) to disable}",
+      "default_value": ""
+    }
+  },
+  {
+    "name": "cgroup.memory=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cgroup",
+        "memory_accounting",
+        "BPF"
+      ],
+      "related_apps": [
+        "Container_Orchestration",
+        "Memory_Management_Tools"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "String",
+      "options": [
+        "nosocket",
+        "nokmem",
+        "nobpf"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": "format: <string> (options: nosocket, nokmem, nobpf)",
+      "default_value": ""
+    }
+  },
+  {
+    "name": "hugetlb_free_vmemmap=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HugeTLB",
+        "Vmemmap_Optimization",
+        "Memory_Hotplug"
+      ],
+      "related_apps": [
+        "High_Memory_Applications",
+        "Database_Servers",
+        "In-Memory_Caches"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "hv_nopvspin",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "paravirt",
+        "spinlock",
+        "hypervisor"
+      ],
+      "related_apps": [
+        "Virtual Machines",
+        "KVM",
+        "Xen"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "ihash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Storage_FS",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "inode_cache",
+        "hash_buckets",
+        "filesystem"
+      ],
+      "related_apps": [
+        "File_Server",
+        "Database_Server",
+        "Web_Server"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 128,
+        "max": 1048576,
+        "step": 1
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": null,
+      "default_value": "512"
+    }
+  },
+  {
+    "name": "ima.ahash_minsize=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "asynchronous_hash",
+        "crypto_accelerators",
+        "performance"
+      ],
+      "related_apps": [
+        "File_Integrity_Monitoring",
+        "Security_Audit_Tools"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "min_file_size: positive integer representing file size in bytes",
+      "default_value": "Not specified (ahash usage disabled)"
+    }
+  },
+  {
+    "name": "ima.ahash_bufsize=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "ahash",
+        "buffer_size",
+        "crypto_accelerators"
+      ],
+      "related_apps": [
+        "Cryptographic_Applications",
+        "Data_Integrity_Tools"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1024,
+        "max": 1048576,
+        "step": 1024
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "bytes",
+      "default_value": "4096"
+    }
+  },
+  {
+    "name": "init_on_alloc=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Initialization",
+        "Heap_Management",
+        "Page_Allocation"
+      ],
+      "related_apps": [
+        "Java_Applications",
+        "C++_Applications",
+        "Memory_Heavy_Workloads"
+      ],
+      "performance_impact": [
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Default set by CONFIG_INIT_ON_ALLOC_DEFAULT_ON"
+    }
+  },
+  {
+    "name": "init_on_free=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Management",
+        "Heap_Allocation",
+        "Page_Zeroing"
+      ],
+      "related_apps": [
+        "Database_Servers",
+        "Web_Servers",
+        "High_Performance_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "intel_iommu=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Intel_IOMMU",
+        "DMAR",
+        "DMA",
+        "super_page",
+        "scalable_mode"
+      ],
+      "related_apps": [
+        "High_Throughput_Networking",
+        "Virtualization_Environments"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off",
+        "igfx_off",
+        "strict",
+        "sp_off",
+        "sm_on",
+        "sm_off",
+        "tboot_noforce"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "intel_idle.max_cstate=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "C-state",
+        "Intel",
+        "Power_Management"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "idle=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "CPU_Idle",
+        "C-States",
+        "Power_Management"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "poll",
+        "halt",
+        "nomwait"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "halt"
+    }
+  },
+  {
+    "name": "iommu.strict=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "IOMMU",
+        "TLB",
+        "DMA"
+      ],
+      "related_apps": [
+        "Virtualization",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "0",
+        "1",
+        "unset"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "unset"
+    }
+  },
+  {
+    "name": "iommu.passthrough=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "DMA",
+        "IOMMU",
+        "ARM64",
+        "X86"
+      ],
+      "related_apps": [
+        "Virtualization",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "0",
+        "1"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "unset"
+    }
+  },
+  {
+    "name": "intel_pstate=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "HWP",
+        "P-state",
+        "cpufreq",
+        "performance",
+        "powersave"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtualization",
+        "Database_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "disable",
+        "active",
+        "passive",
+        "force",
+        "no_hwp",
+        "hwp_only",
+        "support_acpi_ppc",
+        "per_cpu_perf_limits"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "active"
+    }
+  },
+  {
+    "name": "iommu=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "IOMMU",
+        "PCI",
+        "X86",
+        "PPC",
+        "Device_Bypass"
+      ],
+      "related_apps": [
+        "Virtualization",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off",
+        "force",
+        "noforce",
+        "biomerge",
+        "panic",
+        "nopanic",
+        "merge",
+        "nomerge",
+        "soft",
+        "pt"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "isolcpus=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "CPU_Isolation",
+        "SMP_Balancing",
+        "Managed_Interrupts"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "String",
+      "options": [
+        "nohz",
+        "domain",
+        "managed_irq"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": "cpulist: <flag-list>,<cpu-list> where <cpu-list> is a comma-separated list of CPU numbers (0 to N-1)",
+      "default_value": "none"
+    }
+  },
+  {
+    "name": "kernelcore=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "ZONE_NORMAL",
+        "ZONE_MOVABLE"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Database_Servers",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "nn[KMGTPE]",
+        "nn%",
+        "mirror"
+      ],
+      "range": {},
+      "distribution": "",
+      "syntax_hint": "format: nn[KMGTPE] | nn% | 'mirror'",
+      "default_value": "Not specified"
+    }
+  },
+  {
+    "name": "hpet=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HPET",
+        "PIT",
+        "ICH4",
+        "VIA",
+        "nVidia"
+      ],
+      "related_apps": [
+        "High_Performance_Timing_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "enable",
+        "disable",
+        "force",
+        "verbose"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "enable"
+    }
+  },
+  {
+    "name": "hpet_mmap=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HPET",
+        "mmap",
+        "userspace"
+      ],
+      "related_apps": [
+        "High_Performance_Timers",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Default set by CONFIG_HPET_MMAP_DEFAULT"
+    }
+  },
+  {
+    "name": "hugepages=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HugeTLB",
+        "NUMA",
+        "Memory_Allocation"
+      ],
+      "related_apps": [
+        "Databases",
+        "In-Memory_Caches",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "format: <integer> or (node format) <node>:<integer>[,<node>:<integer>]",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "grcan.txsize=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "tx_buffer",
+        "CAN",
+        "buffer_size"
+      ],
+      "related_apps": [
+        "CAN_Bus_Applications",
+        "Real_Time_Data_Processing"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2097152,
+        "step": 64
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": null,
+      "default_value": "1024"
+    }
+  },
+  {
+    "name": "grcan.rxsize=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "rx_buffer",
+        "network_performance",
+        "buffer_size"
+      ],
+      "related_apps": [
+        "High_Throughput_Networking"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2097152,
+        "step": 64
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "bytes",
+      "default_value": "1024"
+    }
+  },
+  {
+    "name": "hashdist=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "hashes",
+        "memory_distribution"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Systems"
+      ],
+      "performance_impact": [
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "kvm.nx_huge_pages_recovery_period_ms=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "KVM",
+        "Huge_Pages",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Cloud_Infrastructure"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 3600000,
+        "step": 100
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "milliseconds",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "kvm_cma_resv_ratio=n",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "KVM",
+        "Contiguous_Memory",
+        "Memory_Allocation"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "KVM_Hypervisor"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "percentage: <integer> between 0 and 100",
+      "default_value": "5"
+    }
+  },
+  {
+    "name": "kvm-intel.vmentry_l1d_flush=[KVM,Intel]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "L1D_cache",
+        "VMENTER",
+        "CVE-2018-3620",
+        "Intel",
+        "KVM"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Hypervisors"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "never",
+        "cond",
+        "always"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "cond"
+    }
+  },
+  {
+    "name": "l1d_flush=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "L1D",
+        "Snooping_Vulnerability",
+        "Cache_Side_Channel"
+      ],
+      "related_apps": [
+        "Security_Software",
+        "Cryptographic_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "l1tf=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "L1TF",
+        "SMT",
+        "Hypervisor",
+        "Mitigation"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Cloud_Infrastructure"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "full",
+        "full,force",
+        "flush",
+        "flush,nosmt",
+        "flush,nowarn",
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "flush"
+    }
+  },
+  {
+    "name": "irqchip.gicv3_pseudo_nmi=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Pseudo_NMI",
+        "ARM64",
+        "Interrupts"
+      ],
+      "related_apps": [
+        "Real_Time_Kernel",
+        "High_Availability_Systems"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "memory_corruption_check=0/1",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Debugging",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Corruption",
+        "BIOS",
+        "Diagnostic_Tool"
+      ],
+      "related_apps": [
+        "Memory_Testing_Tools"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "memory_hotplug.memmap_on_memory",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Hotplug",
+        "Memory_Management",
+        "VMEMMAP"
+      ],
+      "related_apps": [
+        "High_Memory_Applications",
+        "Database_Servers"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "on",
+        "off"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "mitigations=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "CPU_Vulnerabilities",
+        "Mitigations",
+        "SMT",
+        "KPTI",
+        "Spectre"
+      ],
+      "related_apps": [
+        "General_Server",
+        "High_Security_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off",
+        "auto",
+        "nosmt"
+      ],
+      "range": {},
+      "distribution": "",
+      "syntax_hint": "Valid options are: off, auto, nosmt",
+      "default_value": "auto"
+    }
+  },
+  {
+    "name": "mmio_stale_data=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "MMIO",
+        "MDS",
+        "TAA",
+        "Intel",
+        "CPU_Buffers"
+      ],
+      "related_apps": [
+        "Security_Sensitive_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "full",
+        "full,nosmt",
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "full"
+    }
+  },
+  {
+    "name": "movablecore=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "migratable_allocations",
+        "kernelcore",
+        "memory_management"
+      ],
+      "related_apps": [
+        "High_Memory_Usage_Applications",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": null,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "format: nn[KMGTPE] | nn%, where nn is a non-negative integer and K, M, G, T, P, E are SI prefixes.",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "movable_node",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Hotplug",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "mds=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "MDS",
+        "SMT",
+        "TAA",
+        "Cache_Side_Channel",
+        "Intel"
+      ],
+      "related_apps": [
+        "Security_Software",
+        "Virtualization_Solutions"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "full",
+        "full,nosmt",
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "full"
+    }
+  },
+  {
+    "name": "kvm.eager_page_split=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "KVM",
+        "Huge_Pages",
+        "vCPU",
+        "Dirty_Logging"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "KVM_Hypervisor"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "0",
+        "1"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "kvm.nx_huge_pages_recovery_ratio=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "KVM",
+        "Huge_Pages",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Database_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the recovery ratio, where 0 disables recovery and N specifies the ratio.",
+      "default_value": "60"
+    }
+  },
+  {
+    "name": "nf_conntrack.acct=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Feature_Control",
+      "risk_level": "Safe"
+    },
+    "tags": {
+      "specific_tags": [
+        "Connection_Tracking",
+        "Netfilter",
+        "Flow_Accounting"
+      ],
+      "related_apps": [
+        "Firewall",
+        "Load_Balancer",
+        "Intrusion_Detection_System"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "nfs.cache_getent_timeout=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "Cache",
+        "Timeout"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 3600,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "seconds",
+      "default_value": "60"
+    }
+  },
+  {
+    "name": "nfs.callback_nr_threads=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4",
+        "callback",
+        "threads"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "number of threads (1-64)",
+      "default_value": "8"
+    }
+  },
+  {
+    "name": "nfs.delay_retrans=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4",
+        "EAGAIN",
+        "NFS4ERR_DELAY"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value >= 0",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "nfs.idmap_cache_timeout=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "idmapper",
+        "cache",
+        "timeout"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "NFS_Server"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 86400,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "seconds",
+      "default_value": "300"
+    }
+  },
+  {
+    "name": "nfs.max_session_cb_slots=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4.1",
+        "callback_channel",
+        "session_slots"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value between 1 and 1024",
+      "default_value": "16"
+    }
+  },
+  {
+    "name": "nfs.max_session_slots=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4.1",
+        "RPC",
+        "Session_Slots"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value between 1 and 1024",
+      "default_value": "16"
+    }
+  },
+  {
+    "name": "nfs.nfs4_disable_idmapping=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4",
+        "idmapping",
+        "RPC",
+        "sec=sys"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "NFS_Server"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "no_entry_flush",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "L1_D_Cache",
+        "Kernel_Entry",
+        "Cache_Flush"
+      ],
+      "related_apps": [
+        "High_Performance_Compute",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "no5lvl",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "5-level_paging",
+        "4-level_paging",
+        "Kernel_Configuration"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Database_Servers"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled (4-level paging is default)"
+    }
+  },
+  {
+    "name": "noaliencache",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Slab_Allocator",
+        "Memory_Management",
+        "Cache"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Memory_Constrained_Environments"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "lockd.nlm_timeout=T",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NLM",
+        "Timeout",
+        "Lockd"
+      ],
+      "related_apps": [
+        "NFS",
+        "Network_File_System"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 3600,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "format: <integer> (seconds)",
+      "default_value": "60"
+    }
+  },
+  {
+    "name": "noautogroup",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Scheduler",
+        "Task_Group",
+        "Load_Balancing"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "nfs4.layoutstats_timer=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4.2",
+        "pNFS",
+        "layoutstats"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "File_Sharing_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 3600,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "seconds",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "nfsd.inter_copy_offload_enable=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4.2",
+        "Server_Copy",
+        "Data_Transfer"
+      ],
+      "related_apps": [
+        "NFS_Server",
+        "Data_Replication_Tools"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "nfsd.nfsd4_ssc_umount_timeout=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Storage_FS",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFSv4.2",
+        "knfsd",
+        "mount_timeout"
+      ],
+      "related_apps": [
+        "NFS_Server",
+        "Data_Replication_Tools"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "milliseconds",
+      "default_value": "60000"
+    }
+  },
+  {
+    "name": "nokaslr",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "ASLR",
+        "Kernel_Security",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "Security_Sensitive_Applications",
+        "Exploit_Detection_Tools"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "no-kvmapf",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "paravirtualization",
+        "asynchronous_page_fault",
+        "kernel"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Hypervisors"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "memhp_default_state=online/offline/online_kernel/online_movable",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Hotplug",
+        "Online_States",
+        "Kernel_Config"
+      ],
+      "related_apps": [
+        "Memory_Management_Tools",
+        "Virtual_Machines"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "online",
+        "offline",
+        "online_kernel",
+        "online_movable"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Depends on CONFIG_MEMORY_HOTPLUG_DEFAULT_ONLINE"
+    }
+  },
+  {
+    "name": "nopvspin",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "qspinlock",
+        "PV_optimizations",
+        "hypervisor",
+        "lock_contention"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Hypervisors"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "no_uaccess_flush",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "L1_D_Cache",
+        "User_Data",
+        "PPC"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nowatchdog",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Stability_Fix",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "lockup_detector",
+        "soft-lockup",
+        "NMI_watchdog"
+      ],
+      "related_apps": [
+        "Kernel_Monitoring_Tools",
+        "System_Stability_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nohalt",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Power_Saving",
+        "Interrupt_Latency",
+        "Real_Time"
+      ],
+      "related_apps": [
+        "Networked_Servers",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nohlt",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "do_idle",
+        "arch_cpu_idle",
+        "JTAG",
+        "power_measurements"
+      ],
+      "related_apps": [
+        "Power_Measurement_Tools",
+        "Embedded_Systems"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nohugeiomap",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HugePages",
+        "I/O Mapping",
+        "Memory Management"
+      ],
+      "related_apps": [
+        "Database_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nohugevmalloc",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "HugePages",
+        "vmalloc",
+        "MemoryManagement"
+      ],
+      "related_apps": [
+        "Memory-intensive applications",
+        "Virtual Machines"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "numa=off",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Memory_Management",
+        "Single_Node"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Servers",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "numa=on"
+    }
+  },
+  {
+    "name": "numa_balancing=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "Memory_Balancing",
+        "Performance"
+      ],
+      "related_apps": [
+        "Database_Servers",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "disable"
+    }
+  },
+  {
+    "name": "numa_zonelist_order=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NUMA",
+        "zonelist",
+        "memory allocation"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Servers",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "node",
+        "default"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "default"
+    }
+  },
+  {
+    "name": "page_alloc.shuffle=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Page_Allocator",
+        "Memory_Randomization",
+        "Kernel_Parameters"
+      ],
+      "related_apps": [
+        "Database_Systems",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "nosmt",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SMT",
+        "Hyperthreading",
+        "X86",
+        "PPC"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management_System"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "nohz=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Dynamic_Ticks",
+        "Kernel_Tuning",
+        "CPU_Scheduling"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "pcie_aspm=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "PCIe",
+        "Power_Management",
+        "ASPM"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Gaming",
+        "Data_Analytics"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off",
+        "force"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "page_reporting.page_reporting_order=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Page_Reporting",
+        "Memory_Management",
+        "Kernel_Networking"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Systems",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "percpu_alloc=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "percpu",
+        "allocator",
+        "memory_management"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "embed",
+        "page"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "embed"
+    }
+  },
+  {
+    "name": "pti=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Page_Table_Isolation",
+        "Kernel_Security",
+        "System_Calls"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off",
+        "auto"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "auto"
+    }
+  },
+  {
+    "name": "rcu_nocbs",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "HPC",
+        "Real_Time",
+        "Energy_Efficiency"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Workloads"
+      ],
+      "performance_impact": [
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "String",
+      "options": [],
+      "range": {},
+      "distribution": "",
+      "syntax_hint": "cpulist: <cpu1>,<cpu2>,...,<cpuN> (e.g., '0-3,5')",
+      "default_value": "No CPUs set to no-callback mode by default"
+    }
+  },
+  {
+    "name": "rcu_nocb_poll",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "kthreads",
+        "real-time",
+        "polling"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "rcutree.blimit=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Callbacks",
+        "Batch_Processing"
+      ],
+      "related_apps": [
+        "High_Throughput_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the maximum number of finished RCU callbacks to process in one batch",
+      "default_value": "100"
+    }
+  },
+  {
+    "name": "mtrr_chunk_size=nn[KMG]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "MTRR",
+        "Memory_Cleanup",
+        "UC_Entries"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 4096,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "bytes",
+      "default_value": "default"
+    }
+  },
+  {
+    "name": "mtrr_gran_size=nn[KMG]",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "MTRR",
+        "Memory_Management",
+        "Granularity"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Management_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 4096,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "bytes",
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "mtrr_spare_reg_nr=n",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "MTRR",
+        "Graphics",
+        "Memory"
+      ],
+      "related_apps": [
+        "Graphics_Applications",
+        "Gaming",
+        "3D_Rendering"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "rcutree.jiffies_till_first_fqs=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Grace_Period",
+        "Quiescent_States"
+      ],
+      "related_apps": [
+        "High_Throughput_Systems",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "units: jiffies, range: 0 to HZ",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcutree.jiffies_till_next_fqs=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Quiescent_States",
+        "Jiffies"
+      ],
+      "related_apps": [
+        "Real_Time_Systems",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "units: jiffies",
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "rcutree.use_softirq=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "SoftIRQ",
+        "Kernel_Threads"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "rcutree.jiffies_till_sched_qs=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "jiffies",
+        "grace_period"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "jiffies: non-negative integer",
+      "default_value": "calculated based on rcutree.jiffies_till_first_fqs and rcutree.jiffies_till_next_fqs"
+    }
+  },
+  {
+    "name": "rcutree.kthread_prio=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "kthread",
+        "SCHED_FIFO"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1 (if RCU_BOOST is set), 0 (if RCU_BOOST is not set)"
+    }
+  },
+  {
+    "name": "rcutree.nocb_nobypass_lim_per_jiffy=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "callback",
+        "nocb_bypass",
+        "lock contention"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the maximum number of callbacks allowed per jiffy",
+      "default_value": "default value is determined by the kernel"
+    }
+  },
+  {
+    "name": "rcutree.qhimark=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Callbacks",
+        "Batch_Limiting"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the threshold of queued RCU callbacks",
+      "default_value": "default_value_not_specified"
+    }
+  },
+  {
+    "name": "rcutree.qlowmark=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "callback",
+        "batch limiting"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the threshold of queued RCU callbacks",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcutree.rcu_min_cached_objs=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Caching",
+        "Memory_Management"
+      ],
+      "related_apps": [
+        "Database_Servers",
+        "High_Concurrency_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the minimum number of cached objects per CPU",
+      "default_value": "default_value_not_specified"
+    }
+  },
+  {
+    "name": "rcutree.rcu_nocb_gp_stride=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NOCB",
+        "RCU",
+        "kthreads",
+        "CPU"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of NOCB callback kthreads in each group",
+      "default_value": "sqrt(number_of_CPUs)"
+    }
+  },
+  {
+    "name": "rcutree.rcu_resched_ns=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Callbacks",
+        "Latency"
+      ],
+      "related_apps": [
+        "High_Throughput_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "nanoseconds",
+      "default_value": "default is checked every 32 callbacks"
+    }
+  },
+  {
+    "name": "powersave=off",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "cpuidle",
+        "power_save",
+        "CPU",
+        "performance"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Gaming",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "powersave=on"
+    }
+  },
+  {
+    "name": "preempt=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Preemption",
+        "CONFIG_PREEMPT_DYNAMIC",
+        "cond_resched",
+        "voluntary",
+        "full"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "Low_Latency_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "none",
+        "voluntary",
+        "full"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "none"
+    }
+  },
+  {
+    "name": "rcutree.qovld=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "quiescent_state",
+        "callback_threshold"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": -1,
+        "max": null,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value; less than zero for dynamic setting based on rcutree.qhimark, zero to disable aggressive help enlistment",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcutree.rcu_delay_page_cache_fill_msec=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Page_Cache",
+        "Low_Memory"
+      ],
+      "related_apps": [
+        "Database_Systems",
+        "In_Memory_Caches"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "milliseconds",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcutree.rcu_divisor=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "callback",
+        "softirq"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 64,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the divisor, must be >= 1",
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "rcutree.rcu_fanout_leaf=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "NUMA",
+        "CPU_Affinity"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "range": null,
+      "distribution": "Power_of_2",
+      "syntax_hint": null,
+      "default_value": "64"
+    }
+  },
+  {
+    "name": "random.trust_cpu=off",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RNG",
+        "Kernel",
+        "CPU"
+      ],
+      "related_apps": [
+        "Cryptographic_Applications",
+        "Security_Software"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "random.trust_cpu=on"
+    }
+  },
+  {
+    "name": "processor.max_cstate=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "C-state",
+        "Power_Management",
+        "Intel"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "processor.nocst",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "C-states",
+        "FADT",
+        "ACPI"
+      ],
+      "related_apps": [
+        "Power_Management_Tools",
+        "Performance_Monitoring"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "psi=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Debugging",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Pressure_Stall_Information",
+        "Resource_Management",
+        "System_Tracking"
+      ],
+      "related_apps": [
+        "Monitoring_Tools",
+        "Performance_Analyzers"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_tasks_lazy_ms=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "callback",
+        "asynchronous",
+        "batching"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": -1,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "milliseconds",
+      "default_value": "-1"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_tasks_rude_lazy_ms=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Asynchronous_Callbacks",
+        "Batching"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": -1,
+        "max": null,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "milliseconds",
+      "default_value": "-1"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_task_enqueue_lim=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "callback_queues",
+        "task_enqueue"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": -1,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of callback queues, -1 for automatic adjustment",
+      "default_value": "-1"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_task_ipi_delay=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "IPI",
+        "Grace_Period"
+      ],
+      "related_apps": [
+        "Real_Time_Workloads",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "jiffies (1 jiffy = 1/100 seconds on a 100Hz system)",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_task_lazy_lim=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Callbacks",
+        "CPU"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": -1,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value, -1 to disable cancellation",
+      "default_value": "default value is implementation-defined"
+    }
+  },
+  {
+    "name": "relax_domain_level=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Scheduler",
+        "Relax_Domain",
+        "SMP"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_expedited=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Latency",
+        "CPU_Utilization",
+        "Energy_Efficiency"
+      ],
+      "related_apps": [
+        "Real_Time_Systems",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "CPU_Utilization"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_normal=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Grace_Period",
+        "Latency"
+      ],
+      "related_apps": [
+        "Real_Time_Systems",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "rcupdate.rcu_normal_after_boot=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Grace_Period",
+        "Kernel_Boot"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "ring3mwait=disable",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "MONITOR",
+        "MWAIT",
+        "CPU_Feature"
+      ],
+      "related_apps": [
+        "High_Performance_Applications"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Enabled"
+    }
+  },
+  {
+    "name": "sched_thermal_decay_shift=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "thermal_pressure",
+        "scheduler",
+        "pelt"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "s390_iommu=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "IOTLB",
+        "s390",
+        "flushing"
+      ],
+      "related_apps": [
+        "Virtualization",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "1",
+        "0"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "s390_iommu_aperture=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "DMA",
+        "IOMMU",
+        "Memory_Mapping"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 10,
+        "step": 1
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "decimal factor of the size of main memory",
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "retbleed=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RETBleed",
+        "AMD",
+        "STIBP",
+        "Speculative_Execution",
+        "SMT"
+      ],
+      "related_apps": [
+        "Security_Sensitive_Applications",
+        "Virtualization_Environments"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off",
+        "auto",
+        "auto,nosmt",
+        "ibpb",
+        "ibpb,nosmt",
+        "unret",
+        "unret,nosmt"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "auto"
+    }
+  },
+  {
+    "name": "rhash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Route_Cache",
+        "Hash_Buckets",
+        "Networking"
+      ],
+      "related_apps": [
+        "Routing_Daemons",
+        "Network_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 65536,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of hash buckets, typically between 1 and 65536",
+      "default_value": "1024"
+    }
+  },
+  {
+    "name": "slub_max_order=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Fragmentation",
+        "Slab_Allocator",
+        "OOM"
+      ],
+      "related_apps": [
+        "High_Memory_Usage_Applications",
+        "Database_Servers",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "slub_min_objects=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SLUB",
+        "Memory_Management",
+        "Slab_Allocator"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Database_Servers",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the minimum number of objects per slab",
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "slub_min_order=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "slab",
+        "memory_management",
+        "page_order"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Database_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "smt=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SMT",
+        "Logical_CPUs",
+        "Threading"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management",
+        "Virtualization"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "-1"
+    }
+  },
+  {
+    "name": "spec_rstack_overflow=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "AMD_Zen",
+        "RAS",
+        "IBPB",
+        "VMEXIT",
+        "RET"
+      ],
+      "related_apps": [
+        "Cloud_Environments",
+        "Virtual_Machines"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "disable",
+        "safe-ret",
+        "sw-only-safe-ret",
+        "ibpb",
+        "ibpb-vmexit"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "sw-only-safe-ret"
+    }
+  },
+  {
+    "name": "spec_store_bypass_disable=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Speculative_Store_Bypass",
+        "Cache_Side_Channel",
+        "CPU_Vulnerability"
+      ],
+      "related_apps": [
+        "Sandboxed_Applications",
+        "High_Security_Environments"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off",
+        "auto",
+        "prctl",
+        "seccomp"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "auto"
+    }
+  },
+  {
+    "name": "srbds=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SRBDS",
+        "MDS",
+        "RDRAND",
+        "RDSEED"
+      ],
+      "related_apps": [
+        "Cryptographic_Applications",
+        "Random_Number_Generators"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Default microcode mitigation enabled"
+    }
+  },
+  {
+    "name": "srcutree.big_cpu_lim",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "srcu_struct",
+        "srcu_node",
+        "big_cpu"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "128"
+    }
+  },
+  {
+    "name": "srcutree.small_contention_lim",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "contention",
+        "srcu_struct"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 255,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of update-side contention events per jiffy",
+      "default_value": "default value not specified"
+    }
+  },
+  {
+    "name": "stack_guard_gap=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Stack_Protection",
+        "Memory_Management",
+        "Page_Units"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "pages: integer value representing the number of pages (default is 256)",
+      "default_value": "256"
+    }
+  },
+  {
+    "name": "stack_depot_disable=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Memory_Management",
+        "Stack_Depot",
+        "Kernel_Parameters"
+      ],
+      "related_apps": [
+        "Memory_Profiler",
+        "Debugging_Tools"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "false"
+    }
+  },
+  {
+    "name": "slub_merge",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SLUB",
+        "Memory_Management",
+        "Kernel_Allocation"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Database_Servers"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "slub_nomerge",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SLUB",
+        "Memory_Management",
+        "Kernel_Parameters"
+      ],
+      "related_apps": [
+        "Memory_Allocator",
+        "High_Performance_Applications"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "sunrpc.max_resvport=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "SunRPC",
+        "Privileged_Port"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "NFS_Server"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1024,
+        "max": 65535,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "Valid range for port numbers: 1024-65535",
+      "default_value": "65535"
+    }
+  },
+  {
+    "name": "sunrpc.svc_rpc_per_connection_limit=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "SUNRPC",
+        "Parallel_Requests"
+      ],
+      "related_apps": [
+        "NFS_Server",
+        "File_Sharing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the limit on requests per connection",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "sunrpc.pool_mode=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "CPU_Pool",
+        "NUMA"
+      ],
+      "related_apps": [
+        "NFS_Server"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "auto",
+        "global",
+        "percpu",
+        "pernode"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "auto"
+    }
+  },
+  {
+    "name": "sunrpc.tcp_slot_table_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RPC",
+        "TCP",
+        "Networking"
+      ],
+      "related_apps": [
+        "NFS",
+        "RPC_Based_Services"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 1024,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of TCP slot table entries",
+      "default_value": "128"
+    }
+  },
+  {
+    "name": "sunrpc.udp_slot_table_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "NFS",
+        "SUNRPC",
+        "RPC",
+        "Throughput"
+      ],
+      "related_apps": [
+        "NFS_Client",
+        "NFS_Server"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 65536,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of simultaneous RPC calls",
+      "default_value": "128"
+    }
+  },
+  {
+    "name": "uhash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "UDP",
+        "Hash_Buckets",
+        "Networking"
+      ],
+      "related_apps": [
+        "High_Throughput_Networking",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 1,
+        "max": 65536,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of hash buckets, must be between 1 and 65536",
+      "default_value": "256"
+    }
+  },
+  {
+    "name": "skew_tick=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "xtime_lock",
+        "RCU",
+        "HPC",
+        "RT"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Workloads"
+      ],
+      "performance_impact": [
+        "Jitter"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        "0",
+        "1"
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "slab_merge",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Slab_Allocator",
+        "Memory_Management",
+        "Kernel_Configuration"
+      ],
+      "related_apps": [
+        "Database_Systems",
+        "High_Performance_Computing"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "usbcore.autosuspend=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "USB",
+        "Autosuspend",
+        "Power_Management"
+      ],
+      "related_apps": [
+        "Device_Manager",
+        "Power_Saving_Tools"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": -1,
+        "max": 60,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "seconds",
+      "default_value": "2"
+    }
+  },
+  {
+    "name": "usbcore.usbfs_memory_mb=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "USB",
+        "usbfs",
+        "memory_limit"
+      ],
+      "related_apps": [
+        "USB_Device_Management",
+        "Data_Transfer_Applications"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 2047,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "MB (megabytes)",
+      "default_value": "16"
+    }
+  },
+  {
+    "name": "tcpmhash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Metrics",
+        "Hash",
+        "Cache"
+      ],
+      "related_apps": [
+        "Web_Servers",
+        "Database_Servers",
+        "High_Throughput_Networking"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 8192,
+        "max": 16384,
+        "step": 4096
+      },
+      "distribution": "Power_of_2",
+      "syntax_hint": "Number of hash slots for TCP metrics cache, must be a power of 2 between 8192 and 16384.",
+      "default_value": "8192 or 16384 depending on total RAM pages"
+    }
+  },
+  {
+    "name": "thash_entries=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Network",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TCP",
+        "Hash_Buckets",
+        "Connection_Tracking"
+      ],
+      "related_apps": [
+        "Web_Servers",
+        "Database_Servers",
+        "High_Throughput_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 128,
+        "max": 65536,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "number of hash buckets for TCP connections, typically between 128 and 65536",
+      "default_value": "256"
+    }
+  },
+  {
+    "name": "threadirqs",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Interrupt_Handling",
+        "Threading",
+        "IRQ"
+      ],
+      "related_apps": [
+        "Real_Time_Applications",
+        "High_Throughput_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "transparent_hugepage=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Memory",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Transparent_Hugepages",
+        "Memory_Management",
+        "Kernel_Tuning"
+      ],
+      "related_apps": [
+        "Databases",
+        "High_Performance_Computing",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "always",
+        "madvise",
+        "never"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "madvise"
+    }
+  },
+  {
+    "name": "tsc=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TSC",
+        "IRQ_TIME_ACCOUNTING",
+        "HPET",
+        "PM_timer",
+        "clocksource"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Latency",
+        "Boot_Time"
+      ]
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "reliable",
+        "noirqtime",
+        "unstable",
+        "nowatchdog",
+        "recalibrate",
+        "watchdog"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "reliable"
+    }
+  },
+  {
+    "name": "tsx=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "High"
+    },
+    "tags": {
+      "specific_tags": [
+        "TSX",
+        "Intel",
+        "CPU_Features"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Database_Management_Systems"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "on",
+        "off",
+        "auto"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "tsx_async_abort=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Security",
+      "intent": "Security_Hardening",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "TSX",
+        "TAA",
+        "MDS",
+        "Cache_Side_Channel",
+        "Mitigation"
+      ],
+      "related_apps": [
+        "High_Security_Applications",
+        "Virtualization_Environments"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "full",
+        "full,nosmt",
+        "off"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "full"
+    }
+  },
+  {
+    "name": "topology=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "CPU_Topology",
+        "Scheduler",
+        "Process_Migration"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "topology_updates=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Hypervisor",
+        "LPAR",
+        "Topology_Updates"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Cloud_Infrastructure"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "off"
+    }
+  },
+  {
+    "name": "srcutree.exp_holdoff",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SRCU",
+        "grace_period",
+        "expediting"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 2147483647,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "nanoseconds",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "srcutree.srcu_max_nodelay",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "SRCU",
+        "grace_period",
+        "worker_thread"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of no-delay instances per jiffy",
+      "default_value": "0"
+    }
+  },
+  {
+    "name": "srcutree.srcu_max_nodelay_phase",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "Grace_Period",
+        "Polling"
+      ],
+      "related_apps": [
+        "Database_Readers",
+        "High_Concurrency_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "integer value representing the number of non-sleeping polls of readers",
+      "default_value": "10"
+    }
+  },
+  {
+    "name": "srcutree.srcu_retry_check_delay",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "RCU",
+        "polling",
+        "delay"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Database_Management"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": null,
+      "range": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "microseconds",
+      "default_value": "1000"
+    }
+  },
+  {
+    "name": "vdso=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "VDSO",
+        "X86_32",
+        "Kernel_Mapping"
+      ],
+      "related_apps": [
+        "High_Performance_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        "1",
+        "0"
+      ],
+      "range": {},
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "1"
+    }
+  },
+  {
+    "name": "vdso32=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Kernel_Core",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "vDSO",
+        "32-bit",
+        "CONFIG_COMPAT_VDSO"
+      ],
+      "related_apps": [
+        "Legacy_Applications",
+        "32-bit_Emulation"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Enum",
+      "options": [
+        0,
+        1,
+        2
+      ],
+      "range": {},
+      "distribution": "",
+      "syntax_hint": "",
+      "default_value": "0 (if CONFIG_COMPAT_VDSO is set), otherwise 1"
+    }
+  },
+  {
+    "name": "vector=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "percpu",
+        "vector_domain"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "watchdog",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Hardware_Drivers",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "watchdog_timers",
+        "HW_WDT",
+        "driver_specific"
+      ],
+      "related_apps": [
+        "System_Monitoring_Tools",
+        "Embedded_Systems"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "workqueue.cpu_intensive_thresh_us=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Workqueue",
+        "Concurrency",
+        "CPU_Management"
+      ],
+      "related_apps": [
+        "High_Throughput_Applications",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1000
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "microseconds",
+      "default_value": "10000"
+    }
+  },
+  {
+    "name": "workqueue.power_efficient",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Power_Mgmt",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "workqueue",
+        "power_efficiency",
+        "performance_overhead"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Power"
+      ]
+    },
+    "value_space": {
+      "type": "Boolean",
+      "options": [
+        0,
+        1
+      ],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "determined by CONFIG_WQ_POWER_EFFICIENT_DEFAULT"
+    }
+  },
+  {
+    "name": "x2apic_phys",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Feature_Control",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "x2apic",
+        "physical_mode",
+        "cluster_mode"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Virtualization"
+      ],
+      "performance_impact": []
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled (default is cluster mode)"
+    }
+  },
+  {
+    "name": "xen_nopvspin",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "qspinlock",
+        "Xen",
+        "PV_optimizations"
+      ],
+      "related_apps": [
+        "Virtual_Machines",
+        "Hypervisors"
+      ],
+      "performance_impact": [
+        "Throughput"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "Disabled"
+    }
+  },
+  {
+    "name": "xen_timer_slop=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Xen",
+        "Timer",
+        "Virtualization",
+        "Latency",
+        "Interrupts"
+      ],
+      "related_apps": [
+        "High_Throughput_Virtual_Machines",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "nanoseconds",
+      "default_value": "100000"
+    }
+  },
+  {
+    "name": "xen.event_eoi_delay=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Event_Storms",
+        "EOI",
+        "Jiffies"
+      ],
+      "related_apps": [
+        "High_Concurrency_Server",
+        "Real_Time_Applications"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "seconds",
+      "default_value": "10 jiffies"
+    }
+  },
+  {
+    "name": "xen.event_loop_timeout=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "Event_Loop",
+        "EOI_Handling",
+        "Jiffies"
+      ],
+      "related_apps": [
+        "Xen_Hypervisor",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Continuous",
+      "options": [],
+      "range": {
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      "distribution": "Uniform",
+      "syntax_hint": "time in jiffies (1 jiffy = 1/100 seconds)",
+      "default_value": "2"
+    }
+  },
+  {
+    "name": "xen.fifo_events=",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Virtualization",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "fifo_event_handling",
+        "2_level_event_handling",
+        "event_channels"
+      ],
+      "related_apps": [
+        "Xen_Hypervisor",
+        "Virtual_Machines"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  },
+  {
+    "name": "xive.store-eoi=off",
+    "is_analyzable": true,
+    "classification": {
+      "subsystem": "Processor",
+      "intent": "Performance_Tuning",
+      "risk_level": "Moderate"
+    },
+    "tags": {
+      "specific_tags": [
+        "XIVE",
+        "POWER10",
+        "EOI",
+        "Interrupts"
+      ],
+      "related_apps": [
+        "High_Performance_Computing",
+        "Real_Time_Systems"
+      ],
+      "performance_impact": [
+        "Throughput",
+        "Latency"
+      ]
+    },
+    "value_space": {
+      "type": "Flag",
+      "options": [],
+      "range": null,
+      "distribution": null,
+      "syntax_hint": null,
+      "default_value": "on"
+    }
+  }
+]

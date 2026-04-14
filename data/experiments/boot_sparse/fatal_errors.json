@@ -1,0 +1,48 @@
+[
+  {
+    "record_type": "fatal_error",
+    "run_id": "20260320T105421",
+    "trial": 5,
+    "timestamp": "2026-03-20T11:25:30.760416",
+    "params": {
+      "memmap=nn[KMG]@ss[KMG]": "memmap=100M@2G",
+      "kvm.nx_huge_pages_recovery_ratio": 65,
+      "rcupdate.rcu_task_collapse_lim": 231,
+      "rcupdate.rcu_task_ipi_delay": 507,
+      "rcutree.rcu_nocb_gp_stride": 16,
+      "cgroup.memory": "nosocket",
+      "refscale.nreaders": 21,
+      "no_entry_flush": false,
+      "rcutree.qhimark": 970,
+      "refscale.loops": 241,
+      "noaliencache": true,
+      "fb_tunnels": "initns",
+      "iommu.strict": "0",
+      "libata.dma": 3,
+      "shapers": 636,
+      "raid": "1"
+    },
+    "param_names": [
+      "memmap=nn[KMG]@ss[KMG]",
+      "kvm.nx_huge_pages_recovery_ratio",
+      "rcupdate.rcu_task_collapse_lim",
+      "rcupdate.rcu_task_ipi_delay",
+      "rcutree.rcu_nocb_gp_stride",
+      "cgroup.memory",
+      "refscale.nreaders",
+      "no_entry_flush",
+      "rcutree.qhimark",
+      "refscale.loops",
+      "noaliencache",
+      "fb_tunnels",
+      "iommu.strict",
+      "libata.dma",
+      "shapers",
+      "raid"
+    ],
+    "cmdline_delta": "memmap=nn[KMG]@ss[KMG]=memmap=100M@2G kvm.nx_huge_pages_recovery_ratio=65 rcupdate.rcu_task_collapse_lim=231 rcupdate.rcu_task_ipi_delay=507 rcutree.rcu_nocb_gp_stride=16 cgroup.memory=nosocket refscale.nreaders=21 no_entry_flush=False rcutree.qhimark=970 refscale.loops=241 noaliencache=True fb_tunnels=initns iommu.strict=0 libata.dma=3 shapers=636 raid=1",
+    "cmdline_delta_bytes": 357,
+    "error": "[Errno None] Unable to connect to port 22 on 192.168.30.239",
+    "action": "sampling_stopped"
+  }
+]
